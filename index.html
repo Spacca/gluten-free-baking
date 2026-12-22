@@ -740,23 +740,24 @@
       "updated": "YYYY-MM-DD",
       "summary": "1-sentence calibration summary.",
       "meta": {
-        "yield": "e.g. 1 loaf (24x11 cm tin)",
-        "oven": "e.g. 200 C static top/bottom",
-        "bakeTime": "e.g. 50-60 min",
-        "restTime": "e.g. 3 h proof at 22 C + cool completely"
+        "yield": "e.g. 2 pizzas (30 cm) or 1 loaf (24x11 cm tin)",
+        "baseYield": 2,
+        "yieldUnit": "pizzas",
+        "oven": "e.g. 280 C stone/steel",
+        "bakeTime": "e.g. 6-8 min",
+        "restTime": "e.g. 4 h proof at 22 C"
       },
       "ingredients": [
         { "name": "Damhert White Bread Mix", "amount": 500, "unit": "g", "role": "flour", "note": "base mix" },
-        { "name": "Water", "amount": 400, "unit": "g", "role": "water", "note": "80% hydration" },
-        { "name": "Instant Dry Yeast (IDY)", "amount": 5, "unit": "g", "role": "yeast", "note": "auto-calculated when proofing is enabled" },
+        { "name": "Water", "amount": 300, "unit": "g", "role": "water", "hydrationFactor": 1.0, "note": "60% hydration" },
+        { "name": "Instant Dry Yeast (IDY)", "amount": 5, "unit": "g", "role": "yeast", "note": "auto-calculated from recipe flour & hydration" },
         { "name": "Added salt", "amount": 0, "unit": "g", "role": "other", "note": "omitted (Damhert pre-salted)" }
       ],
       "proofing": {
         "enabled": true,
-        "defaultHours": 2.8,
+        "defaultHours": 4.0,
         "defaultTempC": 22,
-        "defaultYeastType": "idy",
-        "hydrationPct": 80
+        "defaultYeastType": "idy"
       },
       "method": [
         "Step 1 text...",
@@ -774,8 +775,9 @@
     Notes:
     - Set "proofing": null (or omit it) for non-yeasted recipes (cakes, cookies, shortcrust, pancakes, etc.).
     - Tag every flour/starch/mix/nut-meal in the dry base with "role": "flour" so flour-based scaling and yeast % work accurately.
-    - Tag primary dough water/liquid with "role": "water" (or specify proofing.hydrationPct explicitly).
-    - Tag the yeast line with "role": "yeast" so the Proofing & Yeast Calculator updates it live.
+    - Tag dough liquids with "role": "water" (optional "hydrationFactor", default 1.0; e.g. 0.87 for milk) so the recipe's exact hydration % is derived automatically from its own ingredients.
+    - Optionally set meta.baseYield (number) and meta.yieldUnit (e.g. "pizzas", "loaves", "cookies") for yield-based scaling on that recipe.
+    - Tag the yeast line with "role": "yeast" so the recipe's Proofing & Yeast Calculator updates it live.
   -->
   <script id="recipes-data" type="application/json">
 []
@@ -855,13 +857,14 @@
       function normalizeIngredients(recipe) {
         return (recipe.ingredients || []).map(item => {
           if (typeof item === "string") {
-            return { raw: item, scalable: false, role: "other" };
+            return { raw: item, scalable: false, role: "other", hydrationFactor: 1.0 };
           }
           return {
             name: item.name || "",
             amount: typeof item.amount === "number" ? item.amount : null,
             unit: item.unit || "",
             role: item.role || "other",
+            hydrationFactor: typeof item.hydrationFactor === "number" ? item.hydrationFactor : 1.0,
             note: item.note || "",
             scalable: item.scalable !== false && typeof item.amount === "number"
           };
@@ -875,16 +878,23 @@
         for (const ing of ings) {
           if (typeof ing.amount === "number") {
             if (ing.role === "flour") flourG += ing.amount;
-            if (ing.role === "water") waterG += ing.amount;
+            if (ing.role === "water") waterG += ing.amount * ing.hydrationFactor;
           }
         }
-        const explicitHydr = recipe.proofing && typeof recipe.proofing.hydrationPct === "number"
-          ? recipe.proofing.hydrationPct
-          : null;
-        const hydrationPct = explicitHydr !== null
-          ? explicitHydr
-          : (flourG > 0 && waterG > 0 ? (waterG / flourG) * 100 : ANCHOR_HYDRATION_PCT);
-        return { flourG, waterG, hydrationPct };
+        // Always derive hydration from this recipe's own flour & liquid ingredients first;
+        // fall back to proofing.hydrationPct only if no liquid ingredients are tagged.
+        let hydrationPct;
+        if (flourG > 0 && waterG > 0) {
+          hydrationPct = (waterG / flourG) * 100;
+        } else if (recipe.proofing && typeof recipe.proofing.hydrationPct === "number") {
+          hydrationPct = recipe.proofing.hydrationPct;
+        } else {
+          hydrationPct = ANCHOR_HYDRATION_PCT;
+        }
+        const meta = recipe.meta || {};
+        const baseYield = typeof meta.baseYield === "number" && meta.baseYield > 0 ? meta.baseYield : null;
+        const yieldUnit = meta.yieldUnit || "";
+        return { flourG, waterG, hydrationPct, baseYield, yieldUnit };
       }
 
       function getCalcState(recipe) {
@@ -1111,7 +1121,7 @@
         const scaleBlock = `
           <div class="calc-block">
             <div class="calc-header">
-              <span class="calc-title">Recipe Scaling Calculator</span>
+              <span class="calc-title">Scale This Recipe</span>
               <button type="button" class="calc-reset" data-action="reset" data-recipe="${esc(id)}">Reset 1&times;</button>
             </div>
             <div class="calc-row">
@@ -1124,6 +1134,12 @@
                 <label for="scale-${esc(id)}">Scale (&times;)</label>
                 <input id="scale-${esc(id)}" type="number" min="0.1" max="20" step="0.1" value="${Number(st.scale.toFixed(2))}" data-input="scale" data-recipe="${esc(id)}" />
               </div>
+              ${totals.baseYield ? `
+                <div class="calc-field">
+                  <label for="yield-${esc(id)}">${esc(totals.yieldUnit ? `Yield (${totals.yieldUnit})` : "Yield")}</label>
+                  <input id="yield-${esc(id)}" type="number" min="0.25" max="200" step="1" value="${Number((totals.baseYield * st.scale).toFixed(2))}" data-input="yield" data-recipe="${esc(id)}" />
+                </div>
+              ` : ""}
               ${totals.flourG > 0 ? `
                 <div class="calc-field">
                   <label for="flour-${esc(id)}">Total Flour (g)</label>
@@ -1137,7 +1153,7 @@
         const proofingBlock = hasProofing && yeastCalc ? `
           <div class="calc-block">
             <div class="calc-header">
-              <span class="calc-title">Proofing &amp; Yeast Calculator (Damhert GF 15&ndash;32 C)</span>
+              <span class="calc-title">Proofing &amp; Yeast Calculator &middot; ${totals.hydrationPct.toFixed(0)}% Recipe Hydration</span>
             </div>
             <div class="calc-row">
               <div class="calc-field">
@@ -1258,9 +1274,13 @@
         if (!card) return;
 
         const scaleInput = card.querySelector('input[data-input="scale"]');
+        const yieldInput = card.querySelector('input[data-input="yield"]');
         const flourInput = card.querySelector('input[data-input="flour"]');
         if (scaleInput && sourceInput !== "scale") {
           scaleInput.value = Number(st.scale.toFixed(2));
+        }
+        if (yieldInput && sourceInput !== "yield" && totals.baseYield) {
+          yieldInput.value = Number((totals.baseYield * st.scale).toFixed(2));
         }
         if (flourInput && sourceInput !== "flour" && totals.flourG > 0) {
           flourInput.value = Math.round(totals.flourG * st.scale);
@@ -1409,6 +1429,12 @@
           if (val > 0) {
             st.scale = val;
             updateCardCalculations(recipeId, "scale");
+          }
+        } else if (inputType === "yield") {
+          const val = parseFloat(el.value);
+          if (val > 0 && totals.baseYield) {
+            st.scale = val / totals.baseYield;
+            updateCardCalculations(recipeId, "yield");
           }
         } else if (inputType === "flour") {
           const val = parseFloat(el.value);

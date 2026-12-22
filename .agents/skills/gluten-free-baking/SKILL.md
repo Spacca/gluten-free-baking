@@ -97,18 +97,17 @@ Recipes are stored in the static recipe book at the workspace root ([index.html]
 Enforce these structural and functional rules whenever adding or updating recipes in `index.html`:
 
 1.  **Always preserve two distinct page sections:** The page must always organize recipes into two dedicated sections—**Approved Recipes** (`"status": "approved"`, for proved and confirmed formulas) and **Under Test** (`"status": "under-test"`, for formulas currently being tested and iterated on).
-2.  **Always support interactive recipe scaling on every recipe:** Every ingredient MUST be stored as a structured object `{ "name", "amount", "unit", "role", "note" }` (never plain strings) so the built-in **Recipe Scaling Calculator** can scale every ingredient up and down live via multiplier presets (`0.5x`, `1x`, `1.5x`, `2x`), custom scale input, or target total flour weight (`g`). Tag every flour, starch, Damhert mix, and nut meal in the dry base with `"role": "flour"` (and set `"amount": 0` for intentionally omitted salt/gums).
-3.  **Always enable the Proofing & Yeast Calculator on recipes that require proofing:** For any yeasted recipe (bread, pizza, focaccia, yeasted flatbreads, enriched doughs), include a `"proofing"` block:
+2.  **Always embed a recipe-specific Scaling Calculator (never a standalone generic calculator):** Every recipe card renders its own calculator driven directly by that recipe's parameters. Store every ingredient as a structured object `{ "name", "amount", "unit", "role", "note" }` (never plain strings), and set `meta.baseYield` + `meta.yieldUnit` (e.g. `2` + `"pizzas"`, `1` + `"loaf"`, `18` + `"cookies"`) so the user can scale that specific recipe up or down by multiplier (`0.5x`, `1x`, `1.5x`, `2x`, custom), by yield count, or by target total flour weight (`g`). Tag every flour, starch, Damhert mix, and nut meal in the dry base with `"role": "flour"` (and set `"amount": 0` for intentionally omitted salt/gums).
+3.  **Always embed a recipe-specific Proofing & Yeast Calculator on recipes that require proofing:** For any yeasted recipe (bread, pizza, focaccia, yeasted flatbreads, enriched doughs), include a `"proofing"` block with that recipe's defaults:
     ```json
     "proofing": {
       "enabled": true,
-      "defaultHours": 2.8,
+      "defaultHours": 4.0,
       "defaultTempC": 22,
-      "defaultYeastType": "idy",
-      "hydrationPct": 80
+      "defaultYeastType": "idy"
     }
     ```
-    Tag dough liquids with `"role": "water"` and the yeast ingredient with `"role": "yeast"`. This activates the interactive **Proofing & Yeast Calculator** (synced with `scripts/yeast_calc.py`), allowing the user to adjust **proofing time (h)**, **temperature (C)**, and **yeast type (`idy`, `ady`, `fresh`)** and automatically recalculating the yeast weight from the current (scaled) flour weight along with fermentation warnings. For non-yeasted recipes (cakes, cookies, crackers, shortcrust, pancakes, waffles), set `"proofing": null`.
+    Tag dough liquids with `"role": "water"` (with optional `"hydrationFactor"` for non-water liquids, e.g. `0.87` for milk; default `1.0`) and the yeast ingredient with `"role": "yeast"`. Each yeasted recipe's calculator shares the base fermentation formula from `scripts/yeast_calc.py` but **automatically inherits that recipe's own hydration % and scaled flour weight** (for example, a 60% hydration pizza recipe automatically feeds 60% hydration into its calculator; an 85% focaccia feeds 85%)—letting the user adjust only **proofing time (h)**, **temperature (C)**, and **yeast type (`idy`, `ady`, `fresh`)** to compute the exact yeast weight and surface fermentation warnings. For non-yeasted recipes (cakes, cookies, crackers, shortcrust, pancakes, waffles), set `"proofing": null`.
 4.  **Lifecycle workflow (`under-test` → `approved`):**
     - Log new or modified recipes with `"status": "under-test"`, today's `"updated"` date (`YYYY-MM-DD`), and an `"iterations"` note describing the test goal or tweak.
     - When the user confirms a recipe is proved and approved, record any final adjustments and tasting notes in `"iterations"` and promote `"status"` from `"under-test"` to `"approved"`.
