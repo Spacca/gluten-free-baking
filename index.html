@@ -230,6 +230,42 @@
       font-size: 0.9rem;
     }
 
+    .category-group {
+      margin-bottom: 1.75rem;
+    }
+
+    .category-group:last-child {
+      margin-bottom: 0;
+    }
+
+    .category-heading {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin: 0 0 0.85rem;
+      font-size: 0.92rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .category-heading::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    .category-count {
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 0.1rem 0.5rem;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
     .recipe-list {
       display: flex;
       flex-direction: column;
@@ -1313,23 +1349,50 @@
       }
 
       function renderSection(statusKey, title, description, items) {
-        const sorted = items.slice().sort((a, b) =>
-          String(b.updated || "").localeCompare(String(a.updated || ""))
-        );
         const emptyText = statusKey === "approved"
           ? "No proved recipes yet. Once an under-test formula is baked and confirmed, promote it here."
           : "No recipes currently under test. New gluten-free formulas start here while being calibrated and baked.";
+
+        let bodyHtml = "";
+        if (!items.length) {
+          bodyHtml = `<div class="empty-state"><p>${esc(emptyText)}</p></div>`;
+        } else {
+          const orderedCats = CATEGORIES.slice(1);
+          const extraCats = Array.from(
+            new Set(items.map(r => r.category || "Uncategorized").filter(c => !orderedCats.includes(c)))
+          );
+          const allCats = orderedCats.concat(extraCats);
+
+          bodyHtml = allCats
+            .map(cat => {
+              const groupItems = items
+                .filter(r => (r.category || "Uncategorized") === cat)
+                .sort((a, b) => String(b.updated || "").localeCompare(String(a.updated || "")));
+              if (!groupItems.length) return "";
+              return `
+                <div class="category-group" data-category-group="${esc(cat)}">
+                  <h3 class="category-heading">
+                    <span>${esc(cat)}</span>
+                    <span class="category-count">${groupItems.length}</span>
+                  </h3>
+                  <div class="recipe-list">
+                    ${groupItems.map(renderCard).join("")}
+                  </div>
+                </div>
+              `;
+            })
+            .filter(Boolean)
+            .join("");
+        }
 
         return `
           <section class="status-section" id="section-${statusKey}">
             <div class="section-heading ${statusKey}">
               <h2>${esc(title)}</h2>
-              <span class="section-count">${sorted.length}</span>
+              <span class="section-count">${items.length}</span>
             </div>
             <p class="section-desc">${esc(description)}</p>
-            <div class="recipe-list">
-              ${sorted.length ? sorted.map(renderCard).join("") : `<div class="empty-state"><p>${esc(emptyText)}</p></div>`}
-            </div>
+            ${bodyHtml}
           </section>
         `;
       }
