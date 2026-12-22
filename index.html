@@ -20,6 +20,9 @@
       --test-bg: #fef3dc;
       --test-ink: #8a5607;
       --test-border: #f0d399;
+      --warn-bg: #fff5e6;
+      --warn-border: #e5a94c;
+      --warn-ink: #7d4a00;
       --radius: 12px;
       --shadow: 0 2px 10px rgba(36, 28, 21, 0.05);
     }
@@ -42,7 +45,7 @@
     }
 
     .container {
-      max-width: 980px;
+      max-width: 1000px;
       margin: 0 auto;
     }
 
@@ -178,6 +181,55 @@
       padding: 1.75rem 1.25rem 3.5rem;
     }
 
+    .status-section {
+      margin-bottom: 2.5rem;
+    }
+
+    .status-section:last-child {
+      margin-bottom: 0;
+    }
+
+    .section-heading {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      margin: 0 0 1rem;
+      padding-bottom: 0.55rem;
+      border-bottom: 2px solid var(--border);
+    }
+
+    .section-heading h2 {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.4rem;
+    }
+
+    .section-heading.approved { border-bottom-color: var(--approved-border); }
+    .section-heading.under-test { border-bottom-color: var(--test-border); }
+
+    .section-count {
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 0.15rem 0.6rem;
+      border-radius: 999px;
+    }
+
+    .section-heading.approved .section-count {
+      background: var(--approved-bg);
+      color: var(--approved-ink);
+    }
+
+    .section-heading.under-test .section-count {
+      background: var(--test-bg);
+      color: var(--test-ink);
+    }
+
+    .section-desc {
+      margin: -0.5rem 0 1.15rem;
+      color: var(--ink-muted);
+      font-size: 0.9rem;
+    }
+
     .recipe-list {
       display: flex;
       flex-direction: column;
@@ -285,19 +337,180 @@
       color: var(--ink);
     }
 
+    /* Calculator panel */
+    .calc-panel {
+      background: var(--surface-alt);
+      border-bottom: 1px solid var(--border);
+      padding: 1rem 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+    }
+
+    .calc-block {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.85rem 1rem;
+    }
+
+    .calc-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: 0.65rem;
+    }
+
+    .calc-title {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .calc-reset {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--ink-muted);
+      padding: 0.2rem 0.55rem;
+      border-radius: 6px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .calc-reset:hover {
+      border-color: var(--accent);
+      color: var(--ink);
+    }
+
+    .calc-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      align-items: flex-end;
+    }
+
+    .preset-group {
+      display: flex;
+      gap: 0.3rem;
+      flex-wrap: wrap;
+    }
+
+    .preset-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--ink);
+      padding: 0.35rem 0.6rem;
+      border-radius: 6px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .preset-btn:hover {
+      border-color: var(--accent);
+    }
+
+    .preset-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .calc-field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+      min-width: 115px;
+    }
+
+    .calc-field label {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--ink-muted);
+      font-weight: 700;
+    }
+
+    .calc-field input,
+    .calc-field select {
+      padding: 0.38rem 0.55rem;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 0.88rem;
+      background: var(--bg);
+      color: var(--ink);
+      font-weight: 600;
+      outline: none;
+    }
+
+    .calc-field input:focus,
+    .calc-field select:focus {
+      border-color: var(--accent);
+      background: var(--surface);
+    }
+
+    .yeast-output {
+      margin-top: 0.75rem;
+      padding-top: 0.7rem;
+      border-top: 1px dashed var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem 1.25rem;
+      align-items: center;
+      font-size: 0.86rem;
+    }
+
+    .yeast-primary {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--ink);
+      background: var(--accent-soft);
+      padding: 0.28rem 0.65rem;
+      border-radius: 8px;
+    }
+
+    .yeast-equiv {
+      color: var(--ink-muted);
+      font-size: 0.82rem;
+    }
+
+    .yeast-warnings {
+      margin-top: 0.65rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    .yeast-warning {
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      color: var(--warn-ink);
+      padding: 0.45rem 0.7rem;
+      border-radius: 6px;
+      font-size: 0.82rem;
+      font-weight: 500;
+    }
+
     .recipe-body {
       padding: 1.25rem 1.5rem 1.5rem;
     }
 
     .two-col {
       display: grid;
-      grid-template-columns: minmax(240px, 1fr) minmax(300px, 1.45fr);
+      grid-template-columns: minmax(250px, 1fr) minmax(300px, 1.45fr);
       gap: 1.75rem;
     }
 
     @media (max-width: 720px) {
       .two-col { grid-template-columns: 1fr; }
-      .recipe-header, .recipe-body { padding-left: 1.1rem; padding-right: 1.1rem; }
+      .recipe-header, .calc-panel, .recipe-body { padding-left: 1.1rem; padding-right: 1.1rem; }
     }
 
     .recipe-section h3 {
@@ -308,6 +521,17 @@
       color: var(--accent);
       border-bottom: 1px solid var(--border);
       padding-bottom: 0.3rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+    }
+
+    .scale-tag {
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+      text-transform: none;
+      letter-spacing: 0;
     }
 
     .recipe-section + .recipe-section {
@@ -324,12 +548,19 @@
       display: flex;
       align-items: flex-start;
       gap: 0.55rem;
-      padding: 0.32rem 0;
+      padding: 0.34rem 0;
       border-bottom: 1px solid #f2ebe1;
       font-size: 0.93rem;
     }
 
     ul.ingredients li:last-child { border-bottom: none; }
+
+    ul.ingredients li.ing-yeast {
+      background: #fdf6f0;
+      margin: 0 -0.4rem;
+      padding: 0.4rem 0.4rem;
+      border-radius: 6px;
+    }
 
     ul.ingredients input[type="checkbox"] {
       margin-top: 0.3rem;
@@ -340,6 +571,16 @@
     ul.ingredients input[type="checkbox"]:checked + span {
       text-decoration: line-through;
       color: var(--ink-muted);
+    }
+
+    .ing-qty {
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .ing-note {
+      color: var(--ink-muted);
+      font-size: 0.85rem;
     }
 
     ol.method {
@@ -401,22 +642,15 @@
       background: var(--surface);
       border: 1px dashed var(--border);
       border-radius: var(--radius);
-      padding: 3rem 1.5rem;
+      padding: 2rem 1.25rem;
       text-align: center;
       color: var(--ink-muted);
     }
 
-    .empty-state h2 {
-      margin: 0 0 0.5rem;
-      font-family: Georgia, "Times New Roman", serif;
-      color: var(--ink);
-      font-size: 1.35rem;
-    }
-
     .empty-state p {
       max-width: 520px;
-      margin: 0.4rem auto;
-      font-size: 0.94rem;
+      margin: 0.3rem auto;
+      font-size: 0.92rem;
     }
 
     .card-actions {
@@ -453,7 +687,7 @@
     }
 
     @media print {
-      header .controls, .card-actions, footer { display: none !important; }
+      header .controls, .card-actions, footer, .preset-group, .calc-reset { display: none !important; }
       body { background: #fff; }
       article.recipe-card { box-shadow: none; break-inside: avoid; }
     }
@@ -473,9 +707,9 @@
       <div class="controls">
         <div class="controls-row">
           <div class="tabs" id="status-tabs">
-            <button class="filter-btn active" data-status="all">All</button>
-            <button class="filter-btn" data-status="approved">Approved</button>
-            <button class="filter-btn" data-status="under-test">Under Test</button>
+            <button class="filter-btn active" data-status="all">All Sections</button>
+            <button class="filter-btn" data-status="approved">Approved Only</button>
+            <button class="filter-btn" data-status="under-test">Under Test Only</button>
           </div>
           <div class="search-box">
             <input type="search" id="search-input" placeholder="Search recipes, ingredients, notes…" aria-label="Search recipes" />
@@ -487,18 +721,17 @@
   </header>
 
   <main>
-    <div class="container">
-      <div class="recipe-list" id="recipe-list"></div>
-    </div>
+    <div class="container" id="sections-root"></div>
   </main>
 
   <footer>
-    Maintained with the <code>gluten-free-baking</code> skill &middot; Metric weights (g / ml) &middot; Static site hosted on GitHub Pages
+    Maintained with the <code>gluten-free-baking</code> skill &middot; Metric weights (g / ml) &middot; Proofing model synced with <code>yeast_calc.py</code>
   </footer>
 
   <!--
     RECIPE DATA STORE (JSON)
-    Each recipe object follows this schema:
+    Each recipe object MUST follow this schema so both the Scaling Calculator and
+    (for yeasted doughs) the Proofing & Yeast Calculator work automatically:
     {
       "id": "url-friendly-slug",
       "title": "Recipe Name",
@@ -508,14 +741,23 @@
       "summary": "1-sentence calibration summary.",
       "meta": {
         "yield": "e.g. 1 loaf (24x11 cm tin)",
-        "oven": "e.g. 170 C static top/bottom",
-        "bakeTime": "e.g. 45-50 min",
-        "restTime": "e.g. 15 min batter rest + cool completely"
+        "oven": "e.g. 200 C static top/bottom",
+        "bakeTime": "e.g. 50-60 min",
+        "restTime": "e.g. 3 h proof at 22 C + cool completely"
       },
       "ingredients": [
-        "200 g Damhert White Bread Mix",
-        "0 g added salt (pre-salted mix)"
+        { "name": "Damhert White Bread Mix", "amount": 500, "unit": "g", "role": "flour", "note": "base mix" },
+        { "name": "Water", "amount": 400, "unit": "g", "role": "water", "note": "80% hydration" },
+        { "name": "Instant Dry Yeast (IDY)", "amount": 5, "unit": "g", "role": "yeast", "note": "auto-calculated when proofing is enabled" },
+        { "name": "Added salt", "amount": 0, "unit": "g", "role": "other", "note": "omitted (Damhert pre-salted)" }
       ],
+      "proofing": {
+        "enabled": true,
+        "defaultHours": 2.8,
+        "defaultTempC": 22,
+        "defaultYeastType": "idy",
+        "hydrationPct": 80
+      },
       "method": [
         "Step 1 text...",
         "Step 2 text..."
@@ -529,6 +771,11 @@
         "YYYY-MM-DD: Initial test notes..."
       ]
     }
+    Notes:
+    - Set "proofing": null (or omit it) for non-yeasted recipes (cakes, cookies, shortcrust, pancakes, etc.).
+    - Tag every flour/starch/mix/nut-meal in the dry base with "role": "flour" so flour-based scaling and yeast % work accurately.
+    - Tag primary dough water/liquid with "role": "water" (or specify proofing.hydrationPct explicitly).
+    - Tag the yeast line with "role": "yeast" so the Proofing & Yeast Calculator updates it live.
   -->
   <script id="recipes-data" type="application/json">
 []
@@ -546,6 +793,22 @@
         "Griddle Goods"
       ];
 
+      // Exact calibration constants mirrored from scripts/yeast_calc.py
+      const ANCHOR_HOURS = 2.8;
+      const ANCHOR_TEMP_C = 22.0;
+      const TEMP_DOUBLING_C = 8.5;
+      const ANCHOR_HYDRATION_PCT = 80.0;
+      const HYDRATION_SLOPE = 0.004;
+      const HYDRATION_MIN = 0.75;
+      const HYDRATION_MAX = 1.25;
+      const YEAST_EXPONENT = 0.85;
+      const YEAST_MULTIPLIERS = { idy: 1.0, ady: 1.25, fresh: 3.0 };
+      const YEAST_LABELS = {
+        idy: "Instant Dry Yeast (IDY)",
+        ady: "Active Dry Yeast (ADY)",
+        fresh: "Fresh Yeast"
+      };
+
       let recipes = [];
       try {
         recipes = JSON.parse(document.getElementById("recipes-data").textContent.trim() || "[]");
@@ -553,14 +816,17 @@
         console.error("Failed to parse #recipes-data JSON:", err);
       }
 
-      const state = {
+      const uiState = {
         status: "all",
         category: "All Categories",
         query: ""
       };
 
+      // Per-recipe interactive calculator state keyed by recipe id
+      const calcState = {};
+
       const statsEl = document.getElementById("stats");
-      const listEl = document.getElementById("recipe-list");
+      const rootEl = document.getElementById("sections-root");
       const catEl = document.getElementById("category-filters");
       const searchEl = document.getElementById("search-input");
 
@@ -570,6 +836,123 @@
           .replace(/</g, "&lt;")
           .replace(/>/g, "&gt;")
           .replace(/"/g, "&quot;");
+      }
+
+      function formatQty(val, unit) {
+        if (!Number.isFinite(val)) return "";
+        if (val === 0) return unit ? `0 ${unit}` : "0";
+        let str;
+        if (Math.abs(val) >= 100) {
+          str = String(Math.round(val));
+        } else if (Math.abs(val) >= 10) {
+          str = Number(val.toFixed(1)).toString();
+        } else {
+          str = Number(val.toFixed(2)).toString();
+        }
+        return unit ? `${str} ${unit}` : str;
+      }
+
+      function normalizeIngredients(recipe) {
+        return (recipe.ingredients || []).map(item => {
+          if (typeof item === "string") {
+            return { raw: item, scalable: false, role: "other" };
+          }
+          return {
+            name: item.name || "",
+            amount: typeof item.amount === "number" ? item.amount : null,
+            unit: item.unit || "",
+            role: item.role || "other",
+            note: item.note || "",
+            scalable: item.scalable !== false && typeof item.amount === "number"
+          };
+        });
+      }
+
+      function getBaseTotals(recipe) {
+        const ings = normalizeIngredients(recipe);
+        let flourG = 0;
+        let waterG = 0;
+        for (const ing of ings) {
+          if (typeof ing.amount === "number") {
+            if (ing.role === "flour") flourG += ing.amount;
+            if (ing.role === "water") waterG += ing.amount;
+          }
+        }
+        const explicitHydr = recipe.proofing && typeof recipe.proofing.hydrationPct === "number"
+          ? recipe.proofing.hydrationPct
+          : null;
+        const hydrationPct = explicitHydr !== null
+          ? explicitHydr
+          : (flourG > 0 && waterG > 0 ? (waterG / flourG) * 100 : ANCHOR_HYDRATION_PCT);
+        return { flourG, waterG, hydrationPct };
+      }
+
+      function getCalcState(recipe) {
+        const id = recipe.id || recipe.title;
+        if (!calcState[id]) {
+          const p = recipe.proofing || {};
+          calcState[id] = {
+            scale: 1.0,
+            hours: typeof p.defaultHours === "number" ? p.defaultHours : ANCHOR_HOURS,
+            tempC: typeof p.defaultTempC === "number" ? p.defaultTempC : ANCHOR_TEMP_C,
+            yeastType: YEAST_MULTIPLIERS[p.defaultYeastType] ? p.defaultYeastType : "idy"
+          };
+        }
+        return calcState[id];
+      }
+
+      // Exact port of scripts/yeast_calc.py calculate_yeast() based on flour weight
+      function calculateYeastFromFlour(flourG, hydrationPct, hours, tempC, yeastType) {
+        const safeHours = Math.max(0.1, Number(hours) || ANCHOR_HOURS);
+        const safeTemp = Number.isFinite(Number(tempC)) ? Number(tempC) : ANCHOR_TEMP_C;
+        const safeFlour = Math.max(0, Number(flourG) || 0);
+        const safeHydr = Math.max(0, Number(hydrationPct) || ANCHOR_HYDRATION_PCT);
+        const type = YEAST_MULTIPLIERS[yeastType] ? yeastType : "idy";
+
+        const fTemp = Math.pow(2.0, (safeTemp - ANCHOR_TEMP_C) / TEMP_DOUBLING_C);
+        const fHydr = Math.max(
+          HYDRATION_MIN,
+          Math.min(HYDRATION_MAX, 1.0 + HYDRATION_SLOPE * (safeHydr - ANCHOR_HYDRATION_PCT))
+        );
+
+        const idyPct = Math.pow(ANCHOR_HOURS / (safeHours * fTemp * fHydr), 1.0 / YEAST_EXPONENT);
+        const idyG = safeFlour * (idyPct / 100.0);
+        const adyG = idyG * YEAST_MULTIPLIERS.ady;
+        const freshG = idyG * YEAST_MULTIPLIERS.fresh;
+        const selectedG = idyG * YEAST_MULTIPLIERS[type];
+
+        const warnings = [];
+        if (safeTemp < 15.0) {
+          warnings.push(`Temperature (${safeTemp.toFixed(1)} C) is below 15 C: cold fermentation kinetics are outside the room-temp calibration (15–32 C) and estimates may be inaccurate.`);
+        }
+        if (safeTemp > 35.0) {
+          warnings.push(`Temperature (${safeTemp.toFixed(1)} C) exceeds 35 C: high risk of yeast heat stress and gluten-free dough collapse.`);
+        }
+        if (idyPct > 2.5) {
+          warnings.push(`IDY percentage (${idyPct.toFixed(2)}%) exceeds 2.5%: high risk of rapid GF over-proofing and crumb collapse.`);
+        }
+        if (idyPct < 0.05) {
+          warnings.push(`IDY percentage (${idyPct.toFixed(3)}%) is below 0.05%: tiny yeast dose may be difficult to weigh accurately without a 0.01 g precision scale.`);
+        }
+        if (safeHours > 18.0 && safeTemp >= 18.0) {
+          warnings.push(`Proofing time (${safeHours.toFixed(2)} h) exceeds 18 h at room temperature (${safeTemp.toFixed(1)} C): risk of over-fermentation, souring, or structural weakening in GF dough.`);
+        }
+
+        return {
+          flourG: safeFlour,
+          hydrationPct: safeHydr,
+          hours: safeHours,
+          tempC: safeTemp,
+          yeastType: type,
+          fTemp,
+          fHydr,
+          idyPct,
+          idyG,
+          adyG,
+          freshG,
+          selectedG,
+          warnings
+        };
       }
 
       function renderStats() {
@@ -584,22 +967,24 @@
 
       function renderCategories() {
         catEl.innerHTML = CATEGORIES.map(cat => `
-          <button class="filter-btn cat-btn ${state.category === cat ? "active" : ""}" data-category="${esc(cat)}">
+          <button class="filter-btn cat-btn ${uiState.category === cat ? "active" : ""}" data-category="${esc(cat)}">
             ${esc(cat)}
           </button>
         `).join("");
       }
 
-      function matches(recipe) {
-        if (state.status !== "all" && recipe.status !== state.status) return false;
-        if (state.category !== "All Categories" && recipe.category !== state.category) return false;
-        if (state.query) {
-          const q = state.query.toLowerCase();
+      function matchesFilters(recipe) {
+        if (uiState.category !== "All Categories" && recipe.category !== uiState.category) return false;
+        if (uiState.query) {
+          const q = uiState.query.toLowerCase();
+          const ingText = normalizeIngredients(recipe)
+            .map(i => i.raw || `${i.name} ${i.note}`)
+            .join(" ");
           const hay = [
             recipe.title,
             recipe.category,
             recipe.summary,
-            ...(recipe.ingredients || []),
+            ingText,
             ...(recipe.method || []),
             recipe.storage,
             recipe.allergens,
@@ -610,11 +995,93 @@
         return true;
       }
 
+      function renderIngredientRows(recipe) {
+        const ings = normalizeIngredients(recipe);
+        const st = getCalcState(recipe);
+        const totals = getBaseTotals(recipe);
+        const hasProofing = Boolean(recipe.proofing && recipe.proofing.enabled);
+        const scaledFlourG = totals.flourG * st.scale;
+        const yeastCalc = hasProofing
+          ? calculateYeastFromFlour(scaledFlourG, totals.hydrationPct, st.hours, st.tempC, st.yeastType)
+          : null;
+
+        let hasYeastRow = false;
+        const rows = ings.map(ing => {
+          if (ing.raw) {
+            return `<li><input type="checkbox" /><span>${esc(ing.raw)}</span></li>`;
+          }
+          if (hasProofing && ing.role === "yeast" && yeastCalc) {
+            hasYeastRow = true;
+            const qtyStr = formatQty(yeastCalc.selectedG, "g");
+            const label = YEAST_LABELS[yeastCalc.yeastType];
+            const note = `${yeastCalc.idyPct.toFixed(2)}% IDY eq. for ${yeastCalc.hours} h at ${yeastCalc.tempC} C`;
+            return `
+              <li class="ing-yeast">
+                <input type="checkbox" />
+                <span><span class="ing-qty">${esc(qtyStr)}</span> ${esc(label)} <span class="ing-note">(${esc(note)})</span></span>
+              </li>
+            `;
+          }
+          const scaledVal = ing.scalable ? ing.amount * st.scale : ing.amount;
+          const qtyStr = typeof scaledVal === "number" ? formatQty(scaledVal, ing.unit) : "";
+          const noteHtml = ing.note ? ` <span class="ing-note">(${esc(ing.note)})</span>` : "";
+          return `
+            <li>
+              <input type="checkbox" />
+              <span>${qtyStr ? `<span class="ing-qty">${esc(qtyStr)}</span> ` : ""}${esc(ing.name)}${noteHtml}</span>
+            </li>
+          `;
+        });
+
+        // If proofing is enabled but no ingredient had role:"yeast", append the calculated yeast row
+        if (hasProofing && !hasYeastRow && yeastCalc) {
+          const qtyStr = formatQty(yeastCalc.selectedG, "g");
+          const label = YEAST_LABELS[yeastCalc.yeastType];
+          const note = `${yeastCalc.idyPct.toFixed(2)}% IDY eq. for ${yeastCalc.hours} h at ${yeastCalc.tempC} C`;
+          rows.push(`
+            <li class="ing-yeast">
+              <input type="checkbox" />
+              <span><span class="ing-qty">${esc(qtyStr)}</span> ${esc(label)} <span class="ing-note">(${esc(note)})</span></span>
+            </li>
+          `);
+        }
+
+        return rows.join("");
+      }
+
+      function renderYeastResultHtml(yeastCalc) {
+        const label = YEAST_LABELS[yeastCalc.yeastType];
+        const warningsHtml = yeastCalc.warnings.length
+          ? `<div class="yeast-warnings">${yeastCalc.warnings.map(w => `<div class="yeast-warning">Warning: ${esc(w)}</div>`).join("")}</div>`
+          : "";
+
+        return `
+          <div class="yeast-output">
+            <span class="yeast-primary">${esc(label)}: ${yeastCalc.selectedG.toFixed(2)} g</span>
+            <span class="yeast-equiv">
+              Flour basis: <strong>${Math.round(yeastCalc.flourG)} g</strong> (${yeastCalc.hydrationPct.toFixed(0)}% hydr.) &middot;
+              IDY: <strong>${yeastCalc.idyG.toFixed(2)} g</strong> (${yeastCalc.idyPct.toFixed(2)}%) &middot;
+              ADY: <strong>${yeastCalc.adyG.toFixed(2)} g</strong> &middot;
+              Fresh: <strong>${yeastCalc.freshG.toFixed(2)} g</strong>
+            </span>
+          </div>
+          ${warningsHtml}
+        `;
+      }
+
       function renderCard(r) {
+        const id = r.id || r.title;
         const isApproved = r.status === "approved";
         const statusLabel = isApproved ? "Approved" : "Under Test";
         const statusClass = isApproved ? "approved" : "under-test";
         const meta = r.meta || {};
+        const st = getCalcState(r);
+        const totals = getBaseTotals(r);
+        const hasProofing = Boolean(r.proofing && r.proofing.enabled);
+        const scaledFlourG = totals.flourG * st.scale;
+        const yeastCalc = hasProofing
+          ? calculateYeastFromFlour(scaledFlourG, totals.hydrationPct, st.hours, st.tempC, st.yeastType)
+          : null;
 
         const metaItems = [
           ["Yield / Pan", meta.yield],
@@ -640,8 +1107,64 @@
           </div>
         ` : "";
 
+        const presets = [0.5, 1, 1.5, 2];
+        const scaleBlock = `
+          <div class="calc-block">
+            <div class="calc-header">
+              <span class="calc-title">Recipe Scaling Calculator</span>
+              <button type="button" class="calc-reset" data-action="reset" data-recipe="${esc(id)}">Reset 1&times;</button>
+            </div>
+            <div class="calc-row">
+              <div class="preset-group">
+                ${presets.map(mult => `
+                  <button type="button" class="preset-btn ${Math.abs(st.scale - mult) < 0.001 ? "active" : ""}" data-action="preset" data-recipe="${esc(id)}" data-scale="${mult}">${mult}&times;</button>
+                `).join("")}
+              </div>
+              <div class="calc-field">
+                <label for="scale-${esc(id)}">Scale (&times;)</label>
+                <input id="scale-${esc(id)}" type="number" min="0.1" max="20" step="0.1" value="${Number(st.scale.toFixed(2))}" data-input="scale" data-recipe="${esc(id)}" />
+              </div>
+              ${totals.flourG > 0 ? `
+                <div class="calc-field">
+                  <label for="flour-${esc(id)}">Total Flour (g)</label>
+                  <input id="flour-${esc(id)}" type="number" min="10" max="10000" step="10" value="${Math.round(scaledFlourG)}" data-input="flour" data-recipe="${esc(id)}" />
+                </div>
+              ` : ""}
+            </div>
+          </div>
+        `;
+
+        const proofingBlock = hasProofing && yeastCalc ? `
+          <div class="calc-block">
+            <div class="calc-header">
+              <span class="calc-title">Proofing &amp; Yeast Calculator (Damhert GF 15&ndash;32 C)</span>
+            </div>
+            <div class="calc-row">
+              <div class="calc-field">
+                <label for="hours-${esc(id)}">Proofing Time (h)</label>
+                <input id="hours-${esc(id)}" type="number" min="0.25" max="72" step="0.25" value="${st.hours}" data-input="hours" data-recipe="${esc(id)}" />
+              </div>
+              <div class="calc-field">
+                <label for="temp-${esc(id)}">Temperature (&deg;C)</label>
+                <input id="temp-${esc(id)}" type="number" min="2" max="45" step="0.5" value="${st.tempC}" data-input="temp" data-recipe="${esc(id)}" />
+              </div>
+              <div class="calc-field" style="min-width: 185px;">
+                <label for="ytype-${esc(id)}">Yeast Type</label>
+                <select id="ytype-${esc(id)}" data-input="yeastType" data-recipe="${esc(id)}">
+                  <option value="idy" ${st.yeastType === "idy" ? "selected" : ""}>Instant Dry Yeast (IDY, 1.0&times;)</option>
+                  <option value="ady" ${st.yeastType === "ady" ? "selected" : ""}>Active Dry Yeast (ADY, 1.25&times;)</option>
+                  <option value="fresh" ${st.yeastType === "fresh" ? "selected" : ""}>Fresh Yeast (3.0&times;)</option>
+                </select>
+              </div>
+            </div>
+            <div class="yeast-result" data-yeast-result="${esc(id)}">
+              ${renderYeastResultHtml(yeastCalc)}
+            </div>
+          </div>
+        ` : "";
+
         return `
-          <article class="recipe-card" id="${esc(r.id || "")}">
+          <article class="recipe-card" id="${esc(id)}" data-card="${esc(id)}">
             <div class="recipe-header">
               <div class="badge-row">
                 <span class="badge ${statusClass}">${statusLabel}</span>
@@ -662,14 +1185,20 @@
               ` : ""}
             </div>
 
+            <div class="calc-panel">
+              ${scaleBlock}
+              ${proofingBlock}
+            </div>
+
             <div class="recipe-body">
               <div class="two-col">
                 <div class="recipe-section">
-                  <h3>Metric Ingredients</h3>
-                  <ul class="ingredients">
-                    ${(r.ingredients || []).map(ing => `
-                      <li><input type="checkbox" /><span>${esc(ing)}</span></li>
-                    `).join("")}
+                  <h3>
+                    <span>Metric Ingredients</span>
+                    <span class="scale-tag" data-scale-tag="${esc(id)}">${Number(st.scale.toFixed(2))}&times; batch</span>
+                  </h3>
+                  <ul class="ingredients" data-ingredients="${esc(id)}">
+                    ${renderIngredientRows(r)}
                   </ul>
                 </div>
 
@@ -719,60 +1248,203 @@
         `;
       }
 
-      function renderList() {
-        const filtered = recipes
-          .filter(matches)
-          .sort((a, b) => {
-            if (a.status !== b.status) return a.status === "approved" ? -1 : 1;
-            return String(b.updated || "").localeCompare(String(a.updated || ""));
-          });
+      function updateCardCalculations(recipeId, sourceInput) {
+        const recipe = recipes.find(r => (r.id || r.title) === recipeId);
+        if (!recipe) return;
 
-        if (!filtered.length) {
-          if (!recipes.length) {
-            listEl.innerHTML = `
-              <div class="empty-state">
-                <h2>No recipes logged yet</h2>
-                <p>New gluten-free formulas engineered with the <strong>gluten-free-baking</strong> skill will appear here as <strong>Under Test</strong> and move to <strong>Approved</strong> once baked and confirmed.</p>
-              </div>
-            `;
-          } else {
-            listEl.innerHTML = `
-              <div class="empty-state">
-                <h2>No matching recipes</h2>
-                <p>Try clearing your search or switching the status or category filter.</p>
-              </div>
-            `;
-          }
-          return;
+        const st = getCalcState(recipe);
+        const totals = getBaseTotals(recipe);
+        const card = rootEl.querySelector(`article[data-card="${CSS.escape(recipeId)}"]`);
+        if (!card) return;
+
+        const scaleInput = card.querySelector('input[data-input="scale"]');
+        const flourInput = card.querySelector('input[data-input="flour"]');
+        if (scaleInput && sourceInput !== "scale") {
+          scaleInput.value = Number(st.scale.toFixed(2));
+        }
+        if (flourInput && sourceInput !== "flour" && totals.flourG > 0) {
+          flourInput.value = Math.round(totals.flourG * st.scale);
         }
 
-        listEl.innerHTML = filtered.map(renderCard).join("");
+        card.querySelectorAll('button[data-action="preset"]').forEach(btn => {
+          const mult = parseFloat(btn.dataset.scale);
+          btn.classList.toggle("active", Math.abs(st.scale - mult) < 0.001);
+        });
+
+        const tag = card.querySelector(`[data-scale-tag="${CSS.escape(recipeId)}"]`);
+        if (tag) tag.textContent = `${Number(st.scale.toFixed(2))}× batch`;
+
+        const ingList = card.querySelector(`[data-ingredients="${CSS.escape(recipeId)}"]`);
+        if (ingList) ingList.innerHTML = renderIngredientRows(recipe);
+
+        if (recipe.proofing && recipe.proofing.enabled) {
+          const yeastResultEl = card.querySelector(`[data-yeast-result="${CSS.escape(recipeId)}"]`);
+          if (yeastResultEl) {
+            const yeastCalc = calculateYeastFromFlour(
+              totals.flourG * st.scale,
+              totals.hydrationPct,
+              st.hours,
+              st.tempC,
+              st.yeastType
+            );
+            yeastResultEl.innerHTML = renderYeastResultHtml(yeastCalc);
+          }
+        }
       }
 
+      function renderSection(statusKey, title, description, items) {
+        const sorted = items.slice().sort((a, b) =>
+          String(b.updated || "").localeCompare(String(a.updated || ""))
+        );
+        const emptyText = statusKey === "approved"
+          ? "No proved recipes yet. Once an under-test formula is baked and confirmed, promote it here."
+          : "No recipes currently under test. New gluten-free formulas start here while being calibrated and baked.";
+
+        return `
+          <section class="status-section" id="section-${statusKey}">
+            <div class="section-heading ${statusKey}">
+              <h2>${esc(title)}</h2>
+              <span class="section-count">${sorted.length}</span>
+            </div>
+            <p class="section-desc">${esc(description)}</p>
+            <div class="recipe-list">
+              ${sorted.length ? sorted.map(renderCard).join("") : `<div class="empty-state"><p>${esc(emptyText)}</p></div>`}
+            </div>
+          </section>
+        `;
+      }
+
+      function renderPage() {
+        const filtered = recipes.filter(matchesFilters);
+        const approved = filtered.filter(r => r.status === "approved");
+        const underTest = filtered.filter(r => r.status === "under-test");
+
+        const parts = [];
+        if (uiState.status === "all" || uiState.status === "approved") {
+          parts.push(renderSection(
+            "approved",
+            "Approved Recipes",
+            "Tested, calibrated, and proved formulas ready to bake reliably.",
+            approved
+          ));
+        }
+        if (uiState.status === "all" || uiState.status === "under-test") {
+          parts.push(renderSection(
+            "under-test",
+            "Under Test",
+            "Active formulas currently being baked, adjusted, and iterated on.",
+            underTest
+          ));
+        }
+
+        rootEl.innerHTML = parts.join("");
+      }
+
+      // Filter listeners
       document.getElementById("status-tabs").addEventListener("click", e => {
         const btn = e.target.closest("button[data-status]");
         if (!btn) return;
-        state.status = btn.dataset.status;
+        uiState.status = btn.dataset.status;
         document.querySelectorAll("#status-tabs button").forEach(b => b.classList.toggle("active", b === btn));
-        renderList();
+        renderPage();
       });
 
       catEl.addEventListener("click", e => {
         const btn = e.target.closest("button[data-category]");
         if (!btn) return;
-        state.category = btn.dataset.category;
+        uiState.category = btn.dataset.category;
         renderCategories();
-        renderList();
+        renderPage();
       });
 
       searchEl.addEventListener("input", e => {
-        state.query = e.target.value.trim();
-        renderList();
+        uiState.query = e.target.value.trim();
+        renderPage();
+      });
+
+      // Calculator event delegation
+      rootEl.addEventListener("click", e => {
+        const btn = e.target.closest("button[data-action]");
+        if (!btn) return;
+        const recipeId = btn.dataset.recipe;
+        const recipe = recipes.find(r => (r.id || r.title) === recipeId);
+        if (!recipe) return;
+
+        const st = getCalcState(recipe);
+        if (btn.dataset.action === "preset") {
+          st.scale = parseFloat(btn.dataset.scale) || 1.0;
+          updateCardCalculations(recipeId, "preset");
+        } else if (btn.dataset.action === "reset") {
+          const p = recipe.proofing || {};
+          st.scale = 1.0;
+          st.hours = typeof p.defaultHours === "number" ? p.defaultHours : ANCHOR_HOURS;
+          st.tempC = typeof p.defaultTempC === "number" ? p.defaultTempC : ANCHOR_TEMP_C;
+          st.yeastType = YEAST_MULTIPLIERS[p.defaultYeastType] ? p.defaultYeastType : "idy";
+          const card = rootEl.querySelector(`article[data-card="${CSS.escape(recipeId)}"]`);
+          if (card) {
+            const hIn = card.querySelector('input[data-input="hours"]');
+            const tIn = card.querySelector('input[data-input="temp"]');
+            const ySel = card.querySelector('select[data-input="yeastType"]');
+            if (hIn) hIn.value = st.hours;
+            if (tIn) tIn.value = st.tempC;
+            if (ySel) ySel.value = st.yeastType;
+          }
+          updateCardCalculations(recipeId, "reset");
+        }
+      });
+
+      rootEl.addEventListener("input", e => {
+        const el = e.target;
+        const inputType = el.dataset && el.dataset.input;
+        if (!inputType) return;
+        const recipeId = el.dataset.recipe;
+        const recipe = recipes.find(r => (r.id || r.title) === recipeId);
+        if (!recipe) return;
+
+        const st = getCalcState(recipe);
+        const totals = getBaseTotals(recipe);
+
+        if (inputType === "scale") {
+          const val = parseFloat(el.value);
+          if (val > 0) {
+            st.scale = val;
+            updateCardCalculations(recipeId, "scale");
+          }
+        } else if (inputType === "flour") {
+          const val = parseFloat(el.value);
+          if (val > 0 && totals.flourG > 0) {
+            st.scale = val / totals.flourG;
+            updateCardCalculations(recipeId, "flour");
+          }
+        } else if (inputType === "hours") {
+          const val = parseFloat(el.value);
+          if (val > 0) {
+            st.hours = val;
+            updateCardCalculations(recipeId, "hours");
+          }
+        } else if (inputType === "temp") {
+          const val = parseFloat(el.value);
+          if (Number.isFinite(val)) {
+            st.tempC = val;
+            updateCardCalculations(recipeId, "temp");
+          }
+        }
+      });
+
+      rootEl.addEventListener("change", e => {
+        const el = e.target;
+        if (!el.dataset || el.dataset.input !== "yeastType") return;
+        const recipeId = el.dataset.recipe;
+        const recipe = recipes.find(r => (r.id || r.title) === recipeId);
+        if (!recipe) return;
+        const st = getCalcState(recipe);
+        st.yeastType = el.value;
+        updateCardCalculations(recipeId, "yeastType");
       });
 
       renderStats();
       renderCategories();
-      renderList();
+      renderPage();
     })();
   </script>
 </body>

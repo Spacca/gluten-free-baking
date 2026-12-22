@@ -92,14 +92,27 @@ Format every recipe in the user's language (English or Italian as prompted) with
 
 ### Step 6: Maintain the Recipe Book (`index.html`)
 
-Recipes are stored in the static recipe book at the workspace root ([index.html](../../../index.html)), which publishes directly via GitHub Pages and tracks both **`under-test`** and **`approved`** formulas inside its `<script id="recipes-data" type="application/json">` array.
+Recipes are stored in the static recipe book at the workspace root ([index.html](../../../index.html)), which publishes directly via GitHub Pages. All recipes live inside its `<script id="recipes-data" type="application/json">` array.
 
-Follow these rules when updating `index.html`:
+Enforce these structural and functional rules whenever adding or updating recipes in `index.html`:
 
-1.  **New or iterated recipes (`"status": "under-test"`):** When the user asks to save a newly formulated recipe for testing—or after designing a new formula and asking if they'd like it logged—add or update its entry in `#recipes-data` with `"status": "under-test"`, today's `"updated"` date (`YYYY-MM-DD`), and an entry in `"iterations"` noting what is being tested or changed.
-2.  **Tested and approved recipes (`"status": "approved"`):** When the user confirms a recipe succeeded, update any final tweaks, append the tasting/bake result to `"iterations"`, and change `"status"` from `"under-test"` to `"approved"`.
-3.  **Exact JSON entry schema:** Match the schema documented in the HTML comment above `#recipes-data` (`id`, `title`, `status`, `category`, `updated`, `summary`, `meta: { yield, oven, bakeTime, restTime }`, `ingredients`, `method`, `calibration: [{ parameter, adjustment, reason }]`, `storage`, `allergens`, `iterations`). Use one of the six category names: `"Bread"`, `"Cakes"`, `"Pizza & Flatbreads"`, `"Cookies & Crackers"`, `"Pastries"`, or `"Griddle Goods"`.
-4.  **Validate JSON:** After editing `index.html`, verify that the `#recipes-data` block parses cleanly as valid JSON before finishing.
+1.  **Always preserve two distinct page sections:** The page must always organize recipes into two dedicated sections—**Approved Recipes** (`"status": "approved"`, for proved and confirmed formulas) and **Under Test** (`"status": "under-test"`, for formulas currently being tested and iterated on).
+2.  **Always support interactive recipe scaling on every recipe:** Every ingredient MUST be stored as a structured object `{ "name", "amount", "unit", "role", "note" }` (never plain strings) so the built-in **Recipe Scaling Calculator** can scale every ingredient up and down live via multiplier presets (`0.5x`, `1x`, `1.5x`, `2x`), custom scale input, or target total flour weight (`g`). Tag every flour, starch, Damhert mix, and nut meal in the dry base with `"role": "flour"` (and set `"amount": 0` for intentionally omitted salt/gums).
+3.  **Always enable the Proofing & Yeast Calculator on recipes that require proofing:** For any yeasted recipe (bread, pizza, focaccia, yeasted flatbreads, enriched doughs), include a `"proofing"` block:
+    ```json
+    "proofing": {
+      "enabled": true,
+      "defaultHours": 2.8,
+      "defaultTempC": 22,
+      "defaultYeastType": "idy",
+      "hydrationPct": 80
+    }
+    ```
+    Tag dough liquids with `"role": "water"` and the yeast ingredient with `"role": "yeast"`. This activates the interactive **Proofing & Yeast Calculator** (synced with `scripts/yeast_calc.py`), allowing the user to adjust **proofing time (h)**, **temperature (C)**, and **yeast type (`idy`, `ady`, `fresh`)** and automatically recalculating the yeast weight from the current (scaled) flour weight along with fermentation warnings. For non-yeasted recipes (cakes, cookies, crackers, shortcrust, pancakes, waffles), set `"proofing": null`.
+4.  **Lifecycle workflow (`under-test` → `approved`):**
+    - Log new or modified recipes with `"status": "under-test"`, today's `"updated"` date (`YYYY-MM-DD`), and an `"iterations"` note describing the test goal or tweak.
+    - When the user confirms a recipe is proved and approved, record any final adjustments and tasting notes in `"iterations"` and promote `"status"` from `"under-test"` to `"approved"`.
+5.  **Exact schema & validation:** Match the JSON schema documented in the HTML comment above `#recipes-data` using one of the six category names (`"Bread"`, `"Cakes"`, `"Pizza & Flatbreads"`, `"Cookies & Crackers"`, `"Pastries"`, `"Griddle Goods"`). After any edit to `index.html`, validate that `#recipes-data` parses as valid JSON and that every recipe has structured numeric ingredients (plus `"proofing"` with `flour`/`water`/`yeast` roles if yeasted).
 
 Do not overwrite or silently delete previous entries without user confirmation; keep iteration history in `"iterations"` when refining a recipe.
 
