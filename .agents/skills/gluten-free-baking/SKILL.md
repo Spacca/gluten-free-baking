@@ -22,7 +22,14 @@ Load the relevant reference files and literature before formulating:
   - [resources/INDEX.md](./resources/INDEX.md) - Local Markdown literature archive (34 peer-reviewed GF baking papers organized by category under `resources/`). Consult relevant papers for the active category and mechanism.
   - [scripts/yeast_calc.py](./scripts/yeast_calc.py) - Standard-library yeast and proofing-time calculator calibrated for Damhert GF room-temperature doughs (15-32 C). Provides importable functions (`calculate_yeast`, `calculate_proofing_time`) and a CLI (`--total-weight`, `--hydration`, `--temp`, plus mutually exclusive `--hours` or `--yeast-g` with `--yeast-type {idy,ady,fresh}`) with built-in fermentation warnings.
 
-## Available Hydrocolloids (User Pantry)
+## User Pantry
+
+### Base Mixes
+
+  - **Damhert Gluten Free White Bread Mix** (default)
+  - **Damhert Gluten Free Brown Bread Mix**
+
+### Available Hydrocolloids
 
 Whenever a category override permits supplemental hydrocolloids (addensanti), select **strictly** from the user's pantry list below, while still respecting Damhert's built-in guar gum:
 
@@ -31,6 +38,10 @@ Whenever a category override permits supplemental hydrocolloids (addensanti), se
   - **Xanthan gum**
   - **Psyllium powder** (finely ground, not coarse husk)
   - **Carruba** (locust bean gum)
+
+### Functional Proteins & Structural Aids
+
+  - **Whey protein isolate (unflavored)** — Available as a neutral-flavored, heat-setting dairy protein to reinforce crumb structure, gas-cell stability, elasticity, and Maillard browning when a formula needs extra structural protein (dose conservatively and balance hydration/fat to avoid dryness or excessive crust darkening alongside Damhert's skimmed milk powder and dextrose).
 
 ## Workflow
 
@@ -47,7 +58,7 @@ Load `references/damhert-mix-profile.md`. Default to **Damhert Gluten Free White
 Apply these universal calibrations on every Damhert recipe:
 
   - **Account for pre-added salt (1.8% White / 1.6% Brown):** Keep as-is for savory bakes (only add salt if heavily diluted with unsalted flours). Omit all added salt in sweet bakes, and dilute Damhert with neutral flours, starches, or nut meals when the savory salt floor would overpower delicate sweetness.
-  - **Respect built-in guar gum:** Never stack full standard GF doses of xanthan or guar gum on top of Damhert mixes. Add supplemental hydrocolloids ONLY when permitted by the active category override, selecting strictly from the **Available Hydrocolloids (User Pantry)** list above.
+  - **Respect built-in guar gum:** Never stack full standard GF doses of xanthan or guar gum on top of Damhert mixes. Add supplemental hydrocolloids ONLY when permitted by the active category override, selecting strictly from the **Available Hydrocolloids** list under **User Pantry** above.
   - **Manage early gelatinization (~57 C) and rapid Maillard browning:** Gluten-free wheat starch sets early, and skimmed milk powder plus dextrose accelerate crust darkening. Calibrate oven temperature, heat mode (prefer static top/bottom over convection for starch-heavy cakes and cookies), and foil tenting accordingly.
   - **Account for functional ingredients:** Factor in water absorption capacity (WAC), lipid state (solid vs. liquid fat), soluble vs. insoluble fiber, protein film-forming capacity, and particle size for every secondary flour, starch, nut meal, cocoa, dairy, and egg component.
 
