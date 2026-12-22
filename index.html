@@ -816,7 +816,154 @@
     - Tag the yeast line with "role": "yeast" so the recipe's Proofing & Yeast Calculator updates it live.
   -->
   <script id="recipes-data" type="application/json">
-[]
+[
+  {
+    "id": "plumcake-allo-yogurt-damhert-white",
+    "title": "Gluten-Free Plumcake allo Yogurt (Damhert White Bread Mix)",
+    "status": "approved",
+    "category": "Cakes",
+    "updated": "2026-12-22",
+    "summary": "An Italian-style yogurt loaf cake calibrated around Damhert Gluten Free White Bread Mix—balancing its early-gelatinizing wheat starch, built-in guar gum, skimmed milk powder/dextrose, and 1.8% salt with 20% almond flour, tuned chemical leavening, pre-emulsified dairy/oil, and an in-pan hydration rest.",
+    "meta": {
+      "yield": "1 loaf (22–24 cm loaf pan)",
+      "baseYield": 1,
+      "yieldUnit": "loaf",
+      "oven": "165–170 °C static (top/bottom heat; avoid convection)",
+      "bakeTime": "45–50 min (check and tent loosely with foil at 25–30 min)",
+      "restTime": "10–12 min in-pan batter rest + 15 min in-pan cooling"
+    },
+    "ingredients": [
+      { "name": "Damhert Gluten Free White Bread Mix", "amount": 200, "unit": "g", "role": "flour", "note": "80% of dry base; supplies GF wheat starch, guar gum & 3.6 g salt" },
+      { "name": "Finely ground blanched almond flour", "amount": 50, "unit": "g", "role": "flour", "note": "20% dilution to lower salt/guar and add protein/lipids; nut-free swap: 50 g superfine white rice flour + 10 g extra neutral oil" },
+      { "name": "Whole eggs (room temperature)", "amount": 170, "unit": "g", "role": "other", "note": "3 large eggs" },
+      { "name": "Fine white sugar (caster/superfine)", "amount": 160, "unit": "g", "role": "other", "note": "64% flour basis; elevates starch gelatinization temp gently without scorching" },
+      { "name": "Full-fat plain natural yogurt (3.5–5% fat, room temp)", "amount": 250, "unit": "g", "role": "other", "note": "if using thick 10% Greek yogurt, stir in 30 ml milk so batter stays ribbon-fluid" },
+      { "name": "Neutral oil (high-oleic sunflower or rapeseed)", "amount": 80, "unit": "g", "role": "other", "note": "or 55 g neutral oil + 25 g melted, cooled unsalted butter for richer flavor" },
+      { "name": "Gluten-free baking powder", "amount": 8, "unit": "g", "role": "other", "note": "~2 level tsp (3.2% flour basis; optimized down from 12 g to prevent collapse & leavening sodium excess)" },
+      { "name": "Baking soda (sodium bicarbonate)", "amount": 1, "unit": "g", "role": "other", "note": "¼ tsp (0.4%); neutralizes ~half the yogurt's lactic acid for balanced pH and lift" },
+      { "name": "Pure vanilla extract", "amount": 10, "unit": "ml", "role": "other", "note": "2 tsp" },
+      { "name": "Organic lemon or orange zest", "amount": 3, "unit": "g", "role": "other", "note": "finely grated zest of 1 organic citrus fruit" },
+      { "name": "Added salt", "amount": 0, "unit": "g", "role": "other", "note": "omitted (Damhert White provides 3.6 g salt = 0.39% of total batter)" },
+      { "name": "Extra xanthan or guar gum", "amount": 0, "unit": "g", "role": "other", "note": "omitted (Damhert White already contains built-in guar gum)" }
+    ],
+    "proofing": null,
+    "method": [
+      "Prep pan and oven: Line a 22–24 cm loaf pan with parchment paper (leaving overhang on the long sides for clean lifting). Preheat the oven to 165–170 °C static (top/bottom heat); avoid fan/convection, which dries out starch-heavy crumbs and accelerates surface browning.",
+      "Pre-emulsify yogurt and oil: In a small bowl, whisk together the room-temperature yogurt, neutral oil (or oil + cooled melted butter), and vanilla extract until completely smooth and creamy. Pre-emulsifying coats oil droplets with dairy casein/whey so they do not deflate the whipped egg foam.",
+      "Whip eggs and sugar thoroughly: In a large bowl, beat the room-temperature eggs, fine white sugar, and citrus zest on medium-high speed for 4–5 minutes until pale, thick, and tripled in volume. This stable albumin foam supplies the primary structural lift in place of gluten.",
+      "Incorporate wet emulsion gently: Drop mixer speed to lowest (or switch to a flexible spatula) and fold or stream in the yogurt-oil emulsion in two additions just until combined—do not overmix or knock out trapped air.",
+      "Fold in sifted dry ingredients: Whisk and sift together the Damhert White mix, baking powder, and baking soda, then whisk in the almond flour. Fold into the wet mixture in two gentle additions with a spatula until completely smooth and lump-free. The finished batter should fall in thick, slow ribbons.",
+      "Rest directly in the pan (10–12 minutes): Transfer the batter immediately into the lined loaf pan, smooth the top, and let it rest undisturbed in the pan at room temperature for 10–12 minutes. Resting in situ allows the GF wheat starch and guar gum to hydrate evenly (preventing a dense, gummy bottom layer) without shearing the thixotropic gel or knocking out early CO₂ released by baking soda + yogurt.",
+      "Bake gently and monitor browning: Optionally draw a thin buttered knife or pipe a thin line of oil/soft butter lengthwise down the center for an even bakery split. Bake on the middle-lower rack for 45–50 minutes. Check at minute 25–30: if the top is already deep golden (due to Damhert's dextrose and skimmed milk powder), tent loosely with aluminum foil for the remainder of the bake.",
+      "Verify doneness and cool fully: Done when a wooden skewer inserted in the center comes out clean and an instant-read thermometer reads 94–96 °C in the core. Cool in the pan for 15 minutes so the gelatinized wheat-starch gel firms up, then lift out onto a wire rack and cool completely before slicing to avoid compressing the crumb."
+    ],
+    "calibration": [
+      {
+        "parameter": "Pre-salted base (1.8% salt)",
+        "adjustment": "0 g added salt; 20% swap with blanched almond flour (200 g Damhert + 50 g almond)",
+        "reason": "Cuts mix salt from 4.5 g to 3.6 g (0.39% of total 932 g batter), landing right in the 0.4–0.6% sweet-bake target so citrus and vanilla stay bright rather than savory."
+      },
+      {
+        "parameter": "Chemical leavening load",
+        "adjustment": "8 g GF baking powder (3.2%) + 1 g baking soda (0.4%) instead of 12 g BP + 1 g soda",
+        "reason": "1 g NaHCO₃ (11.9 mmol) neutralizes ~half the lactic acid in 250 g yogurt (~22–25 mmol) without turning batter alkaline. Lowering BP from 4.8% to 3.2% prevents over-expansion/collapse against early-setting wheat starch (~57.4 °C) and cuts ~1.1 g NaCl-equivalent leavening sodium."
+      },
+      {
+        "parameter": "Pure wheat starch (81.8% carbs, 1.3% protein) & fat balance",
+        "adjustment": "80 g liquid oil + 50 g almond flour + 3 whipped eggs + 250 g full-fat yogurt (total fat 53% flour / 14.2% batter; protein 17.5% flour)",
+        "reason": "Trimming added oil from 90 g to 80 g accounts for 25 g native almond lipids, preventing oil-induced egg-foam collapse while supplying ample liquid fat to retard amylopectin retrogradation (staling) for 3–4 days."
+      },
+      {
+        "parameter": "Built-in guar gum & batter rheology",
+        "adjustment": "0 g extra xanthan/guar + 10–12 min rest directly inside the lined loaf pan",
+        "reason": "Literature shows excess guar gum firms conventionally baked GF cakes; diluting Damhert 20% keeps gum at an optimal film-forming viscosity. Resting in the pan hydrates starch/guar uniformly without post-rest pouring shear or premature CO₂ loss."
+      },
+      {
+        "parameter": "Skimmed milk powder & dextrose",
+        "adjustment": "165–170 °C static top/bottom heat; foil tent check at 25–30 min; core target 94–96 °C",
+        "reason": "Reducing sugars (dextrose/lactose) and milk proteins accelerate Maillard browning; gentler static heat sets the starch interior before the crust scorches or dries out."
+      }
+    ],
+    "storage": "Store the completely cooled plumcake tightly wrapped or in an airtight cake dome at room temperature for 3–4 days (do not refrigerate, as cold temperatures accelerate wheat-starch amylopectin retrogradation). Slices freeze cleanly for up to 2 months.",
+    "allergens": "Contains gluten-free wheat starch, milk/lactose (yogurt plus skimmed milk powder in Damhert White), lupin (Damhert White), eggs, and tree nuts (almonds). May contain traces of soy, peanuts, and sesame.",
+    "iterations": [
+      "Original baseline: Tested & approved 200 g Damhert + 50 g almond flour yogurt plumcake (90 g oil, 12 g BP + 1 g soda, 15 min bowl rest).",
+      "2026-12-22 (Scientific Optimization): Reduced baking powder from 12 g to 8 g (3.2% flour basis) to eliminate excess chemical lift/collapse risk and trim ~1.1 g NaCl-eq leavening sodium; trimmed oil from 90 g to 80 g to account for 25 g native almond lipids (14.2% total batter fat); added yogurt+oil pre-emulsification to protect whipped egg foam; moved the 10–12 min hydration rest into the lined pan to preserve early baking-soda CO₂ and thixotropic batter structure; improved nut-free swap to 50 g superfine rice flour + 10 g oil to preserve the 20% salt/guar dilution."
+    ]
+  },
+  {
+    "id": "biscotti-pasta-frolla-senza-burro-damhert",
+    "title": "Biscotti di Pasta Frolla Senza Burro (Senza Glutine – Base Damhert)",
+    "status": "approved",
+    "category": "Cookies & Crackers",
+    "updated": "2026-12-22",
+    "summary": "Pasta frolla senza glutine e senza burro calibrata sul Damhert White Bread Mix, diluito al 56% con farina di mandorle pelate e farina di riso impalpabile, con ~42,5% di grassi totali emulsionati da tuorlo extra e lievitazione contenuta per biscotti friabili, stendibili senza crepe e a bordi netti.",
+    "meta": {
+      "yield": "~26–30 biscotti (Ø 5–6 cm, spessore 5–6 mm)",
+      "baseYield": 28,
+      "yieldUnit": "biscotti",
+      "oven": "165 °C statico (sopra/sotto; evitare ventilato)",
+      "bakeTime": "12–15 min",
+      "restTime": "40–45 min in frigo (4 °C) + 5 min su teglia calda"
+    },
+    "ingredients": [
+      { "name": "Damhert Gluten Free White Bread Mix", "amount": 140, "unit": "g", "role": "flour", "note": "56% della base secca; apporta amido di frumento GF, gomma di guar e 2,52 g sale" },
+      { "name": "Farina di mandorle pelate finissima", "amount": 60, "unit": "g", "role": "flour", "note": "24%; evitare farine integrali con buccia grossolana che irrigidiscono e crepano la frolla" },
+      { "name": "Farina di riso finissima impalpabile (<100 µm)", "amount": 50, "unit": "g", "role": "flour", "note": "20%; granulometria finissima per evitare sabbiosità (o amido di mais per frollini ancora più scioglievoli)" },
+      { "name": "Zucchero a velo senza glutine, setacciato", "amount": 85, "unit": "g", "role": "other", "note": "34% su farina; lo zucchero a velo commerciale (~3% amido di mais) migliora finezza e stabilità dell'olio" },
+      { "name": "Olio di semi di girasole alto oleico o olio di riso", "amount": 65, "unit": "g", "role": "other", "note": "oppure 45 g olio alto oleico + 20 g olio extravergine d'oliva delicato (alta stabilità ossidativa)" },
+      { "name": "Uovo intero medio (a temperatura ambiente fresca, ~16–18 °C)", "amount": 55, "unit": "g", "role": "other", "note": "1 uovo medio" },
+      { "name": "Tuorlo d'uovo (a temperatura ambiente fresca, ~16–18 °C)", "amount": 18, "unit": "g", "role": "other", "note": "1 tuorlo; la lecitina emulsiona stabilmente l'olio liquido" },
+      { "name": "Lievito per dolci senza glutine", "amount": 3, "unit": "g", "role": "other", "note": "~¾ cucchiaino raso (1,2% su farina; micro-porosità friabile senza effetto torta né perdita di forma)" },
+      { "name": "Scorza di limone bio finemente grattugiata", "amount": 3, "unit": "g", "role": "other", "note": "scorza di 1 limone (oppure 5 ml di estratto puro di vaniglia)" },
+      { "name": "Acqua freddissima (solo se necessaria)", "amount": 0, "unit": "ml", "role": "other", "note": "aggiungere 5–10 ml (1–2 cucchiaini) solo se l'impasto resta sabbioso con uova piccole" },
+      { "name": "Sale aggiunto", "amount": 0, "unit": "g", "role": "other", "note": "omesso (Damhert White fornisce 2,52 g sale = 0,53% impasto crudo / ~0,59% cotto)" },
+      { "name": "Gomma di xantano o guar aggiunta", "amount": 0, "unit": "g", "role": "other", "note": "omessa (Damhert White contiene già gomma di guar; eccessi induriscono e bloccano lo spread)" }
+    ],
+    "proofing": null,
+    "method": [
+      "Prepara un'emulsione stabile: In una ciotola mescola energicamente con una frusta a mano l'uovo intero, il tuorlo (a ~16–18 °C, non gelidi, così lo zucchero a velo si scioglie meglio e la lecitina emulsiona in modo più stretto), lo zucchero a velo setacciato e la scorza di limone fino a ottenere una crema liscia. Versa l'olio a filo continuando a mescolare per 1–2 minuti finché il composto appare omogeneo e leggermente addensato, senza incorporare aria in eccesso.",
+      "Unisci le polveri: Setaccia insieme il mix Damhert, la farina di riso impalpabile e il lievito, poi mescolali con la farina di mandorle. Incorpora le polveri nell'emulsione con una spatola o rapidamente a mano, schiacciando l'impasto solo quanto basta per compattarlo in un panetto liscio e omogeneo. Se risultasse ancora sabbioso (es. uova piccole), aggiungi 1 cucchiaino (5 ml) di acqua freddissima alla volta.",
+      "Riposo al freddo (40–45 minuti): Appiattisci il panetto a uno spessore di circa 2 cm, avvolgilo nella pellicola e lascialo riposare in frigorifero a 4 °C per 40–45 minuti. Questo stabilizza l'emulsione olio-uova e consente all'amido di frumento deglutinato, alla farina di riso e alla gomma di guar di idratarsi in modo uniforme, eliminando granulosità e crepe in stesura.",
+      "Stesura e taglio: Preriscalda il forno a 165 °C in modalità statica (sopra/sotto) e fodera una teglia con carta forno. Stendi la frolla tra due fogli di carta forno a uno spessore uniforme di 5–6 mm e ricava i biscotti con uno stampino da 5–6 cm. Disponili sulla teglia distanziati di 2–3 cm. Rimpasta brevemente i ritagli e ripeti; se l'impasto si scalda (>22 °C) o vuoi bordi ultra-definiti, fai riposare la teglia già tagliata in frigo per 10 minuti prima di infornare.",
+      "Cottura controllata a 165 °C statico: Cuoci sul ripiano centrale per 12–15 minuti. Sforna appena i bordi diventano leggermente dorati e la superficie è opaca ma ancora chiara: il latte scremato in polvere e il destrosio del mix Damhert innescano una reazione di Maillard molto rapida e possono scurire o rendere amari i bordi se protratti.",
+      "Raffreddamento in due fasi: Lascia riposare i biscotti sulla teglia calda per 5 minuti senza toccarli (il calore residuo completa l'evaporazione dell'umidità verso una bassa a_w e stabilizza amido e saccarosio), poi trasferiscili su una gratella fino a completo raffreddamento per sviluppare la friabilità e la croccantezza definitive."
+    ],
+    "calibration": [
+      {
+        "parameter": "Diluizione del mix Damhert (56%)",
+        "adjustment": "140 g Damhert + 60 g mandorle pelate + 50 g farina di riso impalpabile (250 g totali)",
+        "reason": "Porta il sale pre-dosato (1,8%) a 2,52 g (0,53% su impasto crudo, ~0,59% su biscotto cotto dopo il calo peso dell'11%), centrando la fascia dolce 0,4–0,6%, e riduce la gomma di guar intrinseca evitando l'effetto indurente e anti-spread dimostrato dagli idrocolloidi nei biscotti GF (Reaz et al. 2023)."
+      },
+      {
+        "parameter": "Grassi totali (~42,5% su farina)",
+        "adjustment": "65 g olio alto oleico/riso + lipidi naturali di 60 g mandorle (30 g) e uova (10,3 g)",
+        "reason": "Nei biscotti GF scendere al 20% di grassi aumenta drasticamente la durezza di frattura (~5,6× rispetto al 40% di grassi, Yalcin 2026). Mantenere ~42,5% su farina riveste i granuli di amido garantendo morso friabile e scioglievole anche senza burro; gli oli ricchi di acido oleico migliorano la conservabilità."
+      },
+      {
+        "parameter": "Emulsione tuorlo + zucchero a velo",
+        "adjustment": "1 uovo (55 g) + 1 tuorlo (18 g) a ~16–18 °C; 85 g zucchero a velo setacciato",
+        "reason": "La lecitina del tuorlo a temperatura fresca-ambiente crea una micro-emulsione O/A più stretta che trattiene l'olio in cottura senza trasudazione; lo zucchero a velo si scioglie completamente nella bassa umidità libera (~20% su farina / ~10,5% su impasto) dando superficie fine e croccantezza uniforme."
+      },
+      {
+        "parameter": "Lievitazione chimica contenuta",
+        "adjustment": "3 g lievito per dolci GF (1,2% su farina, ridotto da 4 g)",
+        "reason": "In una frolla all'olio (senza aria intrappolata dalla montatura del burro plastico) l'1,2% crea micro-porosità friabile evitando sia biscotti troppo compatti sia gonfiamenti eccessivi, bordi sfocati e sodio superfluo."
+      },
+      {
+        "parameter": "Granulometria e cottura a 165 °C statico",
+        "adjustment": "Farina di riso <100 µm + riposo 40–45 min a 4 °C + cottura 165 °C statico + 5 min su teglia",
+        "reason": "La granulometria impalpabile elimina la percezione sabbiosa; i 10–15 °C sotto lo standard compensano la rapida reazione di Maillard di latte scremato in polvere e destrosio nel mix Damhert, mentre la sosta su teglia calda riduce l'attività dell'acqua (a_w) fissando la croccantezza."
+      }
+    ],
+    "storage": "Conserva i biscotti completamente raffreddati in un barattolo di vetro o scatola di latta ermetica a temperatura ambiente fino a 7–10 giorni. L'uso di olio alto oleico (o olio di riso) e la bassa umidità residua mantengono a lungo friabilità e pulizia aromatica.",
+    "allergens": "Contiene amido di frumento deglutinato, latte/lattosio (il Damhert White Bread Mix contiene latte scremato in polvere, anche se la ricetta è senza burro), lupino (nel mix Damhert), uova e frutta a guscio (mandorle). Può contenere tracce di soia, arachidi e sesamo.",
+    "iterations": [
+      "Versione iniziale testata: 150 g Damhert (60%) + 55 g mandorle + 45 g farina di riso, 4 g lievito, 85 g zucchero a velo, 65 g olio, 1 uovo + 1 tuorlo, riposo 30–40 min.",
+      "2026-12-22 (Ottimizzazione scientifica): Diluito Damhert da 60% a 56% (140 g Damhert + 60 g mandorle + 50 g farina di riso impalpabile <100 µm) per portare il sale sul biscotto cotto dentro la fascia ideale (~0,59% cotto / 0,53% crudo), ridurre lievemente la gomma di guar intrinseca e alzare i grassi totali al ~42,5% su farina; ridotto il lievito da 4 g a 3 g (1,2%) per bordi più nitidi e minor sodio; precisata la temperatura fresca-ambiente (~16–18 °C) delle uova per un'emulsione olio-lecitina più stabile e aggiunto riposo 40–45 min (più 10 min opzionali in teglia in frigo)."
+    ]
+  }
+]
   </script>
 
   <script>
