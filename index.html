@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gluten-Free Baking — Recipe Book</title>
+  <style>
+    :root {
+      --bg: #faf7f2;
+      --surface: #ffffff;
+      --surface-alt: #f4eee4;
+      --ink: #241c15;
+      --ink-muted: #6b5d50;
+      --border: #e5dacb;
+      --accent: #a6522b;
+      --accent-soft: #f6e6dc;
+      --approved-bg: #e3f3e8;
+      --approved-ink: #1e6036;
+      --approved-border: #b8dfc4;
+      --test-bg: #fef3dc;
+      --test-ink: #8a5607;
+      --test-border: #f0d399;
+      --radius: 12px;
+      --shadow: 0 2px 10px rgba(36, 28, 21, 0.05);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 2rem 1.25rem 1.5rem;
+    }
+
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+    }
+
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.75rem;
+    }
+
+    h1 {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(1.6rem, 3vw, 2.2rem);
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .subtitle {
+      margin: 0.35rem 0 0;
+      color: var(--ink-muted);
+      font-size: 0.95rem;
+    }
+
+    .stats {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      font-size: 0.85rem;
+    }
+
+    .stat-pill {
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--ink-muted);
+      font-weight: 600;
+    }
+
+    .stat-pill.approved {
+      background: var(--approved-bg);
+      color: var(--approved-ink);
+      border-color: var(--approved-border);
+    }
+
+    .stat-pill.under-test {
+      background: var(--test-bg);
+      color: var(--test-ink);
+      border-color: var(--test-border);
+    }
+
+    .controls {
+      margin-top: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .tabs, .categories {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
+    button.filter-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink-muted);
+      padding: 0.42rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    button.filter-btn:hover {
+      border-color: var(--accent);
+      color: var(--ink);
+    }
+
+    button.filter-btn.active {
+      background: var(--ink);
+      color: #fff;
+      border-color: var(--ink);
+    }
+
+    button.cat-btn {
+      font-size: 0.8rem;
+      padding: 0.3rem 0.7rem;
+      font-weight: 500;
+    }
+
+    button.cat-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .search-box {
+      flex: 1 1 220px;
+      max-width: 320px;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 0.48rem 0.85rem;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      font-size: 0.9rem;
+      background: var(--bg);
+      color: var(--ink);
+      outline: none;
+    }
+
+    .search-box input:focus {
+      border-color: var(--accent);
+      background: var(--surface);
+    }
+
+    main {
+      padding: 1.75rem 1.25rem 3.5rem;
+    }
+
+    .recipe-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    article.recipe-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .recipe-header {
+      padding: 1.35rem 1.5rem 1.1rem;
+      border-bottom: 1px solid var(--border);
+      background: linear-gradient(180deg, #fff 0%, #fcfaf6 100%);
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      align-items: center;
+      margin-bottom: 0.55rem;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+      border: 1px solid transparent;
+    }
+
+    .badge.approved {
+      background: var(--approved-bg);
+      color: var(--approved-ink);
+      border-color: var(--approved-border);
+    }
+
+    .badge.under-test {
+      background: var(--test-bg);
+      color: var(--test-ink);
+      border-color: var(--test-border);
+    }
+
+    .badge.category {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .recipe-date {
+      margin-left: auto;
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+    }
+
+    .recipe-title {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.45rem;
+      line-height: 1.25;
+    }
+
+    .recipe-summary {
+      margin: 0.5rem 0 0;
+      color: var(--ink-muted);
+      font-size: 0.95rem;
+    }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 0.65rem;
+      margin-top: 1rem;
+      padding-top: 0.9rem;
+      border-top: 1px dashed var(--border);
+    }
+
+    .meta-item {
+      background: var(--surface-alt);
+      padding: 0.5rem 0.7rem;
+      border-radius: 8px;
+    }
+
+    .meta-label {
+      display: block;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ink-muted);
+      font-weight: 700;
+    }
+
+    .meta-value {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .recipe-body {
+      padding: 1.25rem 1.5rem 1.5rem;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: minmax(240px, 1fr) minmax(300px, 1.45fr);
+      gap: 1.75rem;
+    }
+
+    @media (max-width: 720px) {
+      .two-col { grid-template-columns: 1fr; }
+      .recipe-header, .recipe-body { padding-left: 1.1rem; padding-right: 1.1rem; }
+    }
+
+    .recipe-section h3 {
+      margin: 0 0 0.7rem;
+      font-size: 0.95rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--accent);
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.3rem;
+    }
+
+    .recipe-section + .recipe-section {
+      margin-top: 1.4rem;
+    }
+
+    ul.ingredients {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    ul.ingredients li {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.55rem;
+      padding: 0.32rem 0;
+      border-bottom: 1px solid #f2ebe1;
+      font-size: 0.93rem;
+    }
+
+    ul.ingredients li:last-child { border-bottom: none; }
+
+    ul.ingredients input[type="checkbox"] {
+      margin-top: 0.3rem;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    ul.ingredients input[type="checkbox"]:checked + span {
+      text-decoration: line-through;
+      color: var(--ink-muted);
+    }
+
+    ol.method {
+      margin: 0;
+      padding-left: 1.25rem;
+    }
+
+    ol.method li {
+      margin-bottom: 0.6rem;
+      font-size: 0.94rem;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table.calibration {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+    }
+
+    table.calibration th,
+    table.calibration td {
+      text-align: left;
+      padding: 0.55rem 0.7rem;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    table.calibration th {
+      background: var(--surface-alt);
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--ink-muted);
+    }
+
+    .notes-box {
+      background: var(--surface-alt);
+      border-left: 3px solid var(--accent);
+      padding: 0.85rem 1rem;
+      border-radius: 0 8px 8px 0;
+      font-size: 0.92rem;
+    }
+
+    .notes-box p { margin: 0.25rem 0; }
+
+    .iterations {
+      margin: 0;
+      padding-left: 1.15rem;
+      font-size: 0.9rem;
+      color: var(--ink-muted);
+    }
+
+    .iterations li { margin-bottom: 0.35rem; }
+
+    .empty-state {
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+      padding: 3rem 1.5rem;
+      text-align: center;
+      color: var(--ink-muted);
+    }
+
+    .empty-state h2 {
+      margin: 0 0 0.5rem;
+      font-family: Georgia, "Times New Roman", serif;
+      color: var(--ink);
+      font-size: 1.35rem;
+    }
+
+    .empty-state p {
+      max-width: 520px;
+      margin: 0.4rem auto;
+      font-size: 0.94rem;
+    }
+
+    .card-actions {
+      display: flex;
+      justify-content: flex-end;
+      padding: 0.65rem 1.5rem;
+      border-top: 1px solid var(--border);
+      background: #fcfaf6;
+    }
+
+    .print-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink-muted);
+      padding: 0.3rem 0.75rem;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .print-btn:hover {
+      border-color: var(--accent);
+      color: var(--ink);
+    }
+
+    footer {
+      text-align: center;
+      padding: 1.5rem 1rem 2.5rem;
+      color: var(--ink-muted);
+      font-size: 0.83rem;
+      border-top: 1px solid var(--border);
+    }
+
+    @media print {
+      header .controls, .card-actions, footer { display: none !important; }
+      body { background: #fff; }
+      article.recipe-card { box-shadow: none; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <div class="header-top">
+        <div>
+          <h1>Gluten-Free Baking Recipe Book</h1>
+          <p class="subtitle">Precision formulas calibrated around Damhert White &amp; Brown Bread Mixes</p>
+        </div>
+        <div class="stats" id="stats"></div>
+      </div>
+
+      <div class="controls">
+        <div class="controls-row">
+          <div class="tabs" id="status-tabs">
+            <button class="filter-btn active" data-status="all">All</button>
+            <button class="filter-btn" data-status="approved">Approved</button>
+            <button class="filter-btn" data-status="under-test">Under Test</button>
+          </div>
+          <div class="search-box">
+            <input type="search" id="search-input" placeholder="Search recipes, ingredients, notes…" aria-label="Search recipes" />
+          </div>
+        </div>
+        <div class="categories" id="category-filters"></div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <div class="recipe-list" id="recipe-list"></div>
+    </div>
+  </main>
+
+  <footer>
+    Maintained with the <code>gluten-free-baking</code> skill &middot; Metric weights (g / ml) &middot; Static site hosted on GitHub Pages
+  </footer>
+
+  <!--
+    RECIPE DATA STORE (JSON)
+    Each recipe object follows this schema:
+    {
+      "id": "url-friendly-slug",
+      "title": "Recipe Name",
+      "status": "approved" | "under-test",
+      "category": "Bread" | "Cakes" | "Pizza & Flatbreads" | "Cookies & Crackers" | "Pastries" | "Griddle Goods",
+      "updated": "YYYY-MM-DD",
+      "summary": "1-sentence calibration summary.",
+      "meta": {
+        "yield": "e.g. 1 loaf (24x11 cm tin)",
+        "oven": "e.g. 170 C static top/bottom",
+        "bakeTime": "e.g. 45-50 min",
+        "restTime": "e.g. 15 min batter rest + cool completely"
+      },
+      "ingredients": [
+        "200 g Damhert White Bread Mix",
+        "0 g added salt (pre-salted mix)"
+      ],
+      "method": [
+        "Step 1 text...",
+        "Step 2 text..."
+      ],
+      "calibration": [
+        { "parameter": "Salt floor", "adjustment": "0 g added salt", "reason": "Damhert White contains 1.8% salt." }
+      ],
+      "storage": "Shelf-life and storage instructions.",
+      "allergens": "Allergen notes (remember Damhert mix contains skimmed milk powder and lupin).",
+      "iterations": [
+        "YYYY-MM-DD: Initial test notes..."
+      ]
+    }
+  -->
+  <script id="recipes-data" type="application/json">
+[]
+  </script>
+
+  <script>
+    (function () {
+      const CATEGORIES = [
+        "All Categories",
+        "Bread",
+        "Cakes",
+        "Pizza & Flatbreads",
+        "Cookies & Crackers",
+        "Pastries",
+        "Griddle Goods"
+      ];
+
+      let recipes = [];
+      try {
+        recipes = JSON.parse(document.getElementById("recipes-data").textContent.trim() || "[]");
+      } catch (err) {
+        console.error("Failed to parse #recipes-data JSON:", err);
+      }
+
+      const state = {
+        status: "all",
+        category: "All Categories",
+        query: ""
+      };
+
+      const statsEl = document.getElementById("stats");
+      const listEl = document.getElementById("recipe-list");
+      const catEl = document.getElementById("category-filters");
+      const searchEl = document.getElementById("search-input");
+
+      function esc(str) {
+        return String(str ?? "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function renderStats() {
+        const approved = recipes.filter(r => r.status === "approved").length;
+        const underTest = recipes.filter(r => r.status === "under-test").length;
+        statsEl.innerHTML = `
+          <span class="stat-pill">${recipes.length} Total</span>
+          <span class="stat-pill approved">${approved} Approved</span>
+          <span class="stat-pill under-test">${underTest} Under Test</span>
+        `;
+      }
+
+      function renderCategories() {
+        catEl.innerHTML = CATEGORIES.map(cat => `
+          <button class="filter-btn cat-btn ${state.category === cat ? "active" : ""}" data-category="${esc(cat)}">
+            ${esc(cat)}
+          </button>
+        `).join("");
+      }
+
+      function matches(recipe) {
+        if (state.status !== "all" && recipe.status !== state.status) return false;
+        if (state.category !== "All Categories" && recipe.category !== state.category) return false;
+        if (state.query) {
+          const q = state.query.toLowerCase();
+          const hay = [
+            recipe.title,
+            recipe.category,
+            recipe.summary,
+            ...(recipe.ingredients || []),
+            ...(recipe.method || []),
+            recipe.storage,
+            recipe.allergens,
+            ...(recipe.iterations || [])
+          ].join(" ").toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      }
+
+      function renderCard(r) {
+        const isApproved = r.status === "approved";
+        const statusLabel = isApproved ? "Approved" : "Under Test";
+        const statusClass = isApproved ? "approved" : "under-test";
+        const meta = r.meta || {};
+
+        const metaItems = [
+          ["Yield / Pan", meta.yield],
+          ["Oven", meta.oven],
+          ["Bake Time", meta.bakeTime],
+          ["Rest / Proof", meta.restTime]
+        ].filter(([, v]) => v);
+
+        const calibrationRows = (r.calibration || []).map(row => `
+          <tr>
+            <td><strong>${esc(row.parameter)}</strong></td>
+            <td>${esc(row.adjustment)}</td>
+            <td>${esc(row.reason)}</td>
+          </tr>
+        `).join("");
+
+        const iterationsHtml = (r.iterations && r.iterations.length) ? `
+          <div class="recipe-section">
+            <h3>Test &amp; Iteration Log</h3>
+            <ul class="iterations">
+              ${r.iterations.map(it => `<li>${esc(it)}</li>`).join("")}
+            </ul>
+          </div>
+        ` : "";
+
+        return `
+          <article class="recipe-card" id="${esc(r.id || "")}">
+            <div class="recipe-header">
+              <div class="badge-row">
+                <span class="badge ${statusClass}">${statusLabel}</span>
+                ${r.category ? `<span class="badge category">${esc(r.category)}</span>` : ""}
+                ${r.updated ? `<span class="recipe-date">Updated ${esc(r.updated)}</span>` : ""}
+              </div>
+              <h2 class="recipe-title">${esc(r.title)}</h2>
+              ${r.summary ? `<p class="recipe-summary">${esc(r.summary)}</p>` : ""}
+              ${metaItems.length ? `
+                <div class="meta-grid">
+                  ${metaItems.map(([label, val]) => `
+                    <div class="meta-item">
+                      <span class="meta-label">${esc(label)}</span>
+                      <span class="meta-value">${esc(val)}</span>
+                    </div>
+                  `).join("")}
+                </div>
+              ` : ""}
+            </div>
+
+            <div class="recipe-body">
+              <div class="two-col">
+                <div class="recipe-section">
+                  <h3>Metric Ingredients</h3>
+                  <ul class="ingredients">
+                    ${(r.ingredients || []).map(ing => `
+                      <li><input type="checkbox" /><span>${esc(ing)}</span></li>
+                    `).join("")}
+                  </ul>
+                </div>
+
+                <div class="recipe-section">
+                  <h3>Method</h3>
+                  <ol class="method">
+                    ${(r.method || []).map(step => `<li>${esc(step)}</li>`).join("")}
+                  </ol>
+                </div>
+              </div>
+
+              ${calibrationRows ? `
+                <div class="recipe-section" style="margin-top: 1.5rem;">
+                  <h3>Technical Calibration</h3>
+                  <div class="table-wrap">
+                    <table class="calibration">
+                      <thead>
+                        <tr>
+                          <th>Parameter / Mix Trait</th>
+                          <th>Recipe Adjustment</th>
+                          <th>Baking Science Reason</th>
+                        </tr>
+                      </thead>
+                      <tbody>${calibrationRows}</tbody>
+                    </table>
+                  </div>
+                </div>
+              ` : ""}
+
+              ${(r.storage || r.allergens) ? `
+                <div class="recipe-section">
+                  <h3>Storage &amp; Allergen Notes</h3>
+                  <div class="notes-box">
+                    ${r.storage ? `<p><strong>Storage:</strong> ${esc(r.storage)}</p>` : ""}
+                    ${r.allergens ? `<p><strong>Allergens:</strong> ${esc(r.allergens)}</p>` : ""}
+                  </div>
+                </div>
+              ` : ""}
+
+              ${iterationsHtml}
+            </div>
+
+            <div class="card-actions">
+              <button class="print-btn" onclick="window.print()">Print</button>
+            </div>
+          </article>
+        `;
+      }
+
+      function renderList() {
+        const filtered = recipes
+          .filter(matches)
+          .sort((a, b) => {
+            if (a.status !== b.status) return a.status === "approved" ? -1 : 1;
+            return String(b.updated || "").localeCompare(String(a.updated || ""));
+          });
+
+        if (!filtered.length) {
+          if (!recipes.length) {
+            listEl.innerHTML = `
+              <div class="empty-state">
+                <h2>No recipes logged yet</h2>
+                <p>New gluten-free formulas engineered with the <strong>gluten-free-baking</strong> skill will appear here as <strong>Under Test</strong> and move to <strong>Approved</strong> once baked and confirmed.</p>
+              </div>
+            `;
+          } else {
+            listEl.innerHTML = `
+              <div class="empty-state">
+                <h2>No matching recipes</h2>
+                <p>Try clearing your search or switching the status or category filter.</p>
+              </div>
+            `;
+          }
+          return;
+        }
+
+        listEl.innerHTML = filtered.map(renderCard).join("");
+      }
+
+      document.getElementById("status-tabs").addEventListener("click", e => {
+        const btn = e.target.closest("button[data-status]");
+        if (!btn) return;
+        state.status = btn.dataset.status;
+        document.querySelectorAll("#status-tabs button").forEach(b => b.classList.toggle("active", b === btn));
+        renderList();
+      });
+
+      catEl.addEventListener("click", e => {
+        const btn = e.target.closest("button[data-category]");
+        if (!btn) return;
+        state.category = btn.dataset.category;
+        renderCategories();
+        renderList();
+      });
+
+      searchEl.addEventListener("input", e => {
+        state.query = e.target.value.trim();
+        renderList();
+      });
+
+      renderStats();
+      renderCategories();
+      renderList();
+    })();
+  </script>
+</body>
+</html>
