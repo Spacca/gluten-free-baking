@@ -1045,89 +1045,96 @@
   },
   {
     "id": "pan-di-spagna-eritritolo-20cm-damhert",
-    "title": "Pan di Spagna Senza Glutine con Eritritolo v2 (Ø 20 cm – Metodo Chiffon, Base Damhert White)",
-    "status": "under-test",
+    "title": "Pan di Spagna Senza Glutine con Eritritolo v3 (Ø 20 cm – Metodo Chiffon, Base Damhert White)",
+    "status": "approved",
     "category": "Cakes",
     "updated": "2026-12-23",
-    "summary": "Versione v2 semplificata in 4 passaggi e validata con simulazione fisica (bake_sim.py: PASS, margine MODERATE) per eliminare collasso e grumi bianchi: farina di riso finissima + WPI al posto della fecola di patate, metodo chiffon veloce (tutte le polveri frustate insieme nei tuorli, zero bagnomaria, eritritolo tutto negli albumi), pareti NON unte e raffreddamento capovolto.",
+    "summary": "Versione v3 calibrata per massima leggerezza e sviluppo in forno mantenendo zero collasso (bake_sim.py: PASS 0,0, margine MODERATE): eritritolo diviso (40 g negli albumi sotto saturazione + 25 g sciolti nel latte tiepido con i tuorli), crema tuorli resa fluida con 45 ml latte + 20 g olio + ⅓ di meringa frustata energicamente prima dell'incorporamento delicato, lievito portato a 3 g e 80 g Damhert + 60 g farina di riso + 20 g WPI.",
     "meta": {
-      "yield": "1 torta Ø 20 cm (~513 g impasto; usare 0,25× nel calcolatore per un micro-test da 1 uovo in stampo alto Ø 10 cm / ramequin)",
+      "yield": "1 torta Ø 20 cm (~524 g impasto; usare 0,25× nel calcolatore per un micro-test da 1 uovo in stampo alto Ø 10 cm / ramequin)",
       "baseYield": 1,
       "yieldUnit": "torta Ø 20 cm",
-      "oven": "160–165 °C statico (sopra/sotto, NO ventilato)",
+      "oven": "165 °C statico (sopra/sotto, NO ventilato)",
       "bakeTime": "35–42 min (coprire con alluminio al min 22–25; cuore 95–97 °C)",
       "restTime": "Raffreddamento 100% capovolto nello stampo fino a temperatura ambiente (~60–90 min)"
     },
     "ingredients": [
       {
         "name": "Damhert Gluten Free White Bread Mix",
-        "amount": 85,
+        "amount": 80,
         "unit": "g",
         "role": "flour",
-        "note": "53,1% base secca; apporta amido di frumento deglutinato, gomma di guar diluita (0,80% su secco) e 1,53 g di sale"
+        "note": "50,0% base secca; leggermente ridotto da 85 g per abbassare il guar integrato (0,75% su secco) e posticipare la gelatinizzazione"
       },
       {
         "name": "Farina di riso bianco finissima impalpabile (<100 µm)",
-        "amount": 55,
+        "amount": 60,
         "unit": "g",
         "role": "flour",
-        "note": "34,4% base secca; sostituisce la fecola di patate (picco viscosità 3.082 cP vs 12.143 cP) eliminando la contrazione elastica del gel e apportando 7,8% proteine"
+        "note": "37,5% base secca; picco viscosità basso (3.082 cP) e gelatinizzazione tardiva (70,2 °C) per dare più tempo alla spinta in forno"
       },
       {
         "name": "Proteine isolate del siero di latte (WPI neutre)",
         "amount": 20,
         "unit": "g",
         "role": "flour",
-        "note": "12,5% base secca; porta le proteine della base secca da 0,9% a 14,4%, creando un reticolo termo-coagulante (72–78 °C) che compensa l'assenza di glutine e saccarosio"
+        "note": "12,5% base secca; porta le proteine della base secca al 14,6% garantendo la tenuta anti-collasso senza saccarosio"
       },
       {
         "name": "Albumi d'uovo (a temperatura ambiente)",
         "amount": 145,
         "unit": "g",
         "role": "other",
-        "note": "da 4 uova grandi (~36 g/albume)"
+        "note": "da 4 uova grandi (~36 g/albume); montare DA SOLI in planetaria (mai insieme ai tuorli)"
       },
       {
         "name": "Tuorli d'uovo (a temperatura ambiente)",
         "amount": 75,
         "unit": "g",
         "role": "other",
-        "note": "da 4 uova grandi (~18–19 g/tuorlo)"
+        "note": "da 4 uova grandi (~18–19 g/tuorlo); emulsionano olio e idratano le polveri nella Ciotola 2"
       },
       {
-        "name": "Eritritolo polverizzato a velo",
-        "amount": 65,
+        "name": "Eritritolo polverizzato a velo (per gli albumi – Ciotola 1)",
+        "amount": 40,
         "unit": "g",
         "role": "other",
-        "note": "frullare finemente a velo (12,7% impasto); va tutto negli albumi senza dividerlo. Per più dolcezza aggiungere 4–6 gocce di stevia liquida"
+        "note": "frullare finemente a velo; 30,6 g/100 g acqua negli albumi (0,83× saturazione a 20 °C → si scioglie al 100% dando una meringa gonfia e lucida)"
       },
       {
-        "name": "Latte intero tiepido/caldo (~40–45 °C)",
-        "amount": 40,
+        "name": "Eritritolo polverizzato a velo (per tuorli e latte – Ciotola 2)",
+        "amount": 25,
+        "unit": "g",
+        "role": "other",
+        "note": "si scioglie all'istante nel latte caldo (45–50 °C) e aggiunge fluidità alla crema di tuorli; totale eritritolo 65 g (12,4% impasto; opzionali 4–6 gocce stevia liquida)"
+      },
+      {
+        "name": "Latte intero caldo (~45–50 °C)",
+        "amount": 45,
         "unit": "ml",
         "role": "other",
-        "note": "oppure 40 ml acqua tiepida; permette di frustare tutte le polveri nei tuorli in un colpo solo"
+        "note": "oppure 45 ml acqua calda; scioglie i 25 g di eritritolo e idrata guar/WPI nella Ciotola 2"
       },
       {
         "name": "Olio di semi neutro (girasole alto oleico o colza)",
-        "amount": 15,
+        "amount": 20,
         "unit": "g",
         "role": "other",
-        "note": "~17 ml (2,9% impasto; ridotto da 25 g per non indebolire le pareti della schiuma pur ritardando il raffermamento)"
+        "note": "~22 ml (3,8% impasto); rende la Ciotola 2 più fluida e morbida senza aggiungere acqua di vapore"
       },
       {
         "name": "Lievito per dolci senza glutine",
-        "amount": 2,
+        "amount": 3,
         "unit": "g",
         "role": "other",
-        "note": "~½ cucchiaino raso (1,25% su base secca; dimezzato da 4 g per evitare sovra-espansione e collasso)"
+        "note": "~¾ cucchiaino raso (1,88% su base secca; alzato da 2 g per +50% di spinta CO₂ restando sotto la soglia anti-collasso del 2,2%)"
       },
       {
         "name": "Succo di limone fresco",
         "amount": 4,
         "unit": "ml",
         "role": "other",
-        "note": "~1 cucchiaino (oppure 1 g di cremor tartaro) negli albumi per stabilizzare la meringa"
+        "note": "~1 cucchiaino (oppure 1 g cremor tartaro) negli albumi per stabilizzare la meringa"
       },
       {
         "name": "Estratto naturale di vaniglia",
@@ -1148,50 +1155,52 @@
         "amount": 0,
         "unit": "g",
         "role": "other",
-        "note": "omesso intenzionalmente (Damhert White + WPI forniscono 1,63 g di sale = 0,32% sull'impasto totale)"
+        "note": "omesso intenzionalmente (Damhert White + WPI forniscono 1,54 g di sale = 0,29% sull'impasto totale)"
       },
       {
         "name": "Gomma di xantano o guar extra",
         "amount": 0,
         "unit": "g",
         "role": "other",
-        "note": "omessi intenzionalmente (il guar integrato in Damhert diluito al 53,1% è sufficiente)"
+        "note": "omessi intenzionalmente (il guar integrato in Damhert diluito al 50% = 0,75% su secco è sufficiente)"
       }
     ],
     "proofing": null,
     "method": [
-      "Monta gli albumi (Ciotola 1): Preriscalda il forno a 160–165 °C statico (NO ventilato) e fodera SOLO il fondo di uno stampo da 20 cm con carta forno lasciando le pareti completamente pulite e NON unte. Monta gli albumi (145 g) con il succo di limone (4 ml) finché schiumano, poi aggiungi tutti i 65 g di eritritolo polverizzato a velo e monta a picchi morbidi-stabili lucidi (non secchi).",
-      "Frusta tuorli e tutte le polveri insieme (Ciotola 2 – zero grumi): Mescola con frusta a mano tuorli (75 g), latte tiepido (40 ml), olio (15 g), vaniglia (5 ml) e scorza di limone (2 g). Versa dentro tutte le polveri insieme (85 g Damhert + 55 g farina di riso + 20 g WPI + 2 g lievito) più 1 cucchiaiata abbondante degli albumi montati, e frusta energicamente ~30 secondi fino a ottenere una crema 100% liscia e senza grumi.",
-      "Unisci in 2 riprese e versa nello stampo: Incorpora gli albumi montati rimasti nella Ciotola 2 in 2 volte con una spatola dal basso verso l'alto. Versa subito nello stampo a pareti nude, livella e batti 1 sola volta piano sul tavolo.",
-      "Cuoci e raffredda CAPOVOLTO: Cuoci sul ripiano medio-basso a 160–165 °C statico per 35–42 minuti, appoggiando un foglio di alluminio sopra al minuto 22–25 per evitare eccessiva doratura. Sforna quando rimbalza al tocco e il cuore raggiunge 95–97 °C, poi capovolgi subito lo stampo a testa in giù (appoggiato su 2–3 tazze o su una gratella) e lascia raffreddare completamente (60–90 min) prima di staccare i bordi con una lama sottile."
+      "Prepara stampo, forno e polveri: Preriscalda il forno a 165 °C statico (NO ventilato). Fodera SOLO il fondo di uno stampo da 20 cm con carta forno lasciando le pareti completamente pulite e NON unte. Pesa in una ciotolina tutte le polveri insieme (80 g Damhert + 60 g farina di riso + 20 g WPI + 3 g lievito) e mescolale con un cucchiaio.",
+      "Monta SOLO gli albumi (Ciotola 1 – planetaria): Nella ciotola pulitissima della planetaria monta gli albumi a temperatura ambiente (145 g) con il succo di limone (4 ml) a velocità media finché schiumano bianchi. Aggiungi in 2–3 volte i 40 g di eritritolo a velo e monta fino a picchi morbidi-stabili, lucidi ed elastici (punta leggermente ricurva sulla frusta, mai granulosa/asciutta).",
+      "Prepara la crema di tuorli fluida (Ciotola 2 – frusta a mano): In una seconda ciotola ampia sciogli i 25 g di eritritolo nel latte caldo (45 ml a 45–50 °C), poi aggiungi tuorli (75 g), olio (20 g), vaniglia (5 ml) e scorza di limone (2 g) e frusta bene. Versa tutte le polveri preparate e frusta energicamente per ~20–30 secondi fino a ottenere una pasta omogenea senza grumi.",
+      "Fluidifica con ⅓ di meringa, poi incorpora il resto: Preleva circa ⅓ degli albumi montati (~60 g) e frustali energicamente nella Ciotola 2 con la frusta a mano (senza paura di smontare questa prima quota!): la pasta diventerà subito una crema lucida e fluida a nastro. Passa alla spatola e incorpora i restanti ⅔ di albumi in 2 riprese, delicatamente dal basso verso l'alto, fermandoti appena non vedi più striature bianche.",
+      "Cuoci e raffredda CAPOVOLTO: Versa subito nello stampo a pareti nude, livella delicatamente e batti 1 sola volta piano sul tavolo. Cuoci sul ripiano medio-basso a 165 °C statico per 35–42 minuti, appoggiando un foglio di alluminio sopra al minuto 22–25 per evitare eccessiva doratura. Sforna quando rimbalza al tocco e il cuore raggiunge 95–97 °C, poi capovolgi subito lo stampo a testa in giù (appoggiato su 2–3 tazze o su una gratella) e lascia raffreddare completamente (60–90 min) prima di staccare i bordi con una lama sottile."
     ],
     "calibration": [
       {
-        "parameter": "Ricostruzione impalcatura secca e proteica (anti-collasso)",
-        "adjustment": "160 g base secca (31,2% impasto): 85 g Damhert + 55 g farina di riso fine + 20 g WPI; proteine secche 14,4% (vs 0,9% v1)",
-        "reason": "Senza glutine né matrice vetrosa del saccarosio (Tg eritritolo ≈ −42 °C), una base di soli amidi al 24% collassa sotto il vuoto di condensazione del vapore. La farina di riso abbassa il picco di viscosità da 7.988 cP (fecola v1) a 4.630 cP riducendo la contrazione del gel, mentre 20 g di WPI creano un reticolo proteico termo-coagulante rigido."
+        "parameter": "Eritritolo diviso (40 g albumi + 25 g latte caldo/tuorli)",
+        "adjustment": "Ciotola 1 a 30,6 g/100 g acqua (0,83× limite 20 °C) invece di 49,7 g/100 g (1,34× sovrassaturo in v2)",
+        "reason": "Evita cristalli indisciolti e raffreddamento endotermico eccessivo nella meringa, massimizzando volume ed elasticità degli albumi montati; i 25 g sciolti nel latte caldo fluidificano invece la Ciotola 2."
       },
       {
-        "parameter": "Zero grumi e semplificazione in 4 passaggi",
-        "adjustment": "Tutte le polveri frustate insieme nei tuorli + 40 ml latte tiepido + 1 cucchiaiata di albumi; 65 g eritritolo a velo tutto negli albumi",
-        "reason": "Elimina bagnomaria, pesature doppie dell'eritritolo e incorporamenti alternati. Frustare Damhert+WPI nei liquidi idrata completamente il guar evitando i grumi bianchi; una volta uniti i due composti, la concentrazione di eritritolo scende a 31,0 g/100 g acqua (100% sciolto) e a 47,2 g/100 g dopo cottura (1,28×)."
+        "parameter": "Fluidificazione Ciotola 2 (anti-sgonfiamento in incorporamento)",
+        "adjustment": "Latte 45 ml (+5 ml) + olio 20 g (+5 g) + ⅓ di meringa frustata energicamente prima dell'incorporamento",
+        "reason": "Porta il rapporto fluido/secco della Ciotola 2 da 0,58 (pasta dura in v2) a 1,01 (crema fluida a nastro) prima che arrivino i restanti ⅔ di meringa, riducendo drasticamente lo sforzo di spatolatura e la perdita d'aria."
       },
       {
-        "parameter": "Controllo spinta, olio e aderenza alle pareti dello stampo",
-        "adjustment": "Lievito 2 g (1,25%), olio 15 g (2,9%), pareti dello stampo NON unte, cottura 95–97 °C, raffreddamento 100% capovolto",
-        "reason": "Evita sovra-espansione e indebolimento lipidico delle pareti cellulari. Le pareti nude bloccano il ritiro orizzontale e il raffreddamento capovolto sfrutta la gravità per stabilizzare il reticolo."
+        "parameter": "Spinta in forno e finestra di gelatinizzazione",
+        "adjustment": "80 g Damhert + 60 g farina di riso + 20 g WPI; lievito 3 g (1,88% su secco) e cottura a 165 °C statico",
+        "reason": "Spostare 5 g da Damhert a riso abbassa il guar allo 0,75%, riduce il picco di viscosità a 4.561 cP e alza leggermente la temperatura media di gelatinizzazione (63,0 °C), mentre +1 g di lievito e 165 °C pieni danno più spinta prima del fissaggio termico."
       },
       {
         "parameter": "Validazione simulatore fisico (bake_sim.py)",
-        "adjustment": "Verdict PASS (Risk 0,0/100), Safety Margin MODERATE (nessun FAIL anche con ±10% uova/liquidi o +10 °C forno)",
-        "reason": "Tutti gli 8 alert CRITICAL della v1 sono risolti; consigliato micro-test da 1 uovo (0,25× nel calcolatore) in stampo alto Ø 10 cm prima della torta intera."
+        "adjustment": "Verdict PASS (Risk 0,0/100), Safety Margin MODERATE (nessun FAIL anche con ±10% uova/liquidi, +25% perdita umidità o +10 °C forno)",
+        "reason": "Mantiene intatta l'impalcatura anti-collasso (base secca 30,5%, proteine secche 14,6%, rapporto proteine rete/acqua 0,181, idratazione 133,7%) risolvendo al contempo la perdita di volume."
       }
     ],
     "storage": "Una volta completamente freddo, avvolgere strettamente in pellicola alimentare o conservare sotto campana ermetica a temperatura ambiente per 2–3 giorni. NON conservare in frigorifero a vuoto (il freddo accelera retrogradazione dell'amido e ricristallizzazione dell'eritritolo). Si congela ottimamente in pellicola + alluminio fino a 2 mesi.",
     "allergens": "Contiene amido di frumento deglutinato, latte/lattosio e sieroproteine (latte scremato in Damhert White + latte intero + WPI), lupino (Damhert White) e uova. Può contenere tracce di frutta a guscio, arachidi, soia e sesamo.",
     "iterations": [
       "2026-12-23 (v1 – fallita): Prima formulazione Ø 20 cm (80 g Damhert + 40 g fecola di patate, 220 g uova intere a bagnomaria, 85 g eritritolo, 35 ml latte, 25 g olio, 4 g lievito, pareti unte). Esito test reale: bellissimo in forno, ma massiccio ritiro sia verticale che orizzontale in raffreddamento + briciole bianche non amalgamate. Diagnosi confermata da bake_sim.py (FAIL 100/100).",
-      "2026-12-23 (v2 semplificata – da testare): Metodo chiffon rapido in 4 passaggi senza bagnomaria né divisione di farine/eritritolo (85 g Damhert + 55 g farina di riso fine + 20 g WPI, 145 g albumi + 75 g tuorli, 65 g eritritolo a velo tutto negli albumi, 40 ml latte tiepido, 15 g olio, 2 g lievito GF, pareti NON unte, cottura 95–97 °C, raffreddamento capovolto). Validata con bake_sim.py: PASS (risk 0,0, margine MODERATE)."
+      "2026-12-23 (v2 – testata con variante uova intere): Formula v2 (85 g Damhert + 55 g riso + 20 g WPI, 65 g eritritolo, 40 ml latte, 15 g olio, 2 g lievito) eseguita montando uova intere + eritritolo in planetaria. Esito test reale: mollica uniforme e ZERO collasso/ritiro (molto meglio di v1!), ma la montata si è sgonfiata all'aggiunta delle polveri dando crescita medio-bassa e struttura molto densa. Confermata sia la tenuta della base proteico-amilacea sia la necessità di montare gli albumi separati evitando sovrassaturazione in Ciotola 1 e pasta troppo dura in Ciotola 2.",
+      "2026-12-23 (v3 – approvata): Metodo chiffon ottimizzato anti-sgonfiamento: 80 g Damhert + 60 g farina di riso + 20 g WPI, eritritolo diviso (40 g negli albumi in planetaria + 25 g sciolti in 45 ml latte caldo con tuorli), 20 g olio, 3 g lievito GF, fluidificazione Ciotola 2 con ⅓ di meringa frustata prima dell'incorporamento in 2 riprese, 165 °C statico, pareti nude e raffreddamento capovolto. Validata con bake_sim.py (PASS, risk 0,0, margine MODERATE) e confermata da test reale riuscito: promossa in Ricette Approvate."
     ]
   }
 ]
