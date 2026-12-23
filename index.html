@@ -1,233 +1,592 @@
 <!DOCTYPE html>
-<html lang="it">
+<html lang="it" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Ricettario Senza Glutine — Panificazione e Pasticceria</title>
   <style>
+    /* =========================================================================
+       1. DESIGN TOKENS — WARM ARTISANAL BAKERY (LIGHT & DARK, WCAG AA >= 4.5:1)
+       ========================================================================= */
     :root {
-      --bg: #faf7f2;
+      --bg: #f8f4ed;
       --surface: #ffffff;
-      --surface-alt: #f4eee4;
-      --ink: #241c15;
-      --ink-muted: #6b5d50;
-      --border: #e5dacb;
-      --accent: #a6522b;
-      --accent-soft: #f6e6dc;
-      --approved-bg: #e3f3e8;
-      --approved-ink: #1e6036;
-      --approved-border: #b8dfc4;
-      --test-bg: #fef3dc;
-      --test-ink: #8a5607;
-      --test-border: #f0d399;
-      --warn-bg: #fff5e6;
-      --warn-border: #e5a94c;
-      --warn-ink: #7d4a00;
-      --radius: 12px;
-      --shadow: 0 2px 10px rgba(36, 28, 21, 0.05);
+      --surface-2: #f2ebe0;
+      --surface-hover: #ebe2d4;
+      --ink: #1f1914;
+      --ink-secondary: #4e4238;
+      --ink-muted: #65564a;
+      --border: #e4d9c9;
+      --border-strong: #d1c0a8;
+
+      --accent: #9a441e;
+      --accent-hover: #7d3515;
+      --accent-soft: #f8eae2;
+      --accent-on-soft: #853816;
+      --accent-border: #e4c2ae;
+      --accent-btn-bg: #9a441e;
+      --accent-btn-ink: #ffffff;
+
+      --approved-bg: #e4f3e8;
+      --approved-ink: #17542e;
+      --approved-border: #b1dabf;
+
+      --test-bg: #fdf1d6;
+      --test-ink: #754700;
+      --test-border: #e8c77f;
+
+      --warn-bg: #fff4df;
+      --warn-border: #d89a36;
+      --warn-ink: #693d00;
+
+      --yeast-bg: #fbf1ea;
+      --yeast-border: #e6c6b3;
+
+      --timer-bg: #1f1914;
+      --timer-ink: #faf5ee;
+      --timer-accent: #f09568;
+
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --radius-pill: 999px;
+
+      --shadow-sm: 0 1px 2px rgba(31, 25, 20, 0.05);
+      --shadow-md: 0 6px 20px rgba(31, 25, 20, 0.06), 0 1px 3px rgba(31, 25, 20, 0.04);
+      --shadow-lg: 0 14px 36px rgba(31, 25, 20, 0.12);
+
+      --font-serif: Georgia, "Iowan Old Style", "Palatino Linotype", "Book Antiqua", serif;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --topbar-h: 64px;
     }
 
-    * { box-sizing: border-box; }
+    html[data-theme="dark"] {
+      --bg: #16120f;
+      --surface: #211b16;
+      --surface-2: #2b231d;
+      --surface-hover: #352b24;
+      --ink: #f5eee4;
+      --ink-secondary: #d5c8b9;
+      --ink-muted: #b0a08f;
+      --border: #3a3027;
+      --border-strong: #4f4135;
+
+      --accent: #e58355;
+      --accent-hover: #f1976d;
+      --accent-soft: #38251c;
+      --accent-on-soft: #f4a47c;
+      --accent-border: #5e3b2b;
+      --accent-btn-bg: #e58355;
+      --accent-btn-ink: #16120f;
+
+      --approved-bg: #173021;
+      --approved-ink: #84db9f;
+      --approved-border: #2a563b;
+
+      --test-bg: #362710;
+      --test-ink: #f3c670;
+      --test-border: #5c431b;
+
+      --warn-bg: #36250f;
+      --warn-border: #8d611c;
+      --warn-ink: #f7cc7b;
+
+      --yeast-bg: #312118;
+      --yeast-border: #5c3a29;
+
+      --timer-bg: #2f261f;
+      --timer-ink: #f8f2e9;
+      --timer-accent: #f09568;
+
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.35);
+      --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.38);
+      --shadow-lg: 0 16px 40px rgba(0, 0, 0, 0.5);
+    }
+
+    /* =========================================================================
+       2. BASE & UTILITIES
+       ========================================================================= */
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
 
     body {
       margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      font-family: var(--font-sans);
       background: var(--bg);
       color: var(--ink);
-      line-height: 1.6;
+      line-height: 1.55;
       -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: clip;
     }
 
-    header {
-      background: var(--surface);
-      border-bottom: 1px solid var(--border);
-      padding: 2rem 1.25rem 1.5rem;
+    button, input, select {
+      font-family: inherit;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
     }
 
     .container {
-      max-width: 1000px;
+      width: 100%;
+      max-width: 1180px;
       margin: 0 auto;
+      padding: 0 1.25rem;
     }
 
-    .header-top {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 0.75rem;
+    .app-main {
+      flex: 1;
+      padding-bottom: 4.5rem;
     }
 
-    h1 {
-      margin: 0;
-      font-family: Georgia, "Times New Roman", serif;
-      font-size: clamp(1.6rem, 3vw, 2.2rem);
-      font-weight: 700;
-      letter-spacing: -0.01em;
-    }
-
-    .subtitle {
-      margin: 0.35rem 0 0;
-      color: var(--ink-muted);
-      font-size: 0.95rem;
-    }
-
-    .stats {
-      display: flex;
-      gap: 0.5rem;
-      flex-wrap: wrap;
-      font-size: 0.85rem;
-    }
-
-    .stat-pill {
-      padding: 0.25rem 0.65rem;
-      border-radius: 999px;
+    /* =========================================================================
+       3. SHARED BUTTONS, BADGES & CHIPS (ALL TOUCH TARGETS >= 44px)
+       ========================================================================= */
+    .btn {
+      appearance: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      min-height: 44px;
+      padding: 0.5rem 0.9rem;
+      border-radius: var(--radius-sm);
       border: 1px solid var(--border);
-      background: var(--surface-alt);
-      color: var(--ink-muted);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 0.875rem;
       font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.1s ease;
+      white-space: nowrap;
+      line-height: 1.2;
     }
 
-    .stat-pill.approved {
+    .btn:hover:not(:disabled) {
+      border-color: var(--accent);
+      background: var(--surface-2);
+    }
+
+    .btn:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-icon {
+      min-width: 44px;
+      padding: 0.5rem;
+    }
+
+    .btn-active,
+    .btn[aria-pressed="true"] {
+      background: var(--accent-btn-bg);
+      border-color: var(--accent-btn-bg);
+      color: var(--accent-btn-ink);
+    }
+
+    .btn-active:hover:not(:disabled),
+    .btn[aria-pressed="true"]:hover:not(:disabled) {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+      color: var(--accent-btn-ink);
+    }
+
+    .btn-subtle {
+      background: var(--surface-2);
+      border-color: var(--border);
+      color: var(--ink-secondary);
+    }
+
+    .btn-subtle:hover:not(:disabled) {
+      color: var(--ink);
+      border-color: var(--accent);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      padding: 0.24rem 0.62rem;
+      border-radius: var(--radius-pill);
+      border: 1px solid transparent;
+      line-height: 1.2;
+    }
+
+    .badge-approved {
       background: var(--approved-bg);
       color: var(--approved-ink);
       border-color: var(--approved-border);
     }
 
-    .stat-pill.under-test {
+    .badge-under-test {
       background: var(--test-bg);
       color: var(--test-ink);
       border-color: var(--test-border);
     }
 
-    .controls {
-      margin-top: 1.25rem;
-      display: flex;
-      flex-direction: column;
-      gap: 0.75rem;
+    .badge-category {
+      background: var(--accent-soft);
+      color: var(--accent-on-soft);
+      border-color: var(--accent-border);
     }
 
-    .controls-row {
+    .badge-hydration {
+      background: var(--surface-2);
+      color: var(--ink-secondary);
+      border-color: var(--border);
+      text-transform: none;
+      letter-spacing: 0;
+    }
+
+    /* =========================================================================
+       4. CATALOG VIEW — STICKY TOP BAR, FILTERS & CARD GRID
+       ========================================================================= */
+    .catalog-topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: color-mix(in srgb, var(--surface) 92%, transparent);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .catalog-topbar-inner {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.5rem;
       align-items: center;
-      justify-content: space-between;
+      gap: 0.65rem 0.75rem;
+      padding: 0.7rem 0;
     }
 
-    .tabs, .categories {
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      margin-right: auto;
+      min-width: 0;
+      order: 1;
+    }
+
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      color: var(--accent-on-soft);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .brand-text h1 {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: clamp(1.12rem, 2.2vw, 1.42rem);
+      line-height: 1.15;
+      letter-spacing: -0.015em;
+    }
+
+    .brand-text p {
+      margin: 0.1rem 0 0;
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+      line-height: 1.25;
+    }
+
+    .search-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+      width: 240px;
+      order: 2;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 0.8rem;
+      color: var(--ink-muted);
+      pointer-events: none;
+      display: flex;
+    }
+
+    .search-input {
+      width: 100%;
+      min-height: 44px;
+      padding: 0.5rem 2.6rem 0.5rem 2.35rem;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--ink);
+      font-size: 0.9rem;
+      outline: none;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .search-input:focus {
+      border-color: var(--accent);
+      background: var(--surface);
+    }
+
+    .search-input::-webkit-search-cancel-button {
+      -webkit-appearance: none;
+      appearance: none;
+    }
+
+    .search-clear {
+      position: absolute;
+      right: 2px;
+      width: 40px;
+      height: 40px;
+      border: none;
+      border-radius: var(--radius-pill);
+      background: transparent;
+      color: var(--ink-muted);
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.15rem;
+    }
+
+    .search-clear.visible {
+      display: inline-flex;
+    }
+
+    .search-clear:hover {
+      color: var(--ink);
+      background: var(--surface-2);
+    }
+
+    .segmented {
+      display: inline-flex;
+      align-items: center;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-pill);
+      padding: 2px;
+      gap: 2px;
+      order: 3;
+    }
+
+    .catalog-theme-btn {
+      order: 4;
+      flex-shrink: 0;
+    }
+
+    .seg-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--ink-secondary);
+      min-height: 44px;
+      padding: 0.35rem 0.78rem;
+      border-radius: var(--radius-pill);
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      transition: background-color 0.15s ease, color 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .seg-btn:hover:not(.active) {
+      color: var(--ink);
+    }
+
+    .seg-btn.active {
+      background: var(--surface);
+      color: var(--ink);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .seg-count {
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 0.08rem 0.42rem;
+      border-radius: var(--radius-pill);
+      background: var(--surface-2);
+      color: var(--ink-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .seg-btn.active .seg-count {
+      background: var(--accent-soft);
+      color: var(--accent-on-soft);
+    }
+
+    /* Category Filter Strip */
+    .category-bar {
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+      padding: 0.7rem 0;
+    }
+
+    .category-strip {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.4rem;
+      gap: 0.45rem;
+      align-items: center;
     }
 
-    button.filter-btn {
+    .cat-chip {
       appearance: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      min-height: 44px;
+      padding: 0.42rem 0.85rem;
+      border-radius: var(--radius-pill);
       border: 1px solid var(--border);
       background: var(--surface);
-      color: var(--ink-muted);
-      padding: 0.42rem 0.85rem;
-      border-radius: 999px;
-      font-size: 0.875rem;
+      color: var(--ink-secondary);
+      font-size: 0.84rem;
       font-weight: 600;
       cursor: pointer;
       transition: all 0.15s ease;
+      white-space: nowrap;
     }
 
-    button.filter-btn:hover {
+    .cat-chip:hover:not(:disabled):not(.active) {
       border-color: var(--accent);
       color: var(--ink);
     }
 
-    button.filter-btn.active {
-      background: var(--ink);
-      color: #fff;
-      border-color: var(--ink);
+    .cat-chip.active {
+      background: var(--accent-btn-bg);
+      border-color: var(--accent-btn-bg);
+      color: var(--accent-btn-ink);
     }
 
-    button.cat-btn {
-      font-size: 0.8rem;
-      padding: 0.3rem 0.7rem;
-      font-weight: 500;
+    .cat-chip:disabled {
+      opacity: 0.46;
+      border-style: dashed;
+      background: transparent;
+      color: var(--ink-muted);
+      cursor: not-allowed;
     }
 
-    button.cat-btn.active {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: #fff;
+    .cat-chip-count {
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 0.06rem 0.42rem;
+      border-radius: var(--radius-pill);
+      background: var(--surface-2);
+      color: var(--ink-muted);
+      font-variant-numeric: tabular-nums;
     }
 
-    .search-box {
-      flex: 1 1 220px;
-      max-width: 320px;
+    .cat-chip.active .cat-chip-count {
+      background: rgba(255, 255, 255, 0.22);
+      color: var(--accent-btn-ink);
     }
 
-    .search-box input {
-      width: 100%;
-      padding: 0.48rem 0.85rem;
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      font-size: 0.9rem;
-      background: var(--bg);
-      color: var(--ink);
-      outline: none;
+    html[data-theme="dark"] .cat-chip.active .cat-chip-count {
+      background: rgba(22, 18, 15, 0.22);
     }
 
-    .search-box input:focus {
-      border-color: var(--accent);
-      background: var(--surface);
-    }
-
-    main {
-      padding: 1.75rem 1.25rem 3.5rem;
+    /* Catalog Sections & Cards */
+    .catalog-body {
+      padding-top: 1.5rem;
     }
 
     .status-section {
-      margin-bottom: 2.5rem;
+      margin-bottom: 2.25rem;
     }
 
     .status-section:last-child {
       margin-bottom: 0;
     }
 
-    .section-heading {
+    .status-header {
       display: flex;
-      align-items: center;
-      gap: 0.65rem;
-      margin: 0 0 1rem;
-      padding-bottom: 0.55rem;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.5rem 1rem;
+      margin-bottom: 1.1rem;
+      padding-bottom: 0.65rem;
       border-bottom: 2px solid var(--border);
     }
 
-    .section-heading h2 {
+    .status-header.approved { border-bottom-color: var(--approved-border); }
+    .status-header.under-test { border-bottom-color: var(--test-border); }
+
+    .status-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .status-header h2 {
       margin: 0;
-      font-family: Georgia, "Times New Roman", serif;
-      font-size: 1.4rem;
+      font-family: var(--font-serif);
+      font-size: 1.38rem;
+      letter-spacing: -0.01em;
     }
 
-    .section-heading.approved { border-bottom-color: var(--approved-border); }
-    .section-heading.under-test { border-bottom-color: var(--test-border); }
-
-    .section-count {
-      font-size: 0.8rem;
+    .status-count-pill {
+      font-size: 0.78rem;
       font-weight: 700;
-      padding: 0.15rem 0.6rem;
-      border-radius: 999px;
+      padding: 0.18rem 0.6rem;
+      border-radius: var(--radius-pill);
+      font-variant-numeric: tabular-nums;
     }
 
-    .section-heading.approved .section-count {
+    .status-header.approved .status-count-pill {
       background: var(--approved-bg);
       color: var(--approved-ink);
     }
 
-    .section-heading.under-test .section-count {
+    .status-header.under-test .status-count-pill {
       background: var(--test-bg);
       color: var(--test-ink);
     }
 
-    .section-desc {
-      margin: -0.5rem 0 1.15rem;
+    .status-subtitle {
+      margin: 0;
+      font-size: 0.87rem;
       color: var(--ink-muted);
-      font-size: 0.9rem;
     }
 
     .category-group {
@@ -241,12 +600,12 @@
     .category-heading {
       display: flex;
       align-items: center;
-      gap: 0.5rem;
+      gap: 0.55rem;
       margin: 0 0 0.85rem;
-      font-size: 0.92rem;
+      font-size: 0.8rem;
       text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--accent);
+      letter-spacing: 0.08em;
+      color: var(--accent-on-soft);
       font-weight: 700;
     }
 
@@ -257,510 +616,1775 @@
       background: var(--border);
     }
 
-    .category-count {
+    .category-heading-count {
       font-size: 0.74rem;
-      font-weight: 700;
-      padding: 0.1rem 0.5rem;
-      border-radius: 999px;
+      padding: 0.1rem 0.48rem;
+      border-radius: var(--radius-pill);
       background: var(--accent-soft);
-      color: var(--accent);
+      color: var(--accent-on-soft);
+      font-variant-numeric: tabular-nums;
     }
 
-    .recipe-list {
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 1.15rem;
+    }
+
+    .catalog-card {
       display: flex;
       flex-direction: column;
-      gap: 1.5rem;
-    }
-
-    article.recipe-card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: var(--radius);
-      box-shadow: var(--shadow);
-      overflow: hidden;
+      border-radius: var(--radius-lg);
+      padding: 1.25rem;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+      position: relative;
+      height: 100%;
     }
 
-    .recipe-header {
-      padding: 1.35rem 1.5rem 1.1rem;
-      border-bottom: 1px solid var(--border);
-      background: linear-gradient(180deg, #fff 0%, #fcfaf6 100%);
+    .catalog-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--accent-border);
     }
 
-    .badge-row {
+    .card-badges {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.45rem;
       align-items: center;
-      margin-bottom: 0.55rem;
+      gap: 0.4rem;
+      margin-bottom: 0.7rem;
     }
 
-    .badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.3rem;
-      font-size: 0.75rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      padding: 0.2rem 0.6rem;
-      border-radius: 999px;
-      border: 1px solid transparent;
-    }
-
-    .badge.approved {
-      background: var(--approved-bg);
-      color: var(--approved-ink);
-      border-color: var(--approved-border);
-    }
-
-    .badge.under-test {
-      background: var(--test-bg);
-      color: var(--test-ink);
-      border-color: var(--test-border);
-    }
-
-    .badge.category {
-      background: var(--accent-soft);
-      color: var(--accent);
-    }
-
-    .recipe-date {
+    .card-date {
       margin-left: auto;
-      font-size: 0.8rem;
+      font-size: 0.76rem;
       color: var(--ink-muted);
+      font-variant-numeric: tabular-nums;
     }
 
-    .recipe-title {
-      margin: 0;
-      font-family: Georgia, "Times New Roman", serif;
-      font-size: 1.45rem;
-      line-height: 1.25;
-    }
-
-    .recipe-summary {
-      margin: 0.5rem 0 0;
-      color: var(--ink-muted);
-      font-size: 0.95rem;
-    }
-
-    .meta-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-      gap: 0.65rem;
-      margin-top: 1rem;
-      padding-top: 0.9rem;
-      border-top: 1px dashed var(--border);
-    }
-
-    .meta-item {
-      background: var(--surface-alt);
-      padding: 0.5rem 0.7rem;
-      border-radius: 8px;
-    }
-
-    .meta-label {
-      display: block;
-      font-size: 0.72rem;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--ink-muted);
-      font-weight: 700;
-    }
-
-    .meta-value {
-      font-size: 0.88rem;
-      font-weight: 600;
+    .card-title {
+      margin: 0 0 0.45rem;
+      font-family: var(--font-serif);
+      font-size: 1.18rem;
+      line-height: 1.28;
       color: var(--ink);
     }
 
-    /* Calculator panel */
-    .calc-panel {
-      background: var(--surface-alt);
-      border-bottom: 1px solid var(--border);
-      padding: 1rem 1.5rem;
+    .card-summary {
+      margin: 0 0 1rem;
+      font-size: 0.89rem;
+      color: var(--ink-muted);
+      line-height: 1.5;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .card-vitals {
+      margin-top: auto;
+      padding-top: 0.85rem;
+      border-top: 1px dashed var(--border);
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.55rem 0.75rem;
+    }
+
+    .card-vital {
+      min-width: 0;
+    }
+
+    .card-vital-label {
+      display: block;
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-muted);
+      font-weight: 700;
+    }
+
+    .card-vital-val {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .card-footer-row {
+      margin-top: 0.85rem;
+      padding-top: 0.7rem;
+      border-top: 1px solid var(--border);
       display: flex;
-      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      font-size: 0.82rem;
+    }
+
+    .card-cta {
+      color: var(--accent-on-soft);
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+    }
+
+    .card-progress-pill {
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--approved-ink);
+      background: var(--approved-bg);
+      padding: 0.16rem 0.55rem;
+      border-radius: var(--radius-pill);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .collapsed-empty-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem 1rem;
+      padding: 0.8rem 1.1rem;
+      border-radius: var(--radius-md);
+      border: 1px dashed var(--test-border);
+      background: var(--surface);
+      color: var(--ink-muted);
+      font-size: 0.88rem;
+    }
+
+    .collapsed-empty-left {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+    }
+
+    .collapsed-empty-bar strong {
+      color: var(--ink);
+      font-family: var(--font-serif);
+      font-size: 1rem;
+    }
+
+    .empty-state {
+      background: var(--surface);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 2.25rem 1.25rem;
+      text-align: center;
+      color: var(--ink-muted);
+    }
+
+    .empty-state h3 {
+      margin: 0 0 0.4rem;
+      font-family: var(--font-serif);
+      color: var(--ink);
+      font-size: 1.15rem;
+    }
+
+    .empty-state p {
+      margin: 0.25rem auto 1rem;
+      max-width: 480px;
+      font-size: 0.92rem;
+    }
+
+    /* =========================================================================
+       5. DETAIL VIEW — TOP NAV, HERO & VITALS
+       ========================================================================= */
+    .detail-topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: color-mix(in srgb, var(--surface) 94%, transparent);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .detail-topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      padding: 0.55rem 0;
+    }
+
+    .detail-nav-left,
+    .detail-nav-right {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      flex-wrap: nowrap;
+    }
+
+    .detail-prevnext {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+    }
+
+    .detail-hero {
+      padding: 1.5rem 0 1.25rem;
+    }
+
+    .detail-badges {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.45rem;
+      margin-bottom: 0.7rem;
+    }
+
+    .detail-updated {
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+      margin-left: auto;
+    }
+
+    .detail-title {
+      margin: 0 0 0.55rem;
+      font-family: var(--font-serif);
+      font-size: clamp(1.5rem, 3.2vw, 2.2rem);
+      line-height: 1.18;
+      letter-spacing: -0.02em;
+    }
+
+    .detail-summary {
+      margin: 0 0 1.25rem;
+      font-size: 0.96rem;
+      color: var(--ink-secondary);
+      max-width: 82ch;
+      line-height: 1.6;
+    }
+
+    .vitals-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 0.65rem;
+    }
+
+    .vital-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 0.72rem 0.9rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .vital-label {
+      display: block;
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-muted);
+      font-weight: 700;
+      margin-bottom: 0.2rem;
+    }
+
+    .vital-value {
+      display: block;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.35;
+    }
+
+    .vital-sub {
+      display: block;
+      font-size: 0.76rem;
+      color: var(--ink-muted);
+      margin-top: 0.15rem;
+      line-height: 1.3;
+    }
+
+    /* =========================================================================
+       6. SCALING & PROOFING BAR
+       ========================================================================= */
+    .calc-section {
+      margin: 0.25rem 0 1.35rem;
+    }
+
+    .calc-grid {
+      display: grid;
+      grid-template-columns: 1fr;
       gap: 0.9rem;
     }
 
-    .calc-block {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 0.85rem 1rem;
+    .calc-grid.has-proofing {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
     }
 
-    .calc-header {
+    .calc-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 1rem 1.15rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .calc-card-head {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 0.5rem;
-      margin-bottom: 0.65rem;
+      margin-bottom: 0.85rem;
     }
 
-    .calc-title {
+    .calc-card-title {
       font-size: 0.8rem;
       text-transform: uppercase;
-      letter-spacing: 0.05em;
+      letter-spacing: 0.06em;
       font-weight: 700;
-      color: var(--accent);
+      color: var(--accent-on-soft);
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      flex-wrap: wrap;
     }
 
-    .calc-reset {
-      appearance: none;
-      border: 1px solid var(--border);
-      background: var(--surface-alt);
-      color: var(--ink-muted);
-      padding: 0.2rem 0.55rem;
-      border-radius: 6px;
-      font-size: 0.75rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .calc-reset:hover {
-      border-color: var(--accent);
-      color: var(--ink);
-    }
-
-    .calc-row {
+    .preset-row {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.75rem;
-      align-items: flex-end;
-    }
-
-    .preset-group {
-      display: flex;
-      gap: 0.3rem;
-      flex-wrap: wrap;
+      gap: 0.35rem;
+      margin-bottom: 0.85rem;
     }
 
     .preset-btn {
       appearance: none;
+      min-height: 44px;
+      min-width: 54px;
+      padding: 0.4rem 0.72rem;
+      border-radius: var(--radius-sm);
       border: 1px solid var(--border);
       background: var(--bg);
       color: var(--ink);
-      padding: 0.35rem 0.6rem;
-      border-radius: 6px;
-      font-size: 0.82rem;
-      font-weight: 600;
+      font-size: 0.88rem;
+      font-weight: 700;
       cursor: pointer;
+      font-variant-numeric: tabular-nums;
+      transition: all 0.15s ease;
     }
 
-    .preset-btn:hover {
+    .preset-btn:hover:not(.active) {
       border-color: var(--accent);
+      background: var(--surface-2);
     }
 
     .preset-btn.active {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: #fff;
+      background: var(--accent-btn-bg);
+      border-color: var(--accent-btn-bg);
+      color: var(--accent-btn-ink);
     }
 
-    .calc-field {
+    .inputs-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+      gap: 0.65rem;
+    }
+
+    .inputs-row-proofing {
+      grid-template-columns: minmax(82px, 0.72fr) minmax(96px, 0.82fr) minmax(215px, 1.65fr);
+    }
+
+    .detail-bottom-prevnext {
+      display: none;
+      margin-top: 1.5rem;
+      gap: 0.65rem;
+    }
+
+    .detail-bottom-prevnext a {
+      flex: 1;
+      min-width: 0;
+      justify-content: space-between;
+    }
+
+    .detail-bottom-prevnext .bottom-nav-text {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .field {
       display: flex;
       flex-direction: column;
-      gap: 0.2rem;
-      min-width: 115px;
+      gap: 0.25rem;
+      min-width: 0;
     }
 
-    .calc-field label {
-      font-size: 0.72rem;
+    .field label {
+      font-size: 0.73rem;
       text-transform: uppercase;
       letter-spacing: 0.04em;
-      color: var(--ink-muted);
       font-weight: 700;
+      color: var(--ink-muted);
     }
 
-    .calc-field input,
-    .calc-field select {
-      padding: 0.38rem 0.55rem;
+    .field input,
+    .field select {
+      width: 100%;
+      min-height: 44px;
+      padding: 0.45rem 0.68rem;
       border: 1px solid var(--border);
-      border-radius: 6px;
-      font-size: 0.88rem;
+      border-radius: var(--radius-sm);
       background: var(--bg);
       color: var(--ink);
+      font-size: 0.94rem;
       font-weight: 600;
+      font-variant-numeric: tabular-nums;
       outline: none;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
     }
 
-    .calc-field input:focus,
-    .calc-field select:focus {
+    .field input:focus,
+    .field select:focus {
       border-color: var(--accent);
       background: var(--surface);
     }
 
-    .yeast-output {
-      margin-top: 0.75rem;
-      padding-top: 0.7rem;
+    .field input:invalid {
+      border-color: #c53030;
+    }
+
+    .yeast-summary-bar {
+      margin-top: 0.85rem;
+      padding-top: 0.85rem;
       border-top: 1px dashed var(--border);
       display: flex;
       flex-wrap: wrap;
-      gap: 0.65rem 1.25rem;
       align-items: center;
-      font-size: 0.86rem;
+      gap: 0.6rem 0.9rem;
     }
 
-    .yeast-primary {
-      font-size: 0.95rem;
-      font-weight: 700;
-      color: var(--ink);
+    .yeast-primary-badge {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 0.35rem;
       background: var(--accent-soft);
-      padding: 0.28rem 0.65rem;
-      border-radius: 8px;
+      border: 1px solid var(--accent-border);
+      color: var(--ink);
+      padding: 0.42rem 0.78rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.9rem;
+      font-weight: 700;
     }
 
-    .yeast-equiv {
-      color: var(--ink-muted);
+    .yeast-primary-qty {
+      color: var(--accent-on-soft);
+      font-size: 1.02rem;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .yeast-equivalents {
       font-size: 0.82rem;
+      color: var(--ink-secondary);
+      line-height: 1.5;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .yeast-equivalents strong {
+      color: var(--ink);
+      white-space: nowrap;
     }
 
     .yeast-warnings {
-      margin-top: 0.65rem;
+      margin-top: 0.75rem;
       display: flex;
       flex-direction: column;
-      gap: 0.35rem;
+      gap: 0.45rem;
     }
 
     .yeast-warning {
       background: var(--warn-bg);
       border: 1px solid var(--warn-border);
       color: var(--warn-ink);
-      padding: 0.45rem 0.7rem;
-      border-radius: 6px;
-      font-size: 0.82rem;
+      padding: 0.55rem 0.78rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.83rem;
       font-weight: 500;
+      line-height: 1.45;
     }
 
-    .recipe-body {
-      padding: 1.25rem 1.5rem 1.5rem;
-    }
-
-    .two-col {
-      display: grid;
-      grid-template-columns: minmax(250px, 1fr) minmax(300px, 1.45fr);
-      gap: 1.75rem;
-    }
-
-    @media (max-width: 720px) {
-      .two-col { grid-template-columns: 1fr; }
-      .recipe-header, .calc-panel, .recipe-body { padding-left: 1.1rem; padding-right: 1.1rem; }
-    }
-
-    .recipe-section h3 {
-      margin: 0 0 0.7rem;
-      font-size: 0.95rem;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--accent);
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 0.3rem;
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-    }
-
-    .scale-tag {
-      font-size: 0.76rem;
-      font-weight: 600;
-      color: var(--ink-muted);
-      text-transform: none;
-      letter-spacing: 0;
-    }
-
-    .recipe-section + .recipe-section {
-      margin-top: 1.4rem;
-    }
-
-    ul.ingredients {
-      list-style: none;
-      margin: 0;
-      padding: 0;
-    }
-
-    ul.ingredients li {
+    .scale-notice {
+      margin: 0 0 1.25rem;
+      padding: 0.72rem 1rem;
+      border-radius: var(--radius-md);
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      color: var(--warn-ink);
+      font-size: 0.86rem;
       display: flex;
       align-items: flex-start;
-      gap: 0.55rem;
-      padding: 0.34rem 0;
-      border-bottom: 1px solid #f2ebe1;
-      font-size: 0.93rem;
+      gap: 0.6rem;
+      line-height: 1.45;
     }
 
-    ul.ingredients li:last-child { border-bottom: none; }
-
-    ul.ingredients li.ing-yeast {
-      background: #fdf6f0;
-      margin: 0 -0.4rem;
-      padding: 0.4rem 0.4rem;
-      border-radius: 6px;
+    .scale-notice[hidden] {
+      display: none;
     }
 
-    ul.ingredients input[type="checkbox"] {
-      margin-top: 0.3rem;
-      accent-color: var(--accent);
+    /* =========================================================================
+       7. MOBILE SEGMENTED WORKSPACE SWITCHER (< 768px)
+       ========================================================================= */
+    .mobile-workspace-nav {
+      display: none;
+    }
+
+    /* =========================================================================
+       8. KITCHEN WORKSPACE — STICKY INGREDIENTS + SCANNABLE STEPS
+       ========================================================================= */
+    .workspace-grid {
+      display: grid;
+      grid-template-columns: minmax(330px, 0.92fr) minmax(0, 1.38fr);
+      gap: 1.5rem;
+      align-items: start;
+    }
+
+    .panel-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+    }
+
+    .ingredients-panel {
+      position: sticky;
+      top: calc(var(--topbar-h) + 12px);
+      max-height: calc(100vh - var(--topbar-h) - 24px);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .ingredients-scroll {
+      overflow-y: auto;
+      overscroll-behavior: contain;
+    }
+
+    .panel-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      padding: 0.95rem 1.15rem;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface);
+    }
+
+    .panel-title-group {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .panel-header h2 {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 1.2rem;
+      letter-spacing: -0.01em;
+    }
+
+    .panel-pill {
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 0.16rem 0.55rem;
+      border-radius: var(--radius-pill);
+      background: var(--surface-2);
+      color: var(--ink-secondary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .panel-pill-accent {
+      background: var(--accent-soft);
+      color: var(--accent-on-soft);
+    }
+
+    .panel-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-compact {
+      min-height: 44px;
+      padding: 0.35rem 0.72rem;
+      font-size: 0.8rem;
+    }
+
+    /* Checkable Ingredient Rows */
+    .ingredients-list {
+      list-style: none;
+      margin: 0;
+      padding: 0.35rem 0;
+    }
+
+    .ingredients-list li {
+      border-bottom: 1px solid var(--border);
+    }
+
+    .ingredients-list li:last-child {
+      border-bottom: none;
+    }
+
+    .ingredients-list li.ing-yeast {
+      background: var(--yeast-bg);
+      border-bottom-color: var(--yeast-border);
+    }
+
+    .ing-row {
+      display: grid;
+      grid-template-columns: 24px minmax(0, 1fr) auto;
+      align-items: start;
+      gap: 0.75rem;
+      width: 100%;
+      min-height: 48px;
+      padding: 0.72rem 1.15rem;
       cursor: pointer;
+      user-select: none;
+      transition: background-color 0.12s ease;
     }
 
-    ul.ingredients input[type="checkbox"]:checked + span {
-      text-decoration: line-through;
+    .ing-row:hover {
+      background: var(--surface-2);
+    }
+
+    .ingredients-list li.ing-yeast .ing-row:hover {
+      background: color-mix(in srgb, var(--yeast-bg) 82%, var(--accent) 18%);
+    }
+
+    .ing-check {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 22px;
+      height: 22px;
+      margin: 1px 0 0;
+      border: 2px solid var(--border-strong);
+      border-radius: 6px;
+      background: var(--surface);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: background-color 0.12s ease, border-color 0.12s ease;
+      flex-shrink: 0;
+    }
+
+    .ing-check::after {
+      content: "";
+      width: 10px;
+      height: 6px;
+      border-left: 2.3px solid var(--accent-btn-ink);
+      border-bottom: 2.3px solid var(--accent-btn-ink);
+      transform: rotate(-45deg) scale(0);
+      margin-top: -2px;
+      transition: transform 0.12s ease;
+    }
+
+    .ing-check:checked {
+      background: var(--accent-btn-bg);
+      border-color: var(--accent-btn-bg);
+    }
+
+    .ing-check:checked::after {
+      transform: rotate(-45deg) scale(1);
+    }
+
+    .ing-main {
+      min-width: 0;
+    }
+
+    .ing-name {
+      display: block;
+      font-size: 0.94rem;
+      font-weight: 500;
+      color: var(--ink);
+      line-height: 1.38;
+      transition: color 0.12s ease;
+    }
+
+    .ing-live-sub {
+      display: block;
+      font-size: 0.79rem;
+      color: var(--accent-on-soft);
+      font-weight: 600;
+      margin-top: 0.15rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .ing-note {
+      display: block;
+      font-size: 0.81rem;
       color: var(--ink-muted);
+      margin-top: 0.22rem;
+      line-height: 1.42;
+    }
+
+    .notes-hidden .ing-note {
+      display: none;
+    }
+
+    .ing-metrics {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 0.2rem;
+      text-align: right;
+      flex-shrink: 0;
     }
 
     .ing-qty {
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--ink);
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .ing-pct {
+      display: none;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.1rem 0.42rem;
+      border-radius: var(--radius-pill);
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--ink-secondary);
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .show-pct .ing-pct {
+      display: inline-block;
+    }
+
+    .ing-row.is-checked .ing-name,
+    .ing-row.is-checked .ing-qty,
+    .ing-row.is-checked .ing-live-sub {
+      text-decoration: line-through;
+      color: var(--ink-muted);
+      opacity: 0.72;
+    }
+
+    .ing-row.is-checked .ing-note,
+    .ing-row.is-checked .ing-pct {
+      opacity: 0.55;
+    }
+
+    /* Omitted 0 g Ingredients Footer */
+    .omitted-footer {
+      border-top: 1px dashed var(--border-strong);
+      background: var(--surface-2);
+      padding: 0.9rem 1.15rem;
+    }
+
+    .omitted-title {
+      margin: 0 0 0.5rem;
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      font-weight: 700;
+      color: var(--ink-muted);
+    }
+
+    .omitted-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+
+    .omitted-item {
+      font-size: 0.83rem;
+      color: var(--ink-secondary);
+      line-height: 1.42;
+    }
+
+    .omitted-item-head {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      flex-wrap: wrap;
       font-weight: 700;
       color: var(--ink);
     }
 
-    .ing-note {
+    .omitted-zero-pill {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.05rem 0.4rem;
+      border-radius: var(--radius-pill);
+      background: var(--surface);
+      border: 1px solid var(--border);
       color: var(--ink-muted);
-      font-size: 0.85rem;
+      font-variant-numeric: tabular-nums;
     }
 
-    ol.method {
+    .omitted-opt-pill {
+      font-size: 0.69rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 0.05rem 0.4rem;
+      border-radius: var(--radius-pill);
+      background: var(--accent-soft);
+      color: var(--accent-on-soft);
+    }
+
+    /* Method Step Cards */
+    .steps-list {
+      list-style: none;
       margin: 0;
-      padding-left: 1.25rem;
+      padding: 0.95rem 1.15rem 1.15rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
     }
 
-    ol.method li {
-      margin-bottom: 0.6rem;
-      font-size: 0.94rem;
+    .step-card {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      background: var(--bg);
+      padding: 0.95rem 1.05rem;
+      transition: border-color 0.15s ease, background-color 0.15s ease, opacity 0.15s ease;
     }
 
-    .table-wrap {
-      overflow-x: auto;
+    .step-card:hover {
+      border-color: var(--accent-border);
     }
 
+    .step-card.is-done {
+      background: var(--surface-2);
+      border-color: var(--approved-border);
+      opacity: 0.76;
+    }
+
+    .step-toggle {
+      appearance: none;
+      border: none;
+      background: transparent;
+      width: 100%;
+      padding: 0;
+      text-align: left;
+      color: inherit;
+      cursor: pointer;
+      display: grid;
+      grid-template-columns: 36px minmax(0, 1fr);
+      gap: 0.8rem;
+      align-items: start;
+      min-height: 44px;
+    }
+
+    .step-num {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--surface);
+      border: 1.5px solid var(--accent-border);
+      color: var(--accent-on-soft);
+      font-weight: 700;
+      font-size: 0.9rem;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      font-variant-numeric: tabular-nums;
+      transition: all 0.15s ease;
+    }
+
+    .step-card.is-done .step-num {
+      background: var(--approved-ink);
+      border-color: var(--approved-ink);
+      color: #ffffff;
+    }
+
+    .step-content {
+      min-width: 0;
+    }
+
+    .step-heading {
+      margin: 0 0 0.3rem;
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.35;
+    }
+
+    .step-card.is-done .step-heading {
+      text-decoration: line-through;
+      color: var(--ink-muted);
+    }
+
+    .step-body {
+      margin: 0;
+      font-size: 0.93rem;
+      color: var(--ink-secondary);
+      line-height: 1.62;
+    }
+
+    .step-timers {
+      margin-top: 0.7rem;
+      padding-left: calc(36px + 0.8rem);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .timer-pill-btn {
+      appearance: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      min-height: 44px;
+      padding: 0.35rem 0.75rem;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--accent-border);
+      background: var(--surface);
+      color: var(--accent-on-soft);
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      font-variant-numeric: tabular-nums;
+      transition: all 0.15s ease;
+    }
+
+    .timer-pill-btn:hover {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+    }
+
+    /* =========================================================================
+       9. TECHNICAL DOSSIER ACCORDIONS (MOBILE CARD-STACKED CALIBRATION TABLE)
+       ========================================================================= */
+    .dossier-section {
+      margin-top: 2rem;
+    }
+
+    .dossier-heading {
+      margin: 0 0 0.9rem;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-weight: 700;
+      color: var(--ink-muted);
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .dossier-heading::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    .dossier-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    details.dossier-accordion {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+    }
+
+    details.dossier-accordion > summary {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      min-height: 54px;
+      padding: 0.85rem 1.15rem;
+      cursor: pointer;
+      user-select: none;
+      font-family: var(--font-serif);
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--ink);
+      transition: background-color 0.15s ease;
+    }
+
+    details.dossier-accordion > summary::-webkit-details-marker {
+      display: none;
+    }
+
+    details.dossier-accordion > summary:hover {
+      background: var(--surface-2);
+    }
+
+    .summary-left {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+    }
+
+    .summary-count {
+      font-family: var(--font-sans);
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.15rem 0.55rem;
+      border-radius: var(--radius-pill);
+      background: var(--surface-2);
+      color: var(--ink-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .summary-chevron {
+      width: 22px;
+      height: 22px;
+      color: var(--ink-muted);
+      transition: transform 0.18s ease;
+      flex-shrink: 0;
+    }
+
+    details.dossier-accordion[open] > summary {
+      border-bottom: 1px solid var(--border);
+    }
+
+    details.dossier-accordion[open] > summary .summary-chevron {
+      transform: rotate(180deg);
+    }
+
+    .accordion-body {
+      padding: 1.1rem 1.15rem;
+    }
+
+    /* Calibration Table (Desktop table -> Mobile stacked cards < 720px) */
     table.calibration {
       width: 100%;
       border-collapse: collapse;
-      font-size: 0.88rem;
+      font-size: 0.89rem;
     }
 
     table.calibration th,
     table.calibration td {
       text-align: left;
-      padding: 0.55rem 0.7rem;
+      padding: 0.75rem 0.85rem;
       border-bottom: 1px solid var(--border);
       vertical-align: top;
+      line-height: 1.5;
     }
 
     table.calibration th {
-      background: var(--surface-alt);
+      background: var(--surface-2);
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ink-muted);
+      font-weight: 700;
+    }
+
+    table.calibration tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    table.calibration td:first-child {
+      font-weight: 700;
+      color: var(--ink);
+      width: 24%;
+    }
+
+    table.calibration td:nth-child(2) {
+      color: var(--ink);
+      width: 28%;
+    }
+
+    table.calibration td:nth-child(3) {
+      color: var(--ink-secondary);
+    }
+
+    /* Storage & Allergens */
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 0.9rem;
+    }
+
+    .info-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-left: 3.5px solid var(--accent);
+      border-radius: var(--radius-sm);
+      padding: 0.9rem 1rem;
+      font-size: 0.91rem;
+      color: var(--ink-secondary);
+      line-height: 1.58;
+    }
+
+    .info-box.allergens {
+      border-left-color: var(--warn-border);
+      background: var(--warn-bg);
+      color: var(--warn-ink);
+    }
+
+    .info-box h3 {
+      margin: 0 0 0.35rem;
       font-size: 0.78rem;
       text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: var(--ink-muted);
-    }
-
-    .notes-box {
-      background: var(--surface-alt);
-      border-left: 3px solid var(--accent);
-      padding: 0.85rem 1rem;
-      border-radius: 0 8px 8px 0;
-      font-size: 0.92rem;
-    }
-
-    .notes-box p { margin: 0.25rem 0; }
-
-    .iterations {
-      margin: 0;
-      padding-left: 1.15rem;
-      font-size: 0.9rem;
-      color: var(--ink-muted);
-    }
-
-    .iterations li { margin-bottom: 0.35rem; }
-
-    .empty-state {
-      background: var(--surface);
-      border: 1px dashed var(--border);
-      border-radius: var(--radius);
-      padding: 2rem 1.25rem;
-      text-align: center;
-      color: var(--ink-muted);
-    }
-
-    .empty-state p {
-      max-width: 520px;
-      margin: 0.3rem auto;
-      font-size: 0.92rem;
-    }
-
-    .card-actions {
-      display: flex;
-      justify-content: flex-end;
-      padding: 0.65rem 1.5rem;
-      border-top: 1px solid var(--border);
-      background: #fcfaf6;
-    }
-
-    .print-btn {
-      appearance: none;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--ink-muted);
-      padding: 0.3rem 0.75rem;
-      border-radius: 6px;
-      font-size: 0.8rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .print-btn:hover {
-      border-color: var(--accent);
+      letter-spacing: 0.06em;
       color: var(--ink);
     }
 
-    footer {
-      text-align: center;
-      padding: 1.5rem 1rem 2.5rem;
-      color: var(--ink-muted);
-      font-size: 0.83rem;
-      border-top: 1px solid var(--border);
+    .info-box.allergens h3 {
+      color: var(--warn-ink);
     }
 
+    .info-box p {
+      margin: 0;
+    }
+
+    /* Iterations Timeline */
+    .iterations-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .iterations-list li {
+      position: relative;
+      padding: 0.75rem 0.95rem 0.75rem 1.2rem;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      font-size: 0.89rem;
+      color: var(--ink-secondary);
+      line-height: 1.55;
+    }
+
+    .iterations-list li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 4px;
+      border-radius: var(--radius-sm) 0 0 var(--radius-sm);
+      background: var(--accent-border);
+    }
+
+    .iterations-list li:last-child::before {
+      background: var(--approved-ink);
+    }
+
+    /* =========================================================================
+       10. FLOATING KITCHEN TIMERS BAR & TOAST
+       ========================================================================= */
+    .timers-dock {
+      position: fixed;
+      bottom: 1rem;
+      right: 1rem;
+      z-index: 60;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      max-width: min(360px, calc(100vw - 2rem));
+    }
+
+    .timers-dock:empty {
+      display: none;
+    }
+
+    .timer-chip {
+      background: var(--timer-bg);
+      color: var(--timer-ink);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: var(--radius-md);
+      padding: 0.65rem 0.8rem;
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .timer-chip.is-finished {
+      border-color: var(--timer-accent);
+      animation: timer-pulse 1.2s ease-in-out infinite;
+    }
+
+    @keyframes timer-pulse {
+      0%, 100% { box-shadow: var(--shadow-lg); }
+      50% { box-shadow: 0 0 0 4px rgba(240, 149, 104, 0.45), var(--shadow-lg); }
+    }
+
+    .timer-info {
+      min-width: 0;
+    }
+
+    .timer-label {
+      display: block;
+      font-size: 0.74rem;
+      opacity: 0.8;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .timer-clock {
+      display: block;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--timer-accent);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.15;
+    }
+
+    .timer-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+      flex-shrink: 0;
+    }
+
+    .timer-btn {
+      appearance: none;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--timer-ink);
+      min-width: 44px;
+      min-height: 44px;
+      padding: 0.3rem 0.55rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .timer-btn:hover {
+      background: rgba(255, 255, 255, 0.18);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 1.25rem;
+      left: 50%;
+      transform: translateX(-50%) translateY(18px);
+      background: var(--timer-bg);
+      color: var(--timer-ink);
+      padding: 0.65rem 1.05rem;
+      border-radius: var(--radius-pill);
+      font-size: 0.85rem;
+      font-weight: 600;
+      box-shadow: var(--shadow-lg);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 70;
+      max-width: calc(100vw - 2rem);
+      text-align: center;
+    }
+
+    .toast.visible {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Print-only summary banner */
+    .print-only-meta {
+      display: none;
+    }
+
+    footer.site-footer {
+      text-align: center;
+      padding: 1.35rem 1rem 2rem;
+      color: var(--ink-muted);
+      font-size: 0.82rem;
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+    }
+
+    footer.site-footer code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.8em;
+      background: var(--surface-2);
+      padding: 0.1rem 0.35rem;
+      border-radius: 4px;
+    }
+
+    /* =========================================================================
+       11. RESPONSIVE BREAKPOINTS (TABLET <= 960px, MOBILE < 768px / < 720px)
+       ========================================================================= */
+    @media (max-width: 960px) {
+      .calc-grid.has-proofing {
+        grid-template-columns: 1fr;
+      }
+
+      .workspace-grid {
+        grid-template-columns: minmax(290px, 0.92fr) minmax(0, 1.25fr);
+        gap: 1.15rem;
+      }
+    }
+
+    @media (max-width: 767px) {
+      :root {
+        --topbar-h: 58px;
+      }
+
+      .container {
+        padding: 0 0.95rem;
+      }
+
+      .catalog-topbar-inner {
+        padding: 0.55rem 0;
+        gap: 0.5rem;
+      }
+
+      .brand {
+        flex: 1 1 auto;
+        order: 1;
+        margin-right: 0;
+      }
+
+      .brand-text p {
+        display: none;
+      }
+
+      .catalog-theme-btn {
+        order: 2;
+      }
+
+      .search-wrap {
+        order: 3;
+        flex: 1 0 100%;
+        width: 100%;
+        min-width: 0;
+      }
+
+      .segmented {
+        order: 4;
+        flex: 1 0 100%;
+        width: 100%;
+        justify-content: space-between;
+      }
+
+      .seg-btn {
+        flex: 1;
+        justify-content: center;
+        padding: 0.35rem 0.45rem;
+        font-size: 0.8rem;
+      }
+
+      .category-bar {
+        padding: 0.55rem 0;
+      }
+
+      .category-strip {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        padding-bottom: 2px;
+        scrollbar-width: none;
+      }
+
+      .category-strip::-webkit-scrollbar {
+        display: none;
+      }
+
+      .card-grid {
+        grid-template-columns: 1fr;
+      }
+
+      /* Detail Topbar compact on mobile — zero horizontal overflow on 390px */
+      .detail-topbar-inner {
+        padding: 0.45rem 0;
+        gap: 0.4rem;
+      }
+
+      .detail-nav-left,
+      .detail-nav-right {
+        gap: 0.35rem;
+      }
+
+      .detail-nav-right .btn {
+        min-width: 44px;
+        padding: 0.5rem;
+      }
+
+      .btn-label-desktop {
+        display: none;
+      }
+
+      .inputs-row-proofing {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .inputs-row-proofing .field-yeast-type {
+        grid-column: 1 / -1;
+      }
+
+      .detail-hero {
+        padding: 1rem 0 0.95rem;
+      }
+
+      .vitals-strip {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      /* Mobile Sticky Segmented Workspace Switcher */
+      .mobile-workspace-nav {
+        display: block;
+        position: sticky;
+        top: var(--topbar-h);
+        z-index: 35;
+        background: color-mix(in srgb, var(--bg) 95%, transparent);
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+        padding: 0.5rem 0 0.6rem;
+        margin: 0 -0.95rem 0.85rem;
+        padding-left: 0.95rem;
+        padding-right: 0.95rem;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .mobile-seg {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        background: var(--surface-2);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-md);
+        padding: 3px;
+        gap: 3px;
+      }
+
+      .mobile-seg-btn {
+        appearance: none;
+        border: none;
+        background: transparent;
+        color: var(--ink-secondary);
+        min-height: 44px;
+        padding: 0.35rem 0.35rem;
+        border-radius: 9px;
+        font-size: 0.82rem;
+        font-weight: 700;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.3rem;
+        white-space: nowrap;
+      }
+
+      .mobile-seg-btn.active {
+        background: var(--surface);
+        color: var(--ink);
+        box-shadow: var(--shadow-sm);
+      }
+
+      .mobile-seg-badge {
+        font-size: 0.7rem;
+        padding: 0.05rem 0.35rem;
+        border-radius: var(--radius-pill);
+        background: var(--accent-soft);
+        color: var(--accent-on-soft);
+        font-variant-numeric: tabular-nums;
+      }
+
+      .mobile-dose-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.5rem;
+        margin-top: 0.45rem;
+        font-size: 0.78rem;
+        color: var(--ink-muted);
+      }
+
+      .mobile-dose-bar strong {
+        color: var(--ink);
+        font-variant-numeric: tabular-nums;
+      }
+
+      .workspace-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .ingredients-panel {
+        position: static;
+        max-height: none;
+      }
+
+      .ingredients-scroll {
+        overflow-y: visible;
+      }
+
+      /* Mobile tab visibility driven by data-mobile-tab on detail root */
+      .detail-view[data-mobile-tab="ingredients"] .calc-section,
+      .detail-view[data-mobile-tab="ingredients"] .method-panel {
+        display: none;
+      }
+
+      .detail-view[data-mobile-tab="method"] .calc-section,
+      .detail-view[data-mobile-tab="method"] .ingredients-panel {
+        display: none;
+      }
+
+      .detail-view[data-mobile-tab="calculators"] .workspace-grid {
+        display: none;
+      }
+
+      .step-timers {
+        padding-left: 0;
+      }
+
+      .timers-dock {
+        left: 0.75rem;
+        right: 0.75rem;
+        bottom: 0.75rem;
+        max-width: none;
+      }
+    }
+
+    @media (max-width: 539px) {
+      .detail-prevnext {
+        display: none;
+      }
+
+      .detail-bottom-prevnext {
+        display: flex;
+      }
+    }
+
+    /* Mobile Calibration Table -> Stacked Key-Value Cards (< 720px, ZERO overflow) */
+    @media (max-width: 719px) {
+      table.calibration,
+      table.calibration thead,
+      table.calibration tbody,
+      table.calibration tr,
+      table.calibration td {
+        display: block;
+        width: 100%;
+      }
+
+      table.calibration thead {
+        display: none;
+      }
+
+      table.calibration tbody {
+        display: flex;
+        flex-direction: column;
+        gap: 0.75rem;
+      }
+
+      table.calibration tr {
+        background: var(--bg);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-md);
+        padding: 0.75rem 0.9rem;
+      }
+
+      table.calibration td {
+        border-bottom: 1px dashed var(--border);
+        padding: 0.45rem 0;
+        width: 100% !important;
+      }
+
+      table.calibration td:first-child {
+        padding-top: 0;
+      }
+
+      table.calibration td:last-child {
+        border-bottom: none;
+        padding-bottom: 0;
+      }
+
+      table.calibration td::before {
+        content: attr(data-label);
+        display: block;
+        font-size: 0.69rem;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        font-weight: 700;
+        color: var(--accent-on-soft);
+        margin-bottom: 0.18rem;
+      }
+    }
+
+    /* =========================================================================
+       12. PRINT STYLESHEET — ACTIVE RECIPE ONLY, CLEAN METRIC OUTPUT, NO INPUTS
+       ========================================================================= */
     @media print {
-      header .controls, .card-actions, footer, .preset-group, .calc-reset { display: none !important; }
-      body { background: #fff; }
-      article.recipe-card { box-shadow: none; break-inside: avoid; }
+      @page {
+        margin: 14mm;
+      }
+
+      :root, html[data-theme="dark"] {
+        --bg: #ffffff;
+        --surface: #ffffff;
+        --surface-2: #f6f4f0;
+        --ink: #111111;
+        --ink-secondary: #222222;
+        --ink-muted: #444444;
+        --border: #cccccc;
+        --border-strong: #999999;
+        --accent: #333333;
+        --accent-soft: #f0f0f0;
+        --accent-on-soft: #111111;
+        --accent-border: #bbbbbb;
+        --yeast-bg: #f6f6f6;
+        --yeast-border: #cccccc;
+        --warn-bg: #f8f8f8;
+        --warn-border: #999999;
+        --warn-ink: #111111;
+      }
+
+      body {
+        background: #ffffff !important;
+        color: #111111 !important;
+        font-size: 10.5pt;
+        line-height: 1.45;
+      }
+
+      .catalog-topbar,
+      .category-bar,
+      .detail-topbar,
+      .detail-bottom-prevnext,
+      .mobile-workspace-nav,
+      .calc-section,
+      .panel-actions,
+      .step-timers,
+      .timers-dock,
+      .toast,
+      footer.site-footer,
+      input,
+      select,
+      button {
+        display: none !important;
+      }
+
+      .detail-view[data-mobile-tab] .workspace-grid,
+      .detail-view[data-mobile-tab] .ingredients-panel,
+      .detail-view[data-mobile-tab] .method-panel {
+        display: block !important;
+      }
+
+      .container {
+        max-width: 100%;
+        padding: 0;
+      }
+
+      .detail-hero {
+        padding: 0 0 0.75rem;
+      }
+
+      .print-only-meta {
+        display: block !important;
+        margin: 0.75rem 0 1rem;
+        padding: 0.55rem 0.75rem;
+        border: 1px solid #999;
+        border-radius: 6px;
+        font-size: 9.5pt;
+        background: #f6f6f6;
+      }
+
+      .vitals-strip {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 0.45rem;
+      }
+
+      .vital-card,
+      .panel-card,
+      .step-card,
+      details.dossier-accordion {
+        box-shadow: none !important;
+        border-color: #cccccc !important;
+      }
+
+      .workspace-grid {
+        display: grid !important;
+        grid-template-columns: 0.92fr 1.38fr !important;
+        gap: 1rem !important;
+      }
+
+      .ingredients-panel {
+        position: static !important;
+        max-height: none !important;
+      }
+
+      .ingredients-scroll {
+        overflow: visible !important;
+      }
+
+      .ing-row {
+        grid-template-columns: 14px minmax(0, 1fr) auto;
+        min-height: 0;
+        padding: 0.32rem 0.65rem;
+      }
+
+      .ing-check {
+        display: block !important;
+        width: 12px;
+        height: 12px;
+        border: 1px solid #333;
+        border-radius: 2px;
+        background: #fff !important;
+      }
+
+      .notes-hidden .ing-note {
+        display: block !important;
+      }
+
+      .ing-note {
+        font-size: 8.5pt;
+      }
+
+      .step-toggle {
+        display: grid !important;
+        grid-template-columns: 24px minmax(0, 1fr);
+        min-height: 0;
+      }
+
+      .step-num {
+        width: 22px;
+        height: 22px;
+        font-size: 8.5pt;
+      }
+
+      .step-card {
+        break-inside: avoid;
+        padding: 0.55rem 0.7rem;
+      }
+
+      .dossier-section {
+        margin-top: 1.25rem;
+      }
+
+      details.dossier-accordion {
+        break-inside: avoid;
+      }
+
+      details.dossier-accordion:not([open]) {
+        display: none;
+      }
     }
   </style>
 </head>
 <body>
-  <header>
-    <div class="container">
-      <div class="header-top">
-        <div>
-          <h1>Ricettario Senza Glutine</h1>
-          <p class="subtitle">Formule di precisione calibrate sui mix Damhert White e Brown Bread Mix</p>
-        </div>
-        <div class="stats" id="stats"></div>
-      </div>
+  <div id="app" class="app-main"></div>
 
-      <div class="controls">
-        <div class="controls-row">
-          <div class="tabs" id="status-tabs">
-            <button class="filter-btn active" data-status="all">Tutte le Sezioni</button>
-            <button class="filter-btn" data-status="approved">Solo Approvate</button>
-            <button class="filter-btn" data-status="under-test">Solo in Test</button>
-          </div>
-          <div class="search-box">
-            <input type="search" id="search-input" placeholder="Cerca ricette, ingredienti, note…" aria-label="Cerca ricette" />
-          </div>
-        </div>
-        <div class="categories" id="category-filters"></div>
-      </div>
-    </div>
-  </header>
+  <div id="timers-dock" class="timers-dock" aria-live="polite"></div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-  <main>
-    <div class="container" id="sections-root"></div>
-  </main>
-
-  <footer>
+  <footer class="site-footer">
     Gestito con la skill <code>gluten-free-baking</code> &middot; Pesi metrici (g / ml) &middot; Modello di lievitazione sincronizzato con <code>yeast_calc.py</code>
   </footer>
 
@@ -1200,6 +2824,11 @@
 
   <script>
     (function () {
+      "use strict";
+
+      /* =======================================================================
+         A. CONSTANTS & EXACT PARITY WITH scripts/yeast_calc.py
+         ======================================================================= */
       const CATEGORIES = [
         "All Categories",
         "Bread",
@@ -1211,7 +2840,7 @@
       ];
 
       const CATEGORY_LABELS = {
-        "All Categories": "Tutte le Categorie",
+        "All Categories": "Tutte",
         "Bread": "Pane",
         "Cakes": "Torte e Plumcake",
         "Pizza & Flatbreads": "Pizza e Focacce",
@@ -1221,11 +2850,6 @@
         "Uncategorized": "Senza Categoria"
       };
 
-      function getCategoryLabel(cat) {
-        return CATEGORY_LABELS[cat] || cat;
-      }
-
-      // Exact calibration constants mirrored from scripts/yeast_calc.py
       const ANCHOR_HOURS = 2.8;
       const ANCHOR_TEMP_C = 22.0;
       const TEMP_DOUBLING_C = 8.5;
@@ -1241,33 +2865,44 @@
         fresh: "Lievito di Birra Fresco"
       };
 
+      const SCALE_PRESETS = [0.25, 0.5, 1, 1.5, 2];
+      const STORAGE_KEY = "gf_baking_book_v2";
+
+      /* =======================================================================
+         B. DATA LOAD & FORMATTING HELPERS (ITALIAN COMMAS)
+         ======================================================================= */
       let recipes = [];
       try {
         recipes = JSON.parse(document.getElementById("recipes-data").textContent.trim() || "[]");
       } catch (err) {
-        console.error("Failed to parse #recipes-data JSON:", err);
+        console.error("Impossibile leggere #recipes-data:", err);
       }
 
-      const uiState = {
-        status: "all",
-        category: "All Categories",
-        query: ""
-      };
+      const appEl = document.getElementById("app");
+      const timersDockEl = document.getElementById("timers-dock");
+      const toastEl = document.getElementById("toast");
 
-      // Per-recipe interactive calculator state keyed by recipe id
-      const calcState = {};
-
-      const statsEl = document.getElementById("stats");
-      const rootEl = document.getElementById("sections-root");
-      const catEl = document.getElementById("category-filters");
-      const searchEl = document.getElementById("search-input");
+      function getCategoryLabel(cat) {
+        return CATEGORY_LABELS[cat] || cat;
+      }
 
       function esc(str) {
         return String(str ?? "")
           .replace(/&/g, "&amp;")
           .replace(/</g, "&lt;")
           .replace(/>/g, "&gt;")
-          .replace(/"/g, "&quot;");
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function fmtFixed(val, decimals) {
+        if (!Number.isFinite(val)) return "";
+        return val.toFixed(decimals).replace(".", ",");
+      }
+
+      function fmtTrim(val, maxDecimals) {
+        if (!Number.isFinite(val)) return "";
+        return Number(val.toFixed(maxDecimals)).toString().replace(".", ",");
       }
 
       function formatQty(val, unit) {
@@ -1277,19 +2912,97 @@
         if (Math.abs(val) >= 100) {
           str = String(Math.round(val));
         } else if (Math.abs(val) >= 10) {
-          str = Number(val.toFixed(1)).toString();
+          str = fmtTrim(val, 1);
         } else {
-          str = Number(val.toFixed(2)).toString();
+          str = fmtTrim(val, 2);
         }
         return unit ? `${str} ${unit}` : str;
       }
 
+      function formatPct(val) {
+        if (!Number.isFinite(val)) return "";
+        if (Math.abs(val) >= 10) return `${fmtTrim(val, 1)}%`;
+        return `${fmtTrim(val, 2)}%`;
+      }
+
+      function formatScaleLabel(scale) {
+        return `${fmtTrim(scale, 2)}×`;
+      }
+
+      function compactMetaText(str, maxLen) {
+        if (!str) return "";
+        const clean = str.replace(/\s*\([^)]*\)/g, "").trim();
+        if (clean.length <= maxLen) return clean;
+        return clean.slice(0, maxLen - 1).trimEnd() + "…";
+      }
+
+      /* =======================================================================
+         C. PERSISTENCE STORE (localStorage)
+         ======================================================================= */
+      const store = {
+        theme: "light",
+        showBakersPct: false,
+        showNotes: false,
+        recipes: {}
+      };
+
+      function loadStore() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return;
+          const parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === "object") {
+            if (parsed.theme === "dark" || parsed.theme === "light") store.theme = parsed.theme;
+            if (typeof parsed.showBakersPct === "boolean") store.showBakersPct = parsed.showBakersPct;
+            if (typeof parsed.showNotes === "boolean") store.showNotes = parsed.showNotes;
+            if (parsed.recipes && typeof parsed.recipes === "object") store.recipes = parsed.recipes;
+          }
+        } catch (_) {
+          // Ignore storage errors (private mode / restricted file://)
+        }
+      }
+
+      function saveStore() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(store));
+        } catch (_) {
+          // Ignore storage errors
+        }
+      }
+
+      function applyTheme() {
+        document.documentElement.setAttribute("data-theme", store.theme);
+      }
+
+      let toastTimer = null;
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add("visible");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toastEl.classList.remove("visible");
+        }, 2800);
+      }
+
+      /* =======================================================================
+         D. RECIPE & YEAST MATHEMATICAL MODELS
+         ======================================================================= */
       function normalizeIngredients(recipe) {
-        return (recipe.ingredients || []).map(item => {
+        return (recipe.ingredients || []).map((item, idx) => {
           if (typeof item === "string") {
-            return { raw: item, scalable: false, role: "other", hydrationFactor: 1.0 };
+            return {
+              key: `ing-${idx}`,
+              raw: item,
+              amount: null,
+              unit: "",
+              scalable: false,
+              role: "other",
+              hydrationFactor: 1.0,
+              note: ""
+            };
           }
           return {
+            key: `ing-${idx}`,
             name: item.name || "",
             amount: typeof item.amount === "number" ? item.amount : null,
             unit: item.unit || "",
@@ -1305,14 +3018,18 @@
         const ings = normalizeIngredients(recipe);
         let flourG = 0;
         let waterG = 0;
+        let nonYeastMassG = 0;
+
         for (const ing of ings) {
           if (typeof ing.amount === "number") {
             if (ing.role === "flour") flourG += ing.amount;
             if (ing.role === "water") waterG += ing.amount * ing.hydrationFactor;
+            if (ing.role !== "yeast" && (ing.unit === "g" || ing.unit === "ml")) {
+              nonYeastMassG += ing.amount;
+            }
           }
         }
-        // Always derive hydration from this recipe's own flour & liquid ingredients first;
-        // fall back to proofing.hydrationPct only if no liquid ingredients are tagged.
+
         let hydrationPct;
         if (flourG > 0 && waterG > 0) {
           hydrationPct = (waterG / flourG) * 100;
@@ -1321,24 +3038,50 @@
         } else {
           hydrationPct = ANCHOR_HYDRATION_PCT;
         }
+
         const meta = recipe.meta || {};
         const baseYield = typeof meta.baseYield === "number" && meta.baseYield > 0 ? meta.baseYield : null;
         const yieldUnit = meta.yieldUnit || "";
-        return { flourG, waterG, hydrationPct, baseYield, yieldUnit };
+        return { flourG, waterG, hydrationPct, baseYield, yieldUnit, nonYeastMassG, hasLiquid: waterG > 0 };
       }
 
-      function getCalcState(recipe) {
+      function getRecipeState(recipe) {
         const id = recipe.id || recipe.title;
-        if (!calcState[id]) {
-          const p = recipe.proofing || {};
-          calcState[id] = {
-            scale: 1.0,
-            hours: typeof p.defaultHours === "number" ? p.defaultHours : ANCHOR_HOURS,
-            tempC: typeof p.defaultTempC === "number" ? p.defaultTempC : ANCHOR_TEMP_C,
-            yeastType: YEAST_MULTIPLIERS[p.defaultYeastType] ? p.defaultYeastType : "idy"
-          };
+        const p = recipe.proofing || {};
+        const defaults = {
+          scale: 1.0,
+          hours: typeof p.defaultHours === "number" ? p.defaultHours : ANCHOR_HOURS,
+          tempC: typeof p.defaultTempC === "number" ? p.defaultTempC : ANCHOR_TEMP_C,
+          yeastType: YEAST_MULTIPLIERS[p.defaultYeastType] ? p.defaultYeastType : "idy",
+          checkedIngs: [],
+          completedSteps: []
+        };
+
+        if (!store.recipes[id]) {
+          store.recipes[id] = defaults;
+        } else {
+          const cur = store.recipes[id];
+          if (!(cur.scale > 0)) cur.scale = defaults.scale;
+          if (!(cur.hours > 0)) cur.hours = defaults.hours;
+          if (!Number.isFinite(cur.tempC)) cur.tempC = defaults.tempC;
+          if (!YEAST_MULTIPLIERS[cur.yeastType]) cur.yeastType = defaults.yeastType;
+          if (!Array.isArray(cur.checkedIngs)) cur.checkedIngs = [];
+          if (!Array.isArray(cur.completedSteps)) cur.completedSteps = [];
         }
-        return calcState[id];
+        return store.recipes[id];
+      }
+
+      function isAtDefaults(recipe, st) {
+        const p = recipe.proofing || {};
+        const defHours = typeof p.defaultHours === "number" ? p.defaultHours : ANCHOR_HOURS;
+        const defTemp = typeof p.defaultTempC === "number" ? p.defaultTempC : ANCHOR_TEMP_C;
+        const defType = YEAST_MULTIPLIERS[p.defaultYeastType] ? p.defaultYeastType : "idy";
+        const scaleSame = Math.abs(st.scale - 1.0) < 0.0005;
+        if (!(recipe.proofing && recipe.proofing.enabled)) return scaleSame;
+        return scaleSame &&
+          Math.abs(st.hours - defHours) < 0.0005 &&
+          Math.abs(st.tempC - defTemp) < 0.0005 &&
+          st.yeastType === defType;
       }
 
       // Exact port of scripts/yeast_calc.py calculate_yeast() based on flour weight
@@ -1363,19 +3106,29 @@
 
         const warnings = [];
         if (safeTemp < 15.0) {
-          warnings.push(`La temperatura (${safeTemp.toFixed(1)} °C) è inferiore a 15 °C: la cinetica di fermentazione a freddo è fuori dalla calibrazione a temperatura ambiente (15–32 °C) e le stime potrebbero essere imprecise.`);
+          warnings.push(
+            `La temperatura (${fmtFixed(safeTemp, 1)} °C) è inferiore a 15 °C: la cinetica di fermentazione a freddo è fuori dalla calibrazione a temperatura ambiente (15–32 °C) e le stime potrebbero essere imprecise.`
+          );
         }
         if (safeTemp > 35.0) {
-          warnings.push(`La temperatura (${safeTemp.toFixed(1)} °C) supera i 35 °C: alto rischio di stress termico del lievito e collasso dell'impasto senza glutine.`);
+          warnings.push(
+            `La temperatura (${fmtFixed(safeTemp, 1)} °C) supera i 35 °C: alto rischio di stress termico del lievito e collasso dell'impasto senza glutine.`
+          );
         }
         if (idyPct > 2.5) {
-          warnings.push(`La percentuale di IDY (${idyPct.toFixed(2)}%) supera il 2,5%: alto rischio di sovralievitazione rapida e collasso della mollica senza glutine.`);
+          warnings.push(
+            `La percentuale di IDY (${fmtFixed(idyPct, 2)}%) supera il 2,5%: alto rischio di sovralievitazione rapida e collasso della mollica senza glutine.`
+          );
         }
         if (idyPct < 0.05) {
-          warnings.push(`La percentuale di IDY (${idyPct.toFixed(3)}%) è inferiore allo 0,05%: dosi così piccole di lievito sono difficili da pesare con precisione senza una bilancia da 0,01 g.`);
+          warnings.push(
+            `La percentuale di IDY (${fmtFixed(idyPct, 3)}%) è inferiore allo 0,05%: dosi così piccole di lievito sono difficili da pesare con precisione senza una bilancia da 0,01 g.`
+          );
         }
         if (safeHours > 18.0 && safeTemp >= 18.0) {
-          warnings.push(`Il tempo di lievitazione (${safeHours.toFixed(2)} h) supera le 18 h a temperatura ambiente (${safeTemp.toFixed(1)} °C): rischio di sovrafermentazione, acidificazione o indebolimento strutturale dell'impasto senza glutine.`);
+          warnings.push(
+            `Il tempo di lievitazione (${fmtFixed(safeHours, 2)} h) supera le 18 h a temperatura ambiente (${fmtFixed(safeTemp, 1)} °C): rischio di sovrafermentazione, acidificazione o indebolimento strutturale dell'impasto senza glutine.`
+          );
         }
 
         return {
@@ -1395,362 +3148,456 @@
         };
       }
 
-      function renderStats() {
-        const approved = recipes.filter(r => r.status === "approved").length;
-        const underTest = recipes.filter(r => r.status === "under-test").length;
-        statsEl.innerHTML = `
-          <span class="stat-pill">${recipes.length} Totali</span>
-          <span class="stat-pill approved">${approved} Approvate</span>
-          <span class="stat-pill under-test">${underTest} In Test</span>
-        `;
+      function computeTotalDoughWeight(recipe, st, yeastCalc) {
+        const ings = normalizeIngredients(recipe);
+        let total = 0;
+        let yeastAccounted = false;
+        const hasProofing = Boolean(recipe.proofing && recipe.proofing.enabled);
+
+        for (const ing of ings) {
+          if (ing.role === "yeast" && hasProofing && yeastCalc) {
+            total += yeastCalc.selectedG;
+            yeastAccounted = true;
+          } else if (typeof ing.amount === "number" && (ing.unit === "g" || ing.unit === "ml")) {
+            total += ing.scalable ? ing.amount * st.scale : ing.amount;
+          }
+        }
+        if (hasProofing && !yeastAccounted && yeastCalc) {
+          total += yeastCalc.selectedG;
+        }
+        return total;
       }
 
-      function renderCategories() {
-        catEl.innerHTML = CATEGORIES.map(cat => `
-          <button class="filter-btn cat-btn ${uiState.category === cat ? "active" : ""}" data-category="${esc(cat)}">
-            ${esc(getCategoryLabel(cat))}
-          </button>
+      /* =======================================================================
+         E. STEP PARSING & LIGHTWEIGHT KITCHEN TIMERS
+         ======================================================================= */
+      function parseStep(rawStep) {
+        const text = String(rawStep || "");
+        const colonIdx = text.indexOf(":");
+        if (colonIdx > 0 && colonIdx <= 85) {
+          return {
+            title: text.slice(0, colonIdx).trim(),
+            body: text.slice(colonIdx + 1).trim()
+          };
+        }
+        return { title: "", body: text };
+      }
+
+      function extractDurations(text) {
+        const found = [];
+        const seen = new Set();
+        const regex = /(\d+(?:[.,]\d+)?)(?:\s*[–-]\s*(\d+(?:[.,]\d+)?))?\s*(ore|ora|h\b|minuti|minuto|min\b|secondi|secondo|s\b)/gi;
+        let match;
+        while ((match = regex.exec(text)) !== null) {
+          const n1 = parseFloat(match[1].replace(",", "."));
+          const n2 = match[2] ? parseFloat(match[2].replace(",", ".")) : null;
+          const unitRaw = match[3].toLowerCase();
+          if (!Number.isFinite(n1) || n1 <= 0) continue;
+
+          let seconds;
+          let labelUnit;
+          if (unitRaw.startsWith("or") || unitRaw === "h") {
+            seconds = Math.round(n1 * 3600);
+            labelUnit = n1 === 1 && !n2 ? "h" : "h";
+          } else if (unitRaw.startsWith("min")) {
+            seconds = Math.round(n1 * 60);
+            labelUnit = "min";
+          } else {
+            seconds = Math.round(n1);
+            labelUnit = "s";
+          }
+
+          if (seconds < 15 || seconds > 24 * 3600) continue;
+          const displayNum = n2 ? `${match[1]}–${match[2]}` : match[1];
+          const label = `${displayNum} ${labelUnit}`;
+          const key = `${seconds}-${labelUnit}`;
+          if (!seen.has(key)) {
+            seen.add(key);
+            found.push({ seconds, label });
+          }
+          if (found.length >= 2) break;
+        }
+        return found;
+      }
+
+      const activeTimers = [];
+      let timerInterval = null;
+
+      function playChime() {
+        try {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (!AudioCtx) return;
+          const ctx = new AudioCtx();
+          const now = ctx.currentTime;
+          [587.33, 880].forEach((freq, i) => {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = "sine";
+            osc.frequency.value = freq;
+            gain.gain.setValueAtTime(0.001, now + i * 0.2);
+            gain.gain.exponentialRampToValueAtTime(0.14, now + i * 0.2 + 0.03);
+            gain.gain.exponentialRampToValueAtTime(0.0001, now + i * 0.2 + 0.45);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(now + i * 0.2);
+            osc.stop(now + i * 0.2 + 0.5);
+          });
+        } catch (_) {
+          // Ignore audio restrictions
+        }
+      }
+
+      function formatClock(totalSeconds) {
+        const s = Math.max(0, Math.floor(totalSeconds));
+        const hrs = Math.floor(s / 3600);
+        const mins = Math.floor((s % 3600) / 60);
+        const secs = s % 60;
+        const pad = n => String(n).padStart(2, "0");
+        return hrs > 0 ? `${hrs}:${pad(mins)}:${pad(secs)}` : `${pad(mins)}:${pad(secs)}`;
+      }
+
+      function renderTimersDock() {
+        if (!activeTimers.length) {
+          timersDockEl.innerHTML = "";
+          return;
+        }
+        timersDockEl.innerHTML = activeTimers.map(t => `
+          <div class="timer-chip ${t.finished ? "is-finished" : ""}" data-timer-id="${esc(t.id)}">
+            <div class="timer-info">
+              <span class="timer-label">${esc(t.label)}</span>
+              <span class="timer-clock">${t.finished ? "00:00 · Pronto!" : formatClock(t.remaining)}</span>
+            </div>
+            <div class="timer-actions">
+              ${!t.finished ? `
+                <button type="button" class="timer-btn" data-timer-action="toggle" data-timer-id="${esc(t.id)}" aria-label="${t.running ? "Metti in pausa timer" : "Riprendi timer"}">
+                  ${t.running ? "Pausa" : "Avvia"}
+                </button>
+              ` : ""}
+              <button type="button" class="timer-btn" data-timer-action="reset" data-timer-id="${esc(t.id)}" aria-label="Riavvia timer">&#8634;</button>
+              <button type="button" class="timer-btn" data-timer-action="remove" data-timer-id="${esc(t.id)}" aria-label="Chiudi timer">&times;</button>
+            </div>
+          </div>
         `).join("");
       }
 
-      function matchesFilters(recipe) {
-        if (uiState.category !== "All Categories" && recipe.category !== uiState.category) return false;
-        if (uiState.query) {
-          const q = uiState.query.toLowerCase();
-          const ingText = normalizeIngredients(recipe)
-            .map(i => i.raw || `${i.name} ${i.note}`)
-            .join(" ");
-          const hay = [
-            recipe.title,
-            recipe.category,
-            getCategoryLabel(recipe.category),
-            recipe.summary,
-            ingText,
-            ...(recipe.method || []),
-            recipe.storage,
-            recipe.allergens,
-            ...(recipe.iterations || [])
-          ].join(" ").toLowerCase();
-          if (!hay.includes(q)) return false;
+      function tickTimers() {
+        const now = Date.now();
+        let changed = false;
+        let anyRunning = false;
+        for (const t of activeTimers) {
+          if (t.running && !t.finished) {
+            const left = Math.ceil((t.endAt - now) / 1000);
+            if (left !== t.remaining) {
+              t.remaining = Math.max(0, left);
+              changed = true;
+            }
+            if (t.remaining <= 0) {
+              t.running = false;
+              t.finished = true;
+              changed = true;
+              playChime();
+              showToast(`Timer terminato: ${t.label}`);
+            } else {
+              anyRunning = true;
+            }
+          }
         }
-        return true;
+        if (changed) renderTimersDock();
+        if (!anyRunning && timerInterval) {
+          clearInterval(timerInterval);
+          timerInterval = null;
+        }
       }
 
-      function renderIngredientRows(recipe) {
-        const ings = normalizeIngredients(recipe);
-        const st = getCalcState(recipe);
+      function ensureTimerLoop() {
+        if (!timerInterval) {
+          timerInterval = setInterval(tickTimers, 500);
+        }
+      }
+
+      function startTimer(label, seconds) {
+        const existing = activeTimers.find(t => t.label === label && t.initial === seconds);
+        if (existing) {
+          existing.remaining = seconds;
+          existing.endAt = Date.now() + seconds * 1000;
+          existing.running = true;
+          existing.finished = false;
+        } else {
+          activeTimers.push({
+            id: `t-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+            label,
+            initial: seconds,
+            remaining: seconds,
+            endAt: Date.now() + seconds * 1000,
+            running: true,
+            finished: false
+          });
+        }
+        renderTimersDock();
+        ensureTimerLoop();
+        showToast(`Timer avviato: ${label}`);
+      }
+
+      timersDockEl.addEventListener("click", e => {
+        const btn = e.target.closest("button[data-timer-action]");
+        if (!btn) return;
+        const id = btn.dataset.timerId;
+        const idx = activeTimers.findIndex(t => t.id === id);
+        if (idx < 0) return;
+        const t = activeTimers[idx];
+        const act = btn.dataset.timerAction;
+
+        if (act === "toggle") {
+          if (t.running) {
+            t.running = false;
+            t.remaining = Math.max(0, Math.ceil((t.endAt - Date.now()) / 1000));
+          } else {
+            t.running = true;
+            t.endAt = Date.now() + t.remaining * 1000;
+            ensureTimerLoop();
+          }
+        } else if (act === "reset") {
+          t.remaining = t.initial;
+          t.endAt = Date.now() + t.initial * 1000;
+          t.running = true;
+          t.finished = false;
+          ensureTimerLoop();
+        } else if (act === "remove") {
+          activeTimers.splice(idx, 1);
+        }
+        renderTimersDock();
+      });
+
+      /* =======================================================================
+         F. SCREEN WAKE LOCK API (WITH GRACEFUL FALLBACK)
+         ======================================================================= */
+      let wakeLockSentinel = null;
+      let wakeLockWanted = false;
+
+      async function requestWakeLock(silent) {
+        if (!("wakeLock" in navigator) || !navigator.wakeLock || typeof navigator.wakeLock.request !== "function") {
+          wakeLockWanted = false;
+          updateWakeLockButtons();
+          if (!silent) showToast("Schermo attivo non supportato da questo browser.");
+          return;
+        }
+        try {
+          wakeLockSentinel = await navigator.wakeLock.request("screen");
+          wakeLockWanted = true;
+          wakeLockSentinel.addEventListener("release", () => {
+            wakeLockSentinel = null;
+            updateWakeLockButtons();
+          });
+          updateWakeLockButtons();
+          if (!silent) showToast("Schermo attivo abilitato per la cucina.");
+        } catch (_) {
+          wakeLockSentinel = null;
+          wakeLockWanted = false;
+          updateWakeLockButtons();
+          if (!silent) showToast("Schermo attivo non disponibile in questo contesto.");
+        }
+      }
+
+      async function releaseWakeLock(silent) {
+        wakeLockWanted = false;
+        if (wakeLockSentinel) {
+          try {
+            await wakeLockSentinel.release();
+          } catch (_) {
+            // ignore
+          }
+          wakeLockSentinel = null;
+        }
+        updateWakeLockButtons();
+        if (!silent) showToast("Schermo attivo disattivato.");
+      }
+
+      function updateWakeLockButtons() {
+        const active = Boolean(wakeLockSentinel || wakeLockWanted);
+        document.querySelectorAll('button[data-action="toggle-wakelock"]').forEach(btn => {
+          btn.setAttribute("aria-pressed", active ? "true" : "false");
+        });
+      }
+
+      document.addEventListener("visibilitychange", () => {
+        if (document.visibilityState === "visible" && wakeLockWanted && !wakeLockSentinel) {
+          requestWakeLock(true);
+        }
+      });
+
+      /* =======================================================================
+         G. UI STATE & HASH ROUTER (#/ CATALOG, #recipe/<id> DETAIL)
+         ======================================================================= */
+      const catalogState = {
+        status: "all",
+        category: "All Categories",
+        query: ""
+      };
+
+      const detailState = {
+        mobileTab: "ingredients"
+      };
+
+      function getRoute() {
+        const rawHash = window.location.hash || "";
+        const decoded = decodeURIComponent(rawHash);
+        const recipeMatch = decoded.match(/^#recipe\/(.+)$/);
+        if (recipeMatch) {
+          const targetId = recipeMatch[1];
+          const found = recipes.find(r => (r.id || r.title) === targetId);
+          if (found) return { view: "detail", recipe: found };
+        }
+        // Support legacy direct #<id> hash
+        if (decoded.length > 1 && !decoded.startsWith("#/")) {
+          const slug = decoded.slice(1);
+          const found = recipes.find(r => (r.id || r.title) === slug);
+          if (found) return { view: "detail", recipe: found };
+        }
+        return { view: "catalog", recipe: null };
+      }
+
+      /* =======================================================================
+         H. SVG ICONS (ZERO EXTERNAL DEPENDENCIES)
+         ======================================================================= */
+      const ICONS = {
+        brand: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 14c0-5 4-9 9-9s9 4 9 9v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-3Z"/><path d="M8 9.5 10.5 12"/><path d="M12 8.5 14.5 11"/><path d="M16 9.5 17.5 11"/></svg>`,
+        search: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>`,
+        sun: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/></svg>`,
+        moon: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>`,
+        back: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>`,
+        next: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>`,
+        print: `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect width="12" height="8" x="6" y="14"/></svg>`,
+        wake: `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg>`,
+        percent: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" x2="5" y1="5" y2="19"/><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/></svg>`,
+        chevronDown: `<svg class="summary-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>`,
+        timer: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 1.5"/><path d="M10 2h4"/></svg>`,
+        arrowRight: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>`,
+        check: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>`
+      };
+
+      function themeToggleButtonHtml(extraClass) {
+        const isDark = store.theme === "dark";
+        const cls = extraClass ? `btn btn-icon ${extraClass}` : "btn btn-icon";
+        return `
+          <button type="button" class="${cls}" data-action="toggle-theme" aria-label="${isDark ? "Passa al tema chiaro" : "Passa al tema scuro"}" title="${isDark ? "Tema chiaro" : "Tema scuro"}">
+            ${isDark ? ICONS.sun : ICONS.moon}
+          </button>
+        `;
+      }
+
+      /* =======================================================================
+         I. CATALOG VIEW RENDERING
+         ======================================================================= */
+      function matchesSearchQuery(recipe, query) {
+        if (!query) return true;
+        const q = query.toLowerCase();
+        const ingText = normalizeIngredients(recipe)
+          .map(i => i.raw || `${i.name} ${i.note}`)
+          .join(" ");
+        const hay = [
+          recipe.title,
+          recipe.category,
+          getCategoryLabel(recipe.category),
+          recipe.summary,
+          ingText,
+          ...(recipe.method || []),
+          recipe.storage,
+          recipe.allergens,
+          ...(recipe.iterations || [])
+        ].join(" ").toLowerCase();
+        return hay.includes(q);
+      }
+
+      function matchesStatusFilter(recipe, statusFilter) {
+        if (statusFilter === "all") return true;
+        return recipe.status === statusFilter;
+      }
+
+      function renderCatalogCard(recipe) {
+        const id = recipe.id || recipe.title;
+        const isApproved = recipe.status === "approved";
+        const statusLabel = isApproved ? "Approvata" : "In Test";
+        const statusClass = isApproved ? "badge-approved" : "badge-under-test";
+        const meta = recipe.meta || {};
         const totals = getBaseTotals(recipe);
         const hasProofing = Boolean(recipe.proofing && recipe.proofing.enabled);
-        const scaledFlourG = totals.flourG * st.scale;
-        const yeastCalc = hasProofing
-          ? calculateYeastFromFlour(scaledFlourG, totals.hydrationPct, st.hours, st.tempC, st.yeastType)
-          : null;
 
-        let hasYeastRow = false;
-        const rows = ings.map(ing => {
-          if (ing.raw) {
-            return `<li><input type="checkbox" /><span>${esc(ing.raw)}</span></li>`;
-          }
-          if (hasProofing && ing.role === "yeast" && yeastCalc) {
-            hasYeastRow = true;
-            const qtyStr = formatQty(yeastCalc.selectedG, "g");
-            const label = YEAST_LABELS[yeastCalc.yeastType];
-            const note = `${yeastCalc.idyPct.toFixed(2)}% eq. IDY per ${yeastCalc.hours} h a ${yeastCalc.tempC} °C`;
-            return `
-              <li class="ing-yeast">
-                <input type="checkbox" />
-                <span><span class="ing-qty">${esc(qtyStr)}</span> ${esc(label)} <span class="ing-note">(${esc(note)})</span></span>
-              </li>
-            `;
-          }
-          const scaledVal = ing.scalable ? ing.amount * st.scale : ing.amount;
-          const qtyStr = typeof scaledVal === "number" ? formatQty(scaledVal, ing.unit) : "";
-          const noteHtml = ing.note ? ` <span class="ing-note">(${esc(ing.note)})</span>` : "";
-          return `
-            <li>
-              <input type="checkbox" />
-              <span>${qtyStr ? `<span class="ing-qty">${esc(qtyStr)}</span> ` : ""}${esc(ing.name)}${noteHtml}</span>
-            </li>
-          `;
-        });
-
-        // If proofing is enabled but no ingredient had role:"yeast", append the calculated yeast row
-        if (hasProofing && !hasYeastRow && yeastCalc) {
-          const qtyStr = formatQty(yeastCalc.selectedG, "g");
-          const label = YEAST_LABELS[yeastCalc.yeastType];
-          const note = `${yeastCalc.idyPct.toFixed(2)}% eq. IDY per ${yeastCalc.hours} h a ${yeastCalc.tempC} °C`;
-          rows.push(`
-            <li class="ing-yeast">
-              <input type="checkbox" />
-              <span><span class="ing-qty">${esc(qtyStr)}</span> ${esc(label)} <span class="ing-note">(${esc(note)})</span></span>
-            </li>
-          `);
+        const saved = store.recipes[id];
+        const checkableCount = normalizeIngredients(recipe).filter(i => i.amount !== 0).length;
+        const checkedCount = saved && Array.isArray(saved.checkedIngs) ? saved.checkedIngs.length : 0;
+        const doneSteps = saved && Array.isArray(saved.completedSteps) ? saved.completedSteps.length : 0;
+        let progressBadge = "";
+        if (checkedCount > 0 || doneSteps > 0) {
+          progressBadge = `<span class="card-progress-pill">${checkedCount}/${checkableCount} ing. · ${doneSteps}/${(recipe.method || []).length} passi</span>`;
         }
 
-        return rows.join("");
-      }
-
-      function renderYeastResultHtml(yeastCalc) {
-        const label = YEAST_LABELS[yeastCalc.yeastType];
-        const warningsHtml = yeastCalc.warnings.length
-          ? `<div class="yeast-warnings">${yeastCalc.warnings.map(w => `<div class="yeast-warning">Attenzione: ${esc(w)}</div>`).join("")}</div>`
-          : "";
-
-        return `
-          <div class="yeast-output">
-            <span class="yeast-primary">${esc(label)}: ${yeastCalc.selectedG.toFixed(2)} g</span>
-            <span class="yeast-equiv">
-              Base farina: <strong>${Math.round(yeastCalc.flourG)} g</strong> (${yeastCalc.hydrationPct.toFixed(0)}% idr.) &middot;
-              IDY: <strong>${yeastCalc.idyG.toFixed(2)} g</strong> (${yeastCalc.idyPct.toFixed(2)}%) &middot;
-              ADY: <strong>${yeastCalc.adyG.toFixed(2)} g</strong> &middot;
-              Fresco: <strong>${yeastCalc.freshG.toFixed(2)} g</strong>
-            </span>
-          </div>
-          ${warningsHtml}
-        `;
-      }
-
-      function renderCard(r) {
-        const id = r.id || r.title;
-        const isApproved = r.status === "approved";
-        const statusLabel = isApproved ? "Approvata" : "In Test";
-        const statusClass = isApproved ? "approved" : "under-test";
-        const meta = r.meta || {};
-        const st = getCalcState(r);
-        const totals = getBaseTotals(r);
-        const hasProofing = Boolean(r.proofing && r.proofing.enabled);
-        const scaledFlourG = totals.flourG * st.scale;
-        const yeastCalc = hasProofing
-          ? calculateYeastFromFlour(scaledFlourG, totals.hydrationPct, st.hours, st.tempC, st.yeastType)
-          : null;
-
-        const metaItems = [
-          ["Resa / Stampo", meta.yield],
-          ["Forno", meta.oven],
-          ["Cottura", meta.bakeTime],
-          ["Riposo / Lievitazione", meta.restTime]
+        const vitals = [
+          ["Resa", compactMetaText(meta.yield, 34)],
+          ["Forno", compactMetaText(meta.oven, 30)],
+          ["Cottura", compactMetaText(meta.bakeTime, 30)],
+          hasProofing
+            ? ["Idratazione", `${fmtFixed(totals.hydrationPct, 0)}% · ${fmtTrim(recipe.proofing.defaultHours || ANCHOR_HOURS, 1)} h`]
+            : ["Riposo", compactMetaText(meta.restTime, 30)]
         ].filter(([, v]) => v);
 
-        const calibrationRows = (r.calibration || []).map(row => `
-          <tr>
-            <td><strong>${esc(row.parameter)}</strong></td>
-            <td>${esc(row.adjustment)}</td>
-            <td>${esc(row.reason)}</td>
-          </tr>
-        `).join("");
-
-        const iterationsHtml = (r.iterations && r.iterations.length) ? `
-          <div class="recipe-section">
-            <h3>Diario Test e Iterazioni</h3>
-            <ul class="iterations">
-              ${r.iterations.map(it => `<li>${esc(it)}</li>`).join("")}
-            </ul>
-          </div>
-        ` : "";
-
-        const presets = [0.5, 1, 1.5, 2];
-        const scaleBlock = `
-          <div class="calc-block">
-            <div class="calc-header">
-              <span class="calc-title">Ricalcola Questa Ricetta</span>
-              <button type="button" class="calc-reset" data-action="reset" data-recipe="${esc(id)}">Ripristina 1&times;</button>
-            </div>
-            <div class="calc-row">
-              <div class="preset-group">
-                ${presets.map(mult => `
-                  <button type="button" class="preset-btn ${Math.abs(st.scale - mult) < 0.001 ? "active" : ""}" data-action="preset" data-recipe="${esc(id)}" data-scale="${mult}">${mult}&times;</button>
-                `).join("")}
-              </div>
-              <div class="calc-field">
-                <label for="scale-${esc(id)}">Fattore (&times;)</label>
-                <input id="scale-${esc(id)}" type="number" min="0.1" max="20" step="0.1" value="${Number(st.scale.toFixed(2))}" data-input="scale" data-recipe="${esc(id)}" />
-              </div>
-              ${totals.baseYield ? `
-                <div class="calc-field">
-                  <label for="yield-${esc(id)}">${esc(totals.yieldUnit ? `Resa (${totals.yieldUnit})` : "Resa")}</label>
-                  <input id="yield-${esc(id)}" type="number" min="0.25" max="200" step="1" value="${Number((totals.baseYield * st.scale).toFixed(2))}" data-input="yield" data-recipe="${esc(id)}" />
-                </div>
-              ` : ""}
-              ${totals.flourG > 0 ? `
-                <div class="calc-field">
-                  <label for="flour-${esc(id)}">Farina Totale (g)</label>
-                  <input id="flour-${esc(id)}" type="number" min="10" max="10000" step="10" value="${Math.round(scaledFlourG)}" data-input="flour" data-recipe="${esc(id)}" />
-                </div>
-              ` : ""}
-            </div>
-          </div>
-        `;
-
-        const proofingBlock = hasProofing && yeastCalc ? `
-          <div class="calc-block">
-            <div class="calc-header">
-              <span class="calc-title">Calcolatore Lievitazione e Lievito &middot; ${totals.hydrationPct.toFixed(0)}% Idratazione Ricetta</span>
-            </div>
-            <div class="calc-row">
-              <div class="calc-field">
-                <label for="hours-${esc(id)}">Tempo di Lievitazione (h)</label>
-                <input id="hours-${esc(id)}" type="number" min="0.25" max="72" step="0.25" value="${st.hours}" data-input="hours" data-recipe="${esc(id)}" />
-              </div>
-              <div class="calc-field">
-                <label for="temp-${esc(id)}">Temperatura (&deg;C)</label>
-                <input id="temp-${esc(id)}" type="number" min="2" max="45" step="0.5" value="${st.tempC}" data-input="temp" data-recipe="${esc(id)}" />
-              </div>
-              <div class="calc-field" style="min-width: 185px;">
-                <label for="ytype-${esc(id)}">Tipo di Lievito</label>
-                <select id="ytype-${esc(id)}" data-input="yeastType" data-recipe="${esc(id)}">
-                  <option value="idy" ${st.yeastType === "idy" ? "selected" : ""}>Lievito Secco Istantaneo (IDY, 1,0&times;)</option>
-                  <option value="ady" ${st.yeastType === "ady" ? "selected" : ""}>Lievito Secco Attivo (ADY, 1,25&times;)</option>
-                  <option value="fresh" ${st.yeastType === "fresh" ? "selected" : ""}>Lievito di Birra Fresco (3,0&times;)</option>
-                </select>
-              </div>
-            </div>
-            <div class="yeast-result" data-yeast-result="${esc(id)}">
-              ${renderYeastResultHtml(yeastCalc)}
-            </div>
-          </div>
-        ` : "";
-
         return `
-          <article class="recipe-card" id="${esc(id)}" data-card="${esc(id)}">
-            <div class="recipe-header">
-              <div class="badge-row">
-                <span class="badge ${statusClass}">${statusLabel}</span>
-                ${r.category ? `<span class="badge category">${esc(getCategoryLabel(r.category))}</span>` : ""}
-                ${r.updated ? `<span class="recipe-date">Aggiornata il ${esc(r.updated)}</span>` : ""}
-              </div>
-              <h2 class="recipe-title">${esc(r.title)}</h2>
-              ${r.summary ? `<p class="recipe-summary">${esc(r.summary)}</p>` : ""}
-              ${metaItems.length ? `
-                <div class="meta-grid">
-                  ${metaItems.map(([label, val]) => `
-                    <div class="meta-item">
-                      <span class="meta-label">${esc(label)}</span>
-                      <span class="meta-value">${esc(val)}</span>
-                    </div>
-                  `).join("")}
-                </div>
-              ` : ""}
+          <a class="catalog-card" href="#recipe/${encodeURIComponent(id)}" data-recipe-card="${esc(id)}">
+            <div class="card-badges">
+              <span class="badge ${statusClass}">${statusLabel}</span>
+              ${recipe.category ? `<span class="badge badge-category">${esc(getCategoryLabel(recipe.category))}</span>` : ""}
+              ${hasProofing ? `<span class="badge badge-hydration tabular">${fmtFixed(totals.hydrationPct, 0)}% idr.</span>` : ""}
+              ${recipe.updated ? `<span class="card-date">${esc(recipe.updated)}</span>` : ""}
             </div>
-
-            <div class="calc-panel">
-              ${scaleBlock}
-              ${proofingBlock}
+            <h3 class="card-title">${esc(recipe.title)}</h3>
+            ${recipe.summary ? `<p class="card-summary">${esc(recipe.summary)}</p>` : ""}
+            <div class="card-vitals">
+              ${vitals.map(([label, val]) => `
+                <div class="card-vital">
+                  <span class="card-vital-label">${esc(label)}</span>
+                  <span class="card-vital-val" title="${esc(val)}">${esc(val)}</span>
+                </div>
+              `).join("")}
             </div>
-
-            <div class="recipe-body">
-              <div class="two-col">
-                <div class="recipe-section">
-                  <h3>
-                    <span>Ingredienti (Pesi Metrici)</span>
-                    <span class="scale-tag" data-scale-tag="${esc(id)}">dose ${Number(st.scale.toFixed(2))}&times;</span>
-                  </h3>
-                  <ul class="ingredients" data-ingredients="${esc(id)}">
-                    ${renderIngredientRows(r)}
-                  </ul>
-                </div>
-
-                <div class="recipe-section">
-                  <h3>Procedimento</h3>
-                  <ol class="method">
-                    ${(r.method || []).map(step => `<li>${esc(step)}</li>`).join("")}
-                  </ol>
-                </div>
-              </div>
-
-              ${calibrationRows ? `
-                <div class="recipe-section" style="margin-top: 1.5rem;">
-                  <h3>Calibrazione Tecnica</h3>
-                  <div class="table-wrap">
-                    <table class="calibration">
-                      <thead>
-                        <tr>
-                          <th>Parametro / Caratteristica Mix</th>
-                          <th>Adattamento Ricetta</th>
-                          <th>Motivazione Scientifica</th>
-                        </tr>
-                      </thead>
-                      <tbody>${calibrationRows}</tbody>
-                    </table>
-                  </div>
-                </div>
-              ` : ""}
-
-              ${(r.storage || r.allergens) ? `
-                <div class="recipe-section">
-                  <h3>Conservazione e Allergeni</h3>
-                  <div class="notes-box">
-                    ${r.storage ? `<p><strong>Conservazione:</strong> ${esc(r.storage)}</p>` : ""}
-                    ${r.allergens ? `<p><strong>Allergeni:</strong> ${esc(r.allergens)}</p>` : ""}
-                  </div>
-                </div>
-              ` : ""}
-
-              ${iterationsHtml}
+            <div class="card-footer-row">
+              <span class="card-cta">Apri ricetta ${ICONS.arrowRight}</span>
+              ${progressBadge}
             </div>
-
-            <div class="card-actions">
-              <button class="print-btn" onclick="window.print()">Stampa</button>
-            </div>
-          </article>
+          </a>
         `;
       }
 
-      function updateCardCalculations(recipeId, sourceInput) {
-        const recipe = recipes.find(r => (r.id || r.title) === recipeId);
-        if (!recipe) return;
-
-        const st = getCalcState(recipe);
-        const totals = getBaseTotals(recipe);
-        const card = rootEl.querySelector(`article[data-card="${CSS.escape(recipeId)}"]`);
-        if (!card) return;
-
-        const scaleInput = card.querySelector('input[data-input="scale"]');
-        const yieldInput = card.querySelector('input[data-input="yield"]');
-        const flourInput = card.querySelector('input[data-input="flour"]');
-        if (scaleInput && sourceInput !== "scale") {
-          scaleInput.value = Number(st.scale.toFixed(2));
+      function renderCatalogSection(statusKey, title, description, items, collapseWhenEmpty) {
+        if (!items.length && collapseWhenEmpty) {
+          return `
+            <section class="status-section" id="section-${statusKey}">
+              <div class="collapsed-empty-bar">
+                <div class="collapsed-empty-left">
+                  <strong>${esc(title)}</strong>
+                  <span class="badge badge-${statusKey}">0 ricette</span>
+                  <span>Nessuna formula attualmente in fase di prova.</span>
+                </div>
+              </div>
+            </section>
+          `;
         }
-        if (yieldInput && sourceInput !== "yield" && totals.baseYield) {
-          yieldInput.value = Number((totals.baseYield * st.scale).toFixed(2));
-        }
-        if (flourInput && sourceInput !== "flour" && totals.flourG > 0) {
-          flourInput.value = Math.round(totals.flourG * st.scale);
-        }
-
-        card.querySelectorAll('button[data-action="preset"]').forEach(btn => {
-          const mult = parseFloat(btn.dataset.scale);
-          btn.classList.toggle("active", Math.abs(st.scale - mult) < 0.001);
-        });
-
-        const tag = card.querySelector(`[data-scale-tag="${CSS.escape(recipeId)}"]`);
-        if (tag) tag.textContent = `dose ${Number(st.scale.toFixed(2))}×`;
-
-        const ingList = card.querySelector(`[data-ingredients="${CSS.escape(recipeId)}"]`);
-        if (ingList) ingList.innerHTML = renderIngredientRows(recipe);
-
-        if (recipe.proofing && recipe.proofing.enabled) {
-          const yeastResultEl = card.querySelector(`[data-yeast-result="${CSS.escape(recipeId)}"]`);
-          if (yeastResultEl) {
-            const yeastCalc = calculateYeastFromFlour(
-              totals.flourG * st.scale,
-              totals.hydrationPct,
-              st.hours,
-              st.tempC,
-              st.yeastType
-            );
-            yeastResultEl.innerHTML = renderYeastResultHtml(yeastCalc);
-          }
-        }
-      }
-
-      function renderSection(statusKey, title, description, items) {
-        const emptyText = statusKey === "approved"
-          ? "Nessuna ricetta ancora approvata. Quando una formula in test è cotta e confermata, promuovila qui."
-          : "Nessuna ricetta attualmente in test. Le nuove formule senza glutine partono qui mentre vengono calibrate e testate.";
 
         let bodyHtml = "";
         if (!items.length) {
-          bodyHtml = `<div class="empty-state"><p>${esc(emptyText)}</p></div>`;
+          const emptyMsg = catalogState.query || catalogState.category !== "All Categories"
+            ? "Nessuna ricetta corrisponde ai filtri attivi in questa sezione."
+            : statusKey === "approved"
+              ? "Nessuna ricetta ancora approvata. Quando una formula in test è cotta e confermata, promuovila qui."
+              : "Nessuna ricetta attualmente in test. Le nuove formule senza glutine partono qui mentre vengono calibrate e testate.";
+
+          bodyHtml = `
+            <div class="empty-state">
+              <h3>Nessuna ricetta trovata</h3>
+              <p>${esc(emptyMsg)}</p>
+              ${(catalogState.query || catalogState.category !== "All Categories") ? `
+                <button type="button" class="btn" data-action="clear-filters">Mostra tutte le ricette</button>
+              ` : ""}
+            </div>
+          `;
         } else {
           const orderedCats = CATEGORIES.slice(1);
           const extraCats = Array.from(
@@ -1768,10 +3615,10 @@
                 <div class="category-group" data-category-group="${esc(cat)}">
                   <h3 class="category-heading">
                     <span>${esc(getCategoryLabel(cat))}</span>
-                    <span class="category-count">${groupItems.length}</span>
+                    <span class="category-heading-count">${groupItems.length}</span>
                   </h3>
-                  <div class="recipe-list">
-                    ${groupItems.map(renderCard).join("")}
+                  <div class="card-grid">
+                    ${groupItems.map(renderCatalogCard).join("")}
                   </div>
                 </div>
               `;
@@ -1782,153 +3629,1285 @@
 
         return `
           <section class="status-section" id="section-${statusKey}">
-            <div class="section-heading ${statusKey}">
-              <h2>${esc(title)}</h2>
-              <span class="section-count">${items.length}</span>
+            <div class="status-header ${statusKey}">
+              <div class="status-title-wrap">
+                <h2>${esc(title)}</h2>
+                <span class="status-count-pill">${items.length}</span>
+              </div>
+              <p class="status-subtitle">${esc(description)}</p>
             </div>
-            <p class="section-desc">${esc(description)}</p>
             ${bodyHtml}
           </section>
         `;
       }
 
-      function renderPage() {
-        const filtered = recipes.filter(matchesFilters);
+      function renderCatalogBodyOnly() {
+        const resultsEl = document.getElementById("catalog-results");
+        const catStripEl = document.getElementById("category-strip");
+        const statusSegEl = document.getElementById("status-segmented");
+        const clearBtnEl = document.getElementById("search-clear");
+
+        if (clearBtnEl) {
+          clearBtnEl.classList.toggle("visible", catalogState.query.length > 0);
+        }
+
+        // Counts for status tabs (respecting search query)
+        const queryMatched = recipes.filter(r => matchesSearchQuery(r, catalogState.query));
+        const totalAll = queryMatched.length;
+        const totalApproved = queryMatched.filter(r => r.status === "approved").length;
+        const totalUnderTest = queryMatched.filter(r => r.status === "under-test").length;
+
+        if (statusSegEl) {
+          statusSegEl.innerHTML = [
+            ["all", "Tutte", totalAll],
+            ["approved", "Approvate", totalApproved],
+            ["under-test", "In Test", totalUnderTest]
+          ].map(([key, label, cnt]) => `
+            <button type="button" class="seg-btn ${catalogState.status === key ? "active" : ""}" data-status="${key}" aria-pressed="${catalogState.status === key ? "true" : "false"}">
+              <span>${label}</span>
+              <span class="seg-count">${cnt}</span>
+            </button>
+          `).join("");
+        }
+
+        // Counts for category chips (respecting status + search query)
+        const statusAndQueryMatched = queryMatched.filter(r => matchesStatusFilter(r, catalogState.status));
+        if (catStripEl) {
+          catStripEl.innerHTML = CATEGORIES.map(cat => {
+            const count = cat === "All Categories"
+              ? statusAndQueryMatched.length
+              : statusAndQueryMatched.filter(r => r.category === cat).length;
+            const isActive = catalogState.category === cat;
+            const isDisabled = cat !== "All Categories" && count === 0 && !isActive;
+            return `
+              <button
+                type="button"
+                class="cat-chip ${isActive ? "active" : ""}"
+                data-category="${esc(cat)}"
+                aria-pressed="${isActive ? "true" : "false"}"
+                ${isDisabled ? "disabled" : ""}
+              >
+                <span>${esc(getCategoryLabel(cat))}</span>
+                <span class="cat-chip-count">${count}</span>
+              </button>
+            `;
+          }).join("");
+        }
+
+        const filtered = statusAndQueryMatched.filter(r =>
+          catalogState.category === "All Categories" || r.category === catalogState.category
+        );
         const approved = filtered.filter(r => r.status === "approved");
         const underTest = filtered.filter(r => r.status === "under-test");
 
-        const parts = [];
-        if (uiState.status === "all" || uiState.status === "approved") {
-          parts.push(renderSection(
+        const sections = [];
+        if (catalogState.status === "all" || catalogState.status === "approved") {
+          sections.push(renderCatalogSection(
             "approved",
             "Ricette Approvate",
-            "Formule testate, calibrate e confermate, pronte da replicare con risultati affidabili.",
-            approved
+            "Formule testate, calibrate e confermate, pronte da replicare.",
+            approved,
+            false
           ));
         }
-        if (uiState.status === "all" || uiState.status === "under-test") {
-          parts.push(renderSection(
+        if (catalogState.status === "all" || catalogState.status === "under-test") {
+          sections.push(renderCatalogSection(
             "under-test",
             "In Test",
-            "Formule attive attualmente in fase di prova, rifinitura e iterazione.",
-            underTest
+            "Formule attive in fase di prova, rifinitura e iterazione.",
+            underTest,
+            catalogState.status === "all" && !catalogState.query && catalogState.category === "All Categories"
           ));
         }
 
-        rootEl.innerHTML = parts.join("");
+        if (resultsEl) {
+          resultsEl.innerHTML = sections.join("");
+        }
       }
 
-      // Filter listeners
-      document.getElementById("status-tabs").addEventListener("click", e => {
-        const btn = e.target.closest("button[data-status]");
-        if (!btn) return;
-        uiState.status = btn.dataset.status;
-        document.querySelectorAll("#status-tabs button").forEach(b => b.classList.toggle("active", b === btn));
-        renderPage();
-      });
+      function renderCatalogView() {
+        document.title = "Ricettario Senza Glutine — Panificazione e Pasticceria";
+        appEl.innerHTML = `
+          <div class="catalog-view">
+            <header class="catalog-topbar">
+              <div class="container catalog-topbar-inner">
+                <a class="brand" href="#/">
+                  <span class="brand-mark">${ICONS.brand}</span>
+                  <div class="brand-text">
+                    <h1>Ricettario Senza Glutine</h1>
+                    <p>Formule di precisione su Damhert White &amp; Brown Mix</p>
+                  </div>
+                </a>
 
-      catEl.addEventListener("click", e => {
-        const btn = e.target.closest("button[data-category]");
-        if (!btn) return;
-        uiState.category = btn.dataset.category;
-        renderCategories();
-        renderPage();
-      });
+                <div class="search-wrap" role="search">
+                  <span class="search-icon">${ICONS.search}</span>
+                  <input
+                    type="search"
+                    id="search-input"
+                    class="search-input"
+                    value="${esc(catalogState.query)}"
+                    placeholder="Cerca ricette, ingredienti…"
+                    aria-label="Cerca ricette o ingredienti"
+                  />
+                  <button
+                    type="button"
+                    id="search-clear"
+                    class="search-clear ${catalogState.query ? "visible" : ""}"
+                    data-action="clear-search"
+                    aria-label="Cancella ricerca"
+                  >&times;</button>
+                </div>
 
-      searchEl.addEventListener("input", e => {
-        uiState.query = e.target.value.trim();
-        renderPage();
-      });
+                <div class="segmented" id="status-segmented" role="group" aria-label="Filtra per stato"></div>
+                ${themeToggleButtonHtml("catalog-theme-btn")}
+              </div>
+            </header>
 
-      // Calculator event delegation
-      rootEl.addEventListener("click", e => {
-        const btn = e.target.closest("button[data-action]");
-        if (!btn) return;
-        const recipeId = btn.dataset.recipe;
-        const recipe = recipes.find(r => (r.id || r.title) === recipeId);
+            <nav class="category-bar" aria-label="Categorie ricette">
+              <div class="container">
+                <div class="category-strip" id="category-strip"></div>
+              </div>
+            </nav>
+
+            <main class="container catalog-body" id="catalog-results"></main>
+          </div>
+        `;
+
+        renderCatalogBodyOnly();
+      }
+
+      /* =======================================================================
+         J. DETAIL VIEW RENDERING & IN-PLACE CALCULATOR UPDATES
+         ======================================================================= */
+      function renderYeastResultHtml(yeastCalc) {
+        const label = YEAST_LABELS[yeastCalc.yeastType];
+        const warningsHtml = yeastCalc.warnings.length
+          ? `<div class="yeast-warnings" role="alert">${yeastCalc.warnings.map(w => `<div class="yeast-warning"><strong>Attenzione:</strong> ${esc(w)}</div>`).join("")}</div>`
+          : "";
+
+        return `
+          <div class="yeast-summary-bar">
+            <span class="yeast-primary-badge">
+              <span>${esc(label)}:</span>
+              <span class="yeast-primary-qty">${fmtFixed(yeastCalc.selectedG, 2)} g</span>
+            </span>
+            <span class="yeast-equivalents">
+              Base farina: <strong>${Math.round(yeastCalc.flourG)} g</strong> (${fmtFixed(yeastCalc.hydrationPct, 0)}% idr.) &middot;
+              IDY: <strong>${fmtFixed(yeastCalc.idyG, 2)} g</strong> (${fmtFixed(yeastCalc.idyPct, 2)}%) &middot;
+              ADY: <strong>${fmtFixed(yeastCalc.adyG, 2)} g</strong> &middot;
+              Fresco: <strong>${fmtFixed(yeastCalc.freshG, 2)} g</strong>
+            </span>
+          </div>
+          ${warningsHtml}
+        `;
+      }
+
+      function computeScaledYieldDisplay(recipe, st, totals) {
+        const meta = recipe.meta || {};
+        if (!totals.baseYield) return { main: meta.yield || "—", sub: "" };
+        const scaledYield = totals.baseYield * st.scale;
+        const numStr = fmtTrim(scaledYield, 2);
+        const unit = totals.yieldUnit || "";
+        const scaledLabel = unit ? `${numStr} ${unit}` : numStr;
+        if (Math.abs(st.scale - 1.0) < 0.001) {
+          return { main: meta.yield || scaledLabel, sub: "" };
+        }
+        return {
+          main: `${scaledLabel} (${formatScaleLabel(st.scale)})`,
+          sub: meta.yield ? `Base 1×: ${meta.yield}` : ""
+        };
+      }
+
+      function renderDetailView(recipe) {
+        const id = recipe.id || recipe.title;
+        document.title = `${recipe.title} — Ricettario Senza Glutine`;
+
+        const idx = recipes.findIndex(r => (r.id || r.title) === id);
+        const prevRecipe = recipes.length > 1 ? recipes[(idx - 1 + recipes.length) % recipes.length] : null;
+        const nextRecipe = recipes.length > 1 ? recipes[(idx + 1) % recipes.length] : null;
+
+        const isApproved = recipe.status === "approved";
+        const statusLabel = isApproved ? "Approvata" : "In Test";
+        const statusClass = isApproved ? "badge-approved" : "badge-under-test";
+        const meta = recipe.meta || {};
+        const st = getRecipeState(recipe);
+        const totals = getBaseTotals(recipe);
+        const hasProofing = Boolean(recipe.proofing && recipe.proofing.enabled);
+        const scaledFlourG = totals.flourG * st.scale;
+        const yeastCalc = hasProofing
+          ? calculateYeastFromFlour(scaledFlourG, totals.hydrationPct, st.hours, st.tempC, st.yeastType)
+          : null;
+        const totalDoughG = computeTotalDoughWeight(recipe, st, yeastCalc);
+        const yieldInfo = computeScaledYieldDisplay(recipe, st, totals);
+
+        // Separate checkable ingredients vs amount === 0 omitted ingredients
+        const allIngs = normalizeIngredients(recipe);
+        const checkableIngs = [];
+        const omittedIngs = [];
+        let hasYeastRow = false;
+
+        for (const ing of allIngs) {
+          if (ing.amount === 0) {
+            omittedIngs.push(ing);
+          } else {
+            if (ing.role === "yeast") hasYeastRow = true;
+            checkableIngs.push(ing);
+          }
+        }
+        if (hasProofing && !hasYeastRow && yeastCalc) {
+          checkableIngs.push({
+            key: "ing-yeast-auto",
+            name: YEAST_LABELS[yeastCalc.yeastType],
+            amount: yeastCalc.selectedG,
+            unit: "g",
+            role: "yeast",
+            note: "",
+            scalable: true
+          });
+        }
+
+        const checkedSet = new Set(st.checkedIngs);
+        const doneStepSet = new Set(st.completedSteps);
+        const methods = recipe.method || [];
+        const notesCount = checkableIngs.filter(i => i.note).length;
+
+        const checkableRowsHtml = checkableIngs.map(ing => {
+          const isChecked = checkedSet.has(ing.key);
+          if (ing.raw) {
+            return `
+              <li>
+                <label class="ing-row ${isChecked ? "is-checked" : ""}" data-ing-row="${esc(ing.key)}">
+                  <input type="checkbox" class="ing-check" data-action="toggle-ing" data-ing-key="${esc(ing.key)}" ${isChecked ? "checked" : ""} />
+                  <span class="ing-main"><span class="ing-name">${esc(ing.raw)}</span></span>
+                  <span class="ing-metrics"></span>
+                </label>
+              </li>
+            `;
+          }
+
+          if (hasProofing && ing.role === "yeast" && yeastCalc) {
+            const qtyStr = formatQty(yeastCalc.selectedG, "g");
+            const label = YEAST_LABELS[yeastCalc.yeastType];
+            const liveSub = `${fmtFixed(yeastCalc.idyPct, 2)}% eq. IDY · ${fmtTrim(yeastCalc.hours, 2)} h a ${fmtTrim(yeastCalc.tempC, 1)} °C`;
+            const liveNote = `Equivalenti su ${Math.round(yeastCalc.flourG)} g farina: IDY ${fmtFixed(yeastCalc.idyG, 2)} g · ADY ${fmtFixed(yeastCalc.adyG, 2)} g · Fresco ${fmtFixed(yeastCalc.freshG, 2)} g`;
+            const pctVal = scaledFlourG > 0 ? (yeastCalc.selectedG / scaledFlourG) * 100 : null;
+            return `
+              <li class="ing-yeast">
+                <label class="ing-row ${isChecked ? "is-checked" : ""}" data-ing-row="${esc(ing.key)}" data-role="yeast">
+                  <input type="checkbox" class="ing-check" data-action="toggle-ing" data-ing-key="${esc(ing.key)}" ${isChecked ? "checked" : ""} />
+                  <span class="ing-main">
+                    <span class="ing-name" data-yeast-name>${esc(label)}</span>
+                    <span class="ing-live-sub" data-yeast-sub>${esc(liveSub)}</span>
+                    <span class="ing-note" data-yeast-note>${esc(liveNote)}</span>
+                  </span>
+                  <span class="ing-metrics">
+                    <span class="ing-qty" data-qty="${esc(ing.key)}">${esc(qtyStr)}</span>
+                    ${pctVal !== null ? `<span class="ing-pct" data-pct="${esc(ing.key)}">${esc(formatPct(pctVal))}</span>` : ""}
+                  </span>
+                </label>
+              </li>
+            `;
+          }
+
+          const scaledVal = ing.scalable ? ing.amount * st.scale : ing.amount;
+          const qtyStr = typeof scaledVal === "number" ? formatQty(scaledVal, ing.unit) : "";
+          const canPct = scaledFlourG > 0 && typeof scaledVal === "number" && (ing.unit === "g" || ing.unit === "ml");
+          const pctStr = canPct ? formatPct((scaledVal / scaledFlourG) * 100) : "";
+
+          return `
+            <li>
+              <label class="ing-row ${isChecked ? "is-checked" : ""}" data-ing-row="${esc(ing.key)}">
+                <input type="checkbox" class="ing-check" data-action="toggle-ing" data-ing-key="${esc(ing.key)}" ${isChecked ? "checked" : ""} />
+                <span class="ing-main">
+                  <span class="ing-name">${esc(ing.name)}</span>
+                  ${ing.note ? `<span class="ing-note">${esc(ing.note)}</span>` : ""}
+                </span>
+                <span class="ing-metrics">
+                  <span class="ing-qty" data-qty="${esc(ing.key)}">${esc(qtyStr)}</span>
+                  ${canPct ? `<span class="ing-pct" data-pct="${esc(ing.key)}">${esc(pctStr)}</span>` : ""}
+                </span>
+              </label>
+            </li>
+          `;
+        }).join("");
+
+        const omittedHtml = omittedIngs.length ? `
+          <div class="omitted-footer">
+            <h3 class="omitted-title">Omessi intenzionalmente (già nel mix)</h3>
+            <ul class="omitted-list">
+              ${omittedIngs.map(ing => {
+                const isOptional = /solo se|facoltativ|opzional/i.test(`${ing.name} ${ing.note}`);
+                return `
+                  <li class="omitted-item">
+                    <span class="omitted-item-head">
+                      <span>${esc(ing.name)}</span>
+                      <span class="omitted-zero-pill">${esc(formatQty(0, ing.unit))}</span>
+                      ${isOptional ? `<span class="omitted-opt-pill">Facoltativo</span>` : ""}
+                    </span>
+                    ${ing.note ? ` — <span>${esc(ing.note)}</span>` : ""}
+                  </li>
+                `;
+              }).join("")}
+            </ul>
+          </div>
+        ` : "";
+
+        const stepsHtml = methods.map((rawStep, stepIdx) => {
+          const parsed = parseStep(rawStep);
+          const isDone = doneStepSet.has(stepIdx);
+          const durations = extractDurations(rawStep);
+          const timerButtons = durations.length ? `
+            <div class="step-timers">
+              ${durations.map(d => `
+                <button
+                  type="button"
+                  class="timer-pill-btn"
+                  data-action="start-timer"
+                  data-seconds="${d.seconds}"
+                  data-label="Passo ${stepIdx + 1}: ${esc(d.label)}"
+                >
+                  ${ICONS.timer}
+                  <span>Avvia ${esc(d.label)}</span>
+                </button>
+              `).join("")}
+            </div>
+          ` : "";
+
+          return `
+            <li class="step-card ${isDone ? "is-done" : ""}" data-step-card="${stepIdx}">
+              <button
+                type="button"
+                class="step-toggle"
+                data-action="toggle-step"
+                data-step-idx="${stepIdx}"
+                aria-pressed="${isDone ? "true" : "false"}"
+              >
+                <span class="step-num" aria-hidden="true">${isDone ? ICONS.check : stepIdx + 1}</span>
+                <span class="step-content">
+                  ${parsed.title ? `<span class="step-heading" style="display:block;">${esc(parsed.title)}</span>` : ""}
+                  <span class="step-body" style="display:block;">${esc(parsed.body)}</span>
+                </span>
+              </button>
+              ${timerButtons}
+            </li>
+          `;
+        }).join("");
+
+        const calibrationRows = (recipe.calibration || []).map(row => `
+          <tr>
+            <td data-label="Parametro / Caratteristica Mix">${esc(row.parameter)}</td>
+            <td data-label="Adattamento Ricetta">${esc(row.adjustment)}</td>
+            <td data-label="Motivazione Scientifica">${esc(row.reason)}</td>
+          </tr>
+        `).join("");
+
+        const isScaled = Math.abs(st.scale - 1.0) > 0.001;
+        const wakeActive = Boolean(wakeLockSentinel || wakeLockWanted);
+
+        appEl.innerHTML = `
+          <div
+            class="detail-view ${store.showBakersPct ? "show-pct" : ""} ${store.showNotes ? "" : "notes-hidden"}"
+            data-detail-recipe="${esc(id)}"
+            data-mobile-tab="${esc(detailState.mobileTab)}"
+          >
+            <nav class="detail-topbar" aria-label="Navigazione ricetta">
+              <div class="container detail-topbar-inner">
+                <div class="detail-nav-left">
+                  <a class="btn" href="#/" aria-label="Torna al ricettario">
+                    ${ICONS.back}
+                    <span>Ricettario</span>
+                  </a>
+                  ${prevRecipe && nextRecipe ? `
+                    <div class="detail-prevnext">
+                      <a class="btn btn-icon" href="#recipe/${encodeURIComponent(prevRecipe.id || prevRecipe.title)}" title="Precedente: ${esc(prevRecipe.title)}" aria-label="Ricetta precedente: ${esc(prevRecipe.title)}">
+                        ${ICONS.back}
+                      </a>
+                      <a class="btn btn-icon" href="#recipe/${encodeURIComponent(nextRecipe.id || nextRecipe.title)}" title="Successiva: ${esc(nextRecipe.title)}" aria-label="Ricetta successiva: ${esc(nextRecipe.title)}">
+                        ${ICONS.next}
+                      </a>
+                    </div>
+                  ` : ""}
+                </div>
+
+                <div class="detail-nav-right">
+                  <button
+                    type="button"
+                    class="btn"
+                    data-action="toggle-pct"
+                    aria-pressed="${store.showBakersPct ? "true" : "false"}"
+                    aria-label="Percentuali del panettiere"
+                    title="Mostra o nascondi percentuali del panettiere"
+                  >
+                    ${ICONS.percent}
+                    <span class="btn-label-desktop">Panettiere</span>
+                  </button>
+                  <button
+                    type="button"
+                    class="btn"
+                    data-action="toggle-wakelock"
+                    aria-pressed="${wakeActive ? "true" : "false"}"
+                    aria-label="Schermo attivo"
+                    title="Mantieni lo schermo acceso durante la preparazione"
+                  >
+                    ${ICONS.wake}
+                    <span class="btn-label-desktop">Schermo attivo</span>
+                  </button>
+                  <button
+                    type="button"
+                    class="btn"
+                    data-action="print-recipe"
+                    title="Stampa solo questa ricetta"
+                    aria-label="Stampa ricetta"
+                  >
+                    ${ICONS.print}
+                    <span class="btn-label-desktop">Stampa</span>
+                  </button>
+                  ${themeToggleButtonHtml()}
+                </div>
+              </div>
+            </nav>
+
+            <main class="container">
+              <header class="detail-hero">
+                <div class="detail-badges">
+                  <span class="badge ${statusClass}">${statusLabel}</span>
+                  ${recipe.category ? `<span class="badge badge-category">${esc(getCategoryLabel(recipe.category))}</span>` : ""}
+                  ${hasProofing ? `<span class="badge badge-hydration tabular">Idratazione ${fmtFixed(totals.hydrationPct, 0)}%</span>` : ""}
+                  ${recipe.updated ? `<span class="detail-updated">Aggiornata il ${esc(recipe.updated)}</span>` : ""}
+                </div>
+                <h1 class="detail-title">${esc(recipe.title)}</h1>
+                ${recipe.summary ? `<p class="detail-summary">${esc(recipe.summary)}</p>` : ""}
+
+                <div class="print-only-meta" data-print-meta>
+                  <strong>Dose stampata:</strong> ${esc(formatScaleLabel(st.scale))}
+                  ${totals.flourG > 0 ? ` &middot; <strong>Farina totale:</strong> ${Math.round(scaledFlourG)} g` : ""}
+                  ${totalDoughG > 0 ? ` &middot; <strong>Peso impasto:</strong> ~${Math.round(totalDoughG)} g` : ""}
+                  ${hasProofing && yeastCalc ? ` &middot; <strong>${esc(YEAST_LABELS[yeastCalc.yeastType])}:</strong> ${fmtFixed(yeastCalc.selectedG, 2)} g (${fmtFixed(yeastCalc.idyPct, 2)}% eq. IDY, ${fmtTrim(yeastCalc.hours, 2)} h a ${fmtTrim(yeastCalc.tempC, 1)} °C)` : ""}
+                </div>
+
+                <div class="vitals-strip">
+                  <div class="vital-card">
+                    <span class="vital-label">Resa</span>
+                    <span class="vital-value tabular" data-vital-yield>${esc(yieldInfo.main)}</span>
+                    <span class="vital-sub" data-vital-yield-sub ${yieldInfo.sub ? "" : "hidden"}>${esc(yieldInfo.sub)}</span>
+                  </div>
+                  ${meta.oven ? `
+                    <div class="vital-card">
+                      <span class="vital-label">Forno</span>
+                      <span class="vital-value">${esc(meta.oven)}</span>
+                    </div>
+                  ` : ""}
+                  ${meta.bakeTime ? `
+                    <div class="vital-card">
+                      <span class="vital-label">Cottura</span>
+                      <span class="vital-value">${esc(meta.bakeTime)}</span>
+                    </div>
+                  ` : ""}
+                  ${meta.restTime ? `
+                    <div class="vital-card">
+                      <span class="vital-label">Riposo / Lievitazione</span>
+                      <span class="vital-value">${esc(meta.restTime)}</span>
+                    </div>
+                  ` : ""}
+                  ${hasProofing || totals.hasLiquid ? `
+                    <div class="vital-card">
+                      <span class="vital-label">Idratazione</span>
+                      <span class="vital-value tabular">${fmtFixed(totals.hydrationPct, 0)}%</span>
+                      <span class="vital-sub tabular">Base farina: <span data-vital-flour>${Math.round(scaledFlourG)} g</span></span>
+                    </div>
+                  ` : ""}
+                  ${totalDoughG > 0 ? `
+                    <div class="vital-card">
+                      <span class="vital-label">Peso Totale</span>
+                      <span class="vital-value tabular" data-vital-weight>~${Math.round(totalDoughG)} g</span>
+                      ${totals.flourG > 0 && !(hasProofing || totals.hasLiquid) ? `<span class="vital-sub tabular">Farina: <span data-vital-flour>${Math.round(scaledFlourG)} g</span></span>` : ""}
+                    </div>
+                  ` : ""}
+                </div>
+              </header>
+
+              <!-- Mobile Segmented Switcher (< 768px) -->
+              <div class="mobile-workspace-nav">
+                <div class="mobile-seg" role="tablist" aria-label="Sezioni cucina">
+                  <button type="button" role="tab" class="mobile-seg-btn ${detailState.mobileTab === "ingredients" ? "active" : ""}" data-mobile-switch="ingredients" aria-selected="${detailState.mobileTab === "ingredients" ? "true" : "false"}">
+                    <span>Ingredienti</span>
+                    <span class="mobile-seg-badge" data-mobile-ing-count>${checkedSet.size}/${checkableIngs.length}</span>
+                  </button>
+                  <button type="button" role="tab" class="mobile-seg-btn ${detailState.mobileTab === "method" ? "active" : ""}" data-mobile-switch="method" aria-selected="${detailState.mobileTab === "method" ? "true" : "false"}">
+                    <span>Procedimento</span>
+                    <span class="mobile-seg-badge" data-mobile-step-count>${doneStepSet.size}/${methods.length}</span>
+                  </button>
+                  <button type="button" role="tab" class="mobile-seg-btn ${detailState.mobileTab === "calculators" ? "active" : ""}" data-mobile-switch="calculators" aria-selected="${detailState.mobileTab === "calculators" ? "true" : "false"}">
+                    <span>Calcolatori</span>
+                  </button>
+                </div>
+                <div class="mobile-dose-bar">
+                  <span>Dose attiva: <strong data-mobile-dose-summary>${esc(formatScaleLabel(st.scale))}${totals.flourG > 0 ? ` · ${Math.round(scaledFlourG)} g farina` : ""}</strong></span>
+                  ${hasProofing && yeastCalc ? `<span>Lievito: <strong data-mobile-yeast-summary>${fmtFixed(yeastCalc.selectedG, 2)} g</strong></span>` : ""}
+                </div>
+              </div>
+
+              <!-- Scaling & Proofing Calculators -->
+              <section class="calc-section" aria-label="Calcolatori ricetta">
+                <div class="calc-grid ${hasProofing ? "has-proofing" : ""}">
+                  <div class="calc-card">
+                    <div class="calc-card-head">
+                      <span class="calc-card-title">Ricalcola Dose</span>
+                      <button
+                        type="button"
+                        class="btn btn-subtle btn-compact"
+                        data-action="reset-calc"
+                        data-recipe="${esc(id)}"
+                        ${isAtDefaults(recipe, st) ? "disabled" : ""}
+                      >
+                        Ripristina
+                      </button>
+                    </div>
+                    <div class="preset-row" role="group" aria-label="Moltiplicatori rapidi">
+                      ${SCALE_PRESETS.map(mult => `
+                        <button
+                          type="button"
+                          class="preset-btn ${Math.abs(st.scale - mult) < 0.001 ? "active" : ""}"
+                          data-action="preset"
+                          data-recipe="${esc(id)}"
+                          data-scale="${mult}"
+                        >${esc(formatScaleLabel(mult))}</button>
+                      `).join("")}
+                    </div>
+                    <div class="inputs-row">
+                      <div class="field">
+                        <label for="scale-input">Fattore (&times;)</label>
+                        <input
+                          id="scale-input"
+                          type="number"
+                          min="0.05"
+                          max="20"
+                          step="any"
+                          value="${Number(st.scale.toFixed(4))}"
+                          data-input="scale"
+                          data-recipe="${esc(id)}"
+                        />
+                      </div>
+                      ${totals.baseYield ? `
+                        <div class="field">
+                          <label for="yield-input">${esc(totals.yieldUnit ? `Resa (${totals.yieldUnit})` : "Resa")}</label>
+                          <input
+                            id="yield-input"
+                            type="number"
+                            min="0.05"
+                            max="500"
+                            step="any"
+                            value="${Number((totals.baseYield * st.scale).toFixed(2))}"
+                            data-input="yield"
+                            data-recipe="${esc(id)}"
+                          />
+                        </div>
+                      ` : ""}
+                      ${totals.flourG > 0 ? `
+                        <div class="field">
+                          <label for="flour-input">Farina Totale (g)</label>
+                          <input
+                            id="flour-input"
+                            type="number"
+                            min="10"
+                            max="20000"
+                            step="any"
+                            value="${Math.round(scaledFlourG)}"
+                            data-input="flour"
+                            data-recipe="${esc(id)}"
+                          />
+                        </div>
+                      ` : ""}
+                    </div>
+                  </div>
+
+                  ${hasProofing && yeastCalc ? `
+                    <div class="calc-card">
+                      <div class="calc-card-head">
+                        <span class="calc-card-title">
+                          <span>Calcolatore Lievitazione e Lievito</span>
+                          <span class="panel-pill panel-pill-accent">${fmtFixed(totals.hydrationPct, 0)}% idr.</span>
+                        </span>
+                      </div>
+                      <div class="inputs-row inputs-row-proofing">
+                        <div class="field">
+                          <label for="hours-input">Tempo (h)</label>
+                          <input
+                            id="hours-input"
+                            type="number"
+                            min="0.1"
+                            max="72"
+                            step="any"
+                            value="${st.hours}"
+                            data-input="hours"
+                            data-recipe="${esc(id)}"
+                          />
+                        </div>
+                        <div class="field">
+                          <label for="temp-input">Temperatura (&deg;C)</label>
+                          <input
+                            id="temp-input"
+                            type="number"
+                            min="2"
+                            max="45"
+                            step="any"
+                            value="${st.tempC}"
+                            data-input="temp"
+                            data-recipe="${esc(id)}"
+                          />
+                        </div>
+                        <div class="field field-yeast-type">
+                          <label for="ytype-select">Tipo di Lievito</label>
+                          <select id="ytype-select" data-input="yeastType" data-recipe="${esc(id)}">
+                            <option value="idy" ${st.yeastType === "idy" ? "selected" : ""}>Secco istantaneo (IDY · 1×)</option>
+                            <option value="ady" ${st.yeastType === "ady" ? "selected" : ""}>Secco attivo (ADY · 1,25×)</option>
+                            <option value="fresh" ${st.yeastType === "fresh" ? "selected" : ""}>Lievito fresco (3×)</option>
+                          </select>
+                        </div>
+                      </div>
+                      <div data-yeast-result>
+                        ${renderYeastResultHtml(yeastCalc)}
+                      </div>
+                    </div>
+                  ` : ""}
+                </div>
+              </section>
+
+              <!-- Contextual notice when scale !== 1 -->
+              <div class="scale-notice" data-scale-notice role="note" ${isScaled ? "" : "hidden"}>
+                <span>
+                  <strong>Dose scalata a <span data-scale-notice-val>${esc(formatScaleLabel(st.scale))}</span>:</strong>
+                  i pesi nella lista ingredienti e la resa sono aggiornati automaticamente; eventuali pesi o numeri di uova citati nelle note tecniche o nel procedimento si riferiscono alla dose base <strong>1&times;</strong>.
+                </span>
+              </div>
+
+              <!-- Kitchen Workspace: Sticky Ingredients + Scannable Method -->
+              <div class="workspace-grid">
+                <section class="panel-card ingredients-panel" aria-label="Lista ingredienti">
+                  <div class="panel-header">
+                    <div class="panel-title-group">
+                      <h2>Ingredienti</h2>
+                      <span class="panel-pill panel-pill-accent" data-scale-tag>${esc(formatScaleLabel(st.scale))}</span>
+                      <span class="panel-pill" data-ing-progress>${checkedSet.size}/${checkableIngs.length}</span>
+                    </div>
+                    <div class="panel-actions">
+                      ${notesCount > 0 ? `
+                        <button
+                          type="button"
+                          class="btn btn-subtle btn-compact"
+                          data-action="toggle-notes"
+                          aria-pressed="${store.showNotes ? "true" : "false"}"
+                        >
+                          Note tecniche
+                        </button>
+                      ` : ""}
+                      <button
+                        type="button"
+                        class="btn btn-subtle btn-compact"
+                        data-action="clear-ings"
+                        ${checkedSet.size === 0 ? "hidden" : ""}
+                      >
+                        Reset
+                      </button>
+                    </div>
+                  </div>
+                  <div class="ingredients-scroll">
+                    <ul class="ingredients-list" data-ingredients-list>
+                      ${checkableRowsHtml}
+                    </ul>
+                    ${omittedHtml}
+                  </div>
+                </section>
+
+                <section class="panel-card method-panel" aria-label="Procedimento">
+                  <div class="panel-header">
+                    <div class="panel-title-group">
+                      <h2>Procedimento</h2>
+                      <span class="panel-pill" data-step-progress>${doneStepSet.size}/${methods.length}</span>
+                    </div>
+                    <div class="panel-actions">
+                      <button
+                        type="button"
+                        class="btn btn-subtle btn-compact"
+                        data-action="clear-steps"
+                        ${doneStepSet.size === 0 ? "hidden" : ""}
+                      >
+                        Reset passi
+                      </button>
+                    </div>
+                  </div>
+                  <ol class="steps-list">
+                    ${stepsHtml}
+                  </ol>
+                </section>
+              </div>
+
+              <!-- Technical Dossier (Progressive Disclosure Accordions) -->
+              <section class="dossier-section" aria-label="Dossier tecnico e scientifico">
+                <h2 class="dossier-heading">Dossier Tecnico e Scientifico</h2>
+                <div class="dossier-stack">
+                  ${calibrationRows ? `
+                    <details class="dossier-accordion">
+                      <summary>
+                        <span class="summary-left">
+                          <span>Calibrazione Tecnica</span>
+                          <span class="summary-count">${(recipe.calibration || []).length} parametri</span>
+                        </span>
+                        ${ICONS.chevronDown}
+                      </summary>
+                      <div class="accordion-body">
+                        <table class="calibration">
+                          <thead>
+                            <tr>
+                              <th>Parametro / Caratteristica Mix</th>
+                              <th>Adattamento Ricetta</th>
+                              <th>Motivazione Scientifica</th>
+                            </tr>
+                          </thead>
+                          <tbody>${calibrationRows}</tbody>
+                        </table>
+                      </div>
+                    </details>
+                  ` : ""}
+
+                  ${(recipe.storage || recipe.allergens) ? `
+                    <details class="dossier-accordion">
+                      <summary>
+                        <span class="summary-left">
+                          <span>Conservazione e Allergeni</span>
+                          <span class="summary-count">${(recipe.storage ? 1 : 0) + (recipe.allergens ? 1 : 0)} note</span>
+                        </span>
+                        ${ICONS.chevronDown}
+                      </summary>
+                      <div class="accordion-body">
+                        <div class="info-grid">
+                          ${recipe.storage ? `
+                            <div class="info-box">
+                              <h3>Conservazione</h3>
+                              <p>${esc(recipe.storage)}</p>
+                            </div>
+                          ` : ""}
+                          ${recipe.allergens ? `
+                            <div class="info-box allergens">
+                              <h3>Allergeni</h3>
+                              <p>${esc(recipe.allergens)}</p>
+                            </div>
+                          ` : ""}
+                        </div>
+                      </div>
+                    </details>
+                  ` : ""}
+
+                  ${(recipe.iterations && recipe.iterations.length) ? `
+                    <details class="dossier-accordion">
+                      <summary>
+                        <span class="summary-left">
+                          <span>Diario Test e Iterazioni</span>
+                          <span class="summary-count">${recipe.iterations.length} ${recipe.iterations.length === 1 ? "voce" : "voci"}</span>
+                        </span>
+                        ${ICONS.chevronDown}
+                      </summary>
+                      <div class="accordion-body">
+                        <ul class="iterations-list">
+                          ${recipe.iterations.map(it => `<li>${esc(it)}</li>`).join("")}
+                        </ul>
+                      </div>
+                    </details>
+                  ` : ""}
+                </div>
+              </section>
+
+              ${prevRecipe && nextRecipe ? `
+                <nav class="detail-bottom-prevnext" aria-label="Altre ricette">
+                  <a class="btn" href="#recipe/${encodeURIComponent(prevRecipe.id || prevRecipe.title)}">
+                    ${ICONS.back}
+                    <span class="bottom-nav-text">Precedente</span>
+                  </a>
+                  <a class="btn" href="#recipe/${encodeURIComponent(nextRecipe.id || nextRecipe.title)}">
+                    <span class="bottom-nav-text">Successiva</span>
+                    ${ICONS.next}
+                  </a>
+                </nav>
+              ` : ""}
+            </main>
+          </div>
+        `;
+      }
+
+      /* =======================================================================
+         K. IN-PLACE CALCULATION UPDATES (NEVER WIPES CHECKBOXES!)
+         ======================================================================= */
+      function updateDetailCalculationsInPlace(recipe, sourceInput) {
+        const viewEl = appEl.querySelector(".detail-view");
+        if (!viewEl) return;
+
+        const st = getRecipeState(recipe);
+        const totals = getBaseTotals(recipe);
+        const hasProofing = Boolean(recipe.proofing && recipe.proofing.enabled);
+        const scaledFlourG = totals.flourG * st.scale;
+        const yeastCalc = hasProofing
+          ? calculateYeastFromFlour(scaledFlourG, totals.hydrationPct, st.hours, st.tempC, st.yeastType)
+          : null;
+        const totalDoughG = computeTotalDoughWeight(recipe, st, yeastCalc);
+        const yieldInfo = computeScaledYieldDisplay(recipe, st, totals);
+
+        // Sync numeric inputs cleanly
+        const scaleIn = viewEl.querySelector('input[data-input="scale"]');
+        const yieldIn = viewEl.querySelector('input[data-input="yield"]');
+        const flourIn = viewEl.querySelector('input[data-input="flour"]');
+        if (scaleIn && sourceInput !== "scale") {
+          scaleIn.value = Number(st.scale.toFixed(4));
+        }
+        if (yieldIn && sourceInput !== "yield" && totals.baseYield) {
+          yieldIn.value = Number((totals.baseYield * st.scale).toFixed(2));
+        }
+        if (flourIn && sourceInput !== "flour" && totals.flourG > 0) {
+          flourIn.value = Math.round(scaledFlourG);
+        }
+
+        // Sync preset active states
+        viewEl.querySelectorAll('button[data-action="preset"]').forEach(btn => {
+          const mult = parseFloat(btn.dataset.scale);
+          btn.classList.toggle("active", Math.abs(st.scale - mult) < 0.001);
+        });
+
+        // Sync reset button disabled state
+        const resetBtn = viewEl.querySelector('button[data-action="reset-calc"]');
+        if (resetBtn) {
+          resetBtn.disabled = isAtDefaults(recipe, st);
+        }
+
+        // Sync scale tag & contextual notice banner
+        const scaleTag = viewEl.querySelector("[data-scale-tag]");
+        if (scaleTag) scaleTag.textContent = formatScaleLabel(st.scale);
+
+        const noticeEl = viewEl.querySelector("[data-scale-notice]");
+        const noticeValEl = viewEl.querySelector("[data-scale-notice-val]");
+        const isScaled = Math.abs(st.scale - 1.0) > 0.001;
+        if (noticeEl) noticeEl.hidden = !isScaled;
+        if (noticeValEl) noticeValEl.textContent = formatScaleLabel(st.scale);
+
+        // Sync Vitals strip
+        const vitalYield = viewEl.querySelector("[data-vital-yield]");
+        const vitalYieldSub = viewEl.querySelector("[data-vital-yield-sub]");
+        if (vitalYield) vitalYield.textContent = yieldInfo.main;
+        if (vitalYieldSub) {
+          vitalYieldSub.textContent = yieldInfo.sub;
+          vitalYieldSub.hidden = !yieldInfo.sub;
+        }
+        viewEl.querySelectorAll("[data-vital-flour]").forEach(el => {
+          el.textContent = `${Math.round(scaledFlourG)} g`;
+        });
+        const vitalWeight = viewEl.querySelector("[data-vital-weight]");
+        if (vitalWeight) vitalWeight.textContent = `~${Math.round(totalDoughG)} g`;
+
+        // Sync mobile dose bar
+        const mobDose = viewEl.querySelector("[data-mobile-dose-summary]");
+        if (mobDose) {
+          mobDose.textContent = `${formatScaleLabel(st.scale)}${totals.flourG > 0 ? ` · ${Math.round(scaledFlourG)} g farina` : ""}`;
+        }
+        const mobYeast = viewEl.querySelector("[data-mobile-yeast-summary]");
+        if (mobYeast && yeastCalc) {
+          mobYeast.textContent = `${fmtFixed(yeastCalc.selectedG, 2)} g`;
+        }
+
+        // Sync Print-only summary banner
+        const printMeta = viewEl.querySelector("[data-print-meta]");
+        if (printMeta) {
+          printMeta.innerHTML = `
+            <strong>Dose stampata:</strong> ${esc(formatScaleLabel(st.scale))}
+            ${totals.flourG > 0 ? ` &middot; <strong>Farina totale:</strong> ${Math.round(scaledFlourG)} g` : ""}
+            ${totalDoughG > 0 ? ` &middot; <strong>Peso impasto:</strong> ~${Math.round(totalDoughG)} g` : ""}
+            ${hasProofing && yeastCalc ? ` &middot; <strong>${esc(YEAST_LABELS[yeastCalc.yeastType])}:</strong> ${fmtFixed(yeastCalc.selectedG, 2)} g (${fmtFixed(yeastCalc.idyPct, 2)}% eq. IDY, ${fmtTrim(yeastCalc.hours, 2)} h a ${fmtTrim(yeastCalc.tempC, 1)} °C)` : ""}
+          `;
+        }
+
+        // IN-PLACE Ingredient Quantity & Baker's % Updates (preserving every checkbox!)
+        const allIngs = normalizeIngredients(recipe);
+        let updatedYeastRow = false;
+
+        for (const ing of allIngs) {
+          if (ing.amount === 0 || ing.raw) continue;
+          if (hasProofing && ing.role === "yeast" && yeastCalc) {
+            updatedYeastRow = true;
+            const row = viewEl.querySelector(`[data-ing-row="${CSS.escape(ing.key)}"]`);
+            if (row) {
+              const nameEl = row.querySelector("[data-yeast-name]");
+              const subEl = row.querySelector("[data-yeast-sub]");
+              const noteEl = row.querySelector("[data-yeast-note]");
+              const qtyEl = row.querySelector(`[data-qty="${CSS.escape(ing.key)}"]`);
+              const pctEl = row.querySelector(`[data-pct="${CSS.escape(ing.key)}"]`);
+              if (nameEl) nameEl.textContent = YEAST_LABELS[yeastCalc.yeastType];
+              if (subEl) subEl.textContent = `${fmtFixed(yeastCalc.idyPct, 2)}% eq. IDY · ${fmtTrim(yeastCalc.hours, 2)} h a ${fmtTrim(yeastCalc.tempC, 1)} °C`;
+              if (noteEl) noteEl.textContent = `Equivalenti su ${Math.round(yeastCalc.flourG)} g farina: IDY ${fmtFixed(yeastCalc.idyG, 2)} g · ADY ${fmtFixed(yeastCalc.adyG, 2)} g · Fresco ${fmtFixed(yeastCalc.freshG, 2)} g`;
+              if (qtyEl) qtyEl.textContent = formatQty(yeastCalc.selectedG, "g");
+              if (pctEl && scaledFlourG > 0) pctEl.textContent = formatPct((yeastCalc.selectedG / scaledFlourG) * 100);
+            }
+            continue;
+          }
+          const scaledVal = ing.scalable ? ing.amount * st.scale : ing.amount;
+          const qtyEl = viewEl.querySelector(`[data-qty="${CSS.escape(ing.key)}"]`);
+          const pctEl = viewEl.querySelector(`[data-pct="${CSS.escape(ing.key)}"]`);
+          if (qtyEl && typeof scaledVal === "number") {
+            qtyEl.textContent = formatQty(scaledVal, ing.unit);
+          }
+          if (pctEl && scaledFlourG > 0 && typeof scaledVal === "number") {
+            pctEl.textContent = formatPct((scaledVal / scaledFlourG) * 100);
+          }
+        }
+
+        if (hasProofing && !updatedYeastRow && yeastCalc) {
+          const row = viewEl.querySelector('[data-ing-row="ing-yeast-auto"]');
+          if (row) {
+            const nameEl = row.querySelector("[data-yeast-name]");
+            const subEl = row.querySelector("[data-yeast-sub]");
+            const noteEl = row.querySelector("[data-yeast-note]");
+            const qtyEl = row.querySelector('[data-qty="ing-yeast-auto"]');
+            const pctEl = row.querySelector('[data-pct="ing-yeast-auto"]');
+            if (nameEl) nameEl.textContent = YEAST_LABELS[yeastCalc.yeastType];
+            if (subEl) subEl.textContent = `${fmtFixed(yeastCalc.idyPct, 2)}% eq. IDY · ${fmtTrim(yeastCalc.hours, 2)} h a ${fmtTrim(yeastCalc.tempC, 1)} °C`;
+            if (noteEl) noteEl.textContent = `Equivalenti su ${Math.round(yeastCalc.flourG)} g farina: IDY ${fmtFixed(yeastCalc.idyG, 2)} g · ADY ${fmtFixed(yeastCalc.adyG, 2)} g · Fresco ${fmtFixed(yeastCalc.freshG, 2)} g`;
+            if (qtyEl) qtyEl.textContent = formatQty(yeastCalc.selectedG, "g");
+            if (pctEl && scaledFlourG > 0) pctEl.textContent = formatPct((yeastCalc.selectedG / scaledFlourG) * 100);
+          }
+        }
+
+        // Update Yeast Calculator output block
+        if (hasProofing && yeastCalc) {
+          const yeastResultEl = viewEl.querySelector("[data-yeast-result]");
+          if (yeastResultEl) {
+            yeastResultEl.innerHTML = renderYeastResultHtml(yeastCalc);
+          }
+        }
+
+        saveStore();
+      }
+
+      /* =======================================================================
+         L. GLOBAL EVENT DELEGATION
+         ======================================================================= */
+      function getActiveDetailRecipe() {
+        const viewEl = appEl.querySelector(".detail-view");
+        if (!viewEl) return null;
+        const id = viewEl.dataset.detailRecipe;
+        return recipes.find(r => (r.id || r.title) === id) || null;
+      }
+
+      function updateProgressCounters(recipe) {
+        const viewEl = appEl.querySelector(".detail-view");
+        if (!viewEl) return;
+        const st = getRecipeState(recipe);
+        const totalIngs = viewEl.querySelectorAll('input[data-action="toggle-ing"]').length;
+        const totalSteps = (recipe.method || []).length;
+
+        const ingProg = viewEl.querySelector("[data-ing-progress]");
+        const mobIng = viewEl.querySelector("[data-mobile-ing-count]");
+        const clearIngsBtn = viewEl.querySelector('button[data-action="clear-ings"]');
+        if (ingProg) ingProg.textContent = `${st.checkedIngs.length}/${totalIngs}`;
+        if (mobIng) mobIng.textContent = `${st.checkedIngs.length}/${totalIngs}`;
+        if (clearIngsBtn) clearIngsBtn.hidden = st.checkedIngs.length === 0;
+
+        const stepProg = viewEl.querySelector("[data-step-progress]");
+        const mobStep = viewEl.querySelector("[data-mobile-step-count]");
+        const clearStepsBtn = viewEl.querySelector('button[data-action="clear-steps"]');
+        if (stepProg) stepProg.textContent = `${st.completedSteps.length}/${totalSteps}`;
+        if (mobStep) mobStep.textContent = `${st.completedSteps.length}/${totalSteps}`;
+        if (clearStepsBtn) clearStepsBtn.hidden = st.completedSteps.length === 0;
+      }
+
+      appEl.addEventListener("click", e => {
+        // Status filter segmented buttons
+        const statusBtn = e.target.closest("button[data-status]");
+        if (statusBtn) {
+          catalogState.status = statusBtn.dataset.status;
+          renderCatalogBodyOnly();
+          return;
+        }
+
+        // Category chips
+        const catBtn = e.target.closest("button[data-category]");
+        if (catBtn && !catBtn.disabled) {
+          catalogState.category = catBtn.dataset.category;
+          renderCatalogBodyOnly();
+          return;
+        }
+
+        // Mobile workspace switcher tabs
+        const mobTabBtn = e.target.closest("button[data-mobile-switch]");
+        if (mobTabBtn) {
+          const nextTab = mobTabBtn.dataset.mobileSwitch;
+          detailState.mobileTab = nextTab;
+          const viewEl = appEl.querySelector(".detail-view");
+          if (viewEl) {
+            viewEl.dataset.mobileTab = nextTab;
+            viewEl.querySelectorAll("button[data-mobile-switch]").forEach(b => {
+              const active = b.dataset.mobileSwitch === nextTab;
+              b.classList.toggle("active", active);
+              b.setAttribute("aria-selected", active ? "true" : "false");
+            });
+          }
+          return;
+        }
+
+        // Action buttons
+        const actionBtn = e.target.closest("button[data-action]");
+        if (!actionBtn) return;
+        const action = actionBtn.dataset.action;
+
+        if (action === "toggle-theme") {
+          store.theme = store.theme === "dark" ? "light" : "dark";
+          applyTheme();
+          saveStore();
+          // Update toggle button icon & aria-label in place
+          const isDark = store.theme === "dark";
+          appEl.querySelectorAll('button[data-action="toggle-theme"]').forEach(b => {
+            b.innerHTML = isDark ? ICONS.sun : ICONS.moon;
+            b.setAttribute("aria-label", isDark ? "Passa al tema chiaro" : "Passa al tema scuro");
+            b.title = isDark ? "Tema chiaro" : "Tema scuro";
+          });
+          return;
+        }
+
+        if (action === "clear-search") {
+          catalogState.query = "";
+          const searchIn = document.getElementById("search-input");
+          if (searchIn) {
+            searchIn.value = "";
+            searchIn.focus();
+          }
+          renderCatalogBodyOnly();
+          return;
+        }
+
+        if (action === "clear-filters") {
+          catalogState.query = "";
+          catalogState.category = "All Categories";
+          catalogState.status = "all";
+          const searchIn = document.getElementById("search-input");
+          if (searchIn) searchIn.value = "";
+          renderCatalogBodyOnly();
+          return;
+        }
+
+        const recipe = getActiveDetailRecipe();
         if (!recipe) return;
+        const st = getRecipeState(recipe);
 
-        const st = getCalcState(recipe);
-        if (btn.dataset.action === "preset") {
-          st.scale = parseFloat(btn.dataset.scale) || 1.0;
-          updateCardCalculations(recipeId, "preset");
-        } else if (btn.dataset.action === "reset") {
+        if (action === "toggle-pct") {
+          store.showBakersPct = !store.showBakersPct;
+          saveStore();
+          const viewEl = appEl.querySelector(".detail-view");
+          if (viewEl) viewEl.classList.toggle("show-pct", store.showBakersPct);
+          actionBtn.setAttribute("aria-pressed", store.showBakersPct ? "true" : "false");
+          return;
+        }
+
+        if (action === "toggle-notes") {
+          store.showNotes = !store.showNotes;
+          saveStore();
+          const viewEl = appEl.querySelector(".detail-view");
+          if (viewEl) viewEl.classList.toggle("notes-hidden", !store.showNotes);
+          actionBtn.setAttribute("aria-pressed", store.showNotes ? "true" : "false");
+          return;
+        }
+
+        if (action === "toggle-wakelock") {
+          if (wakeLockSentinel || wakeLockWanted) {
+            releaseWakeLock(false);
+          } else {
+            requestWakeLock(false);
+          }
+          return;
+        }
+
+        if (action === "print-recipe") {
+          window.print();
+          return;
+        }
+
+        if (action === "preset") {
+          const mult = parseFloat(actionBtn.dataset.scale);
+          if (mult > 0) {
+            st.scale = mult;
+            updateDetailCalculationsInPlace(recipe, "preset");
+          }
+          return;
+        }
+
+        if (action === "reset-calc") {
           const p = recipe.proofing || {};
           st.scale = 1.0;
           st.hours = typeof p.defaultHours === "number" ? p.defaultHours : ANCHOR_HOURS;
           st.tempC = typeof p.defaultTempC === "number" ? p.defaultTempC : ANCHOR_TEMP_C;
           st.yeastType = YEAST_MULTIPLIERS[p.defaultYeastType] ? p.defaultYeastType : "idy";
-          const card = rootEl.querySelector(`article[data-card="${CSS.escape(recipeId)}"]`);
-          if (card) {
-            const hIn = card.querySelector('input[data-input="hours"]');
-            const tIn = card.querySelector('input[data-input="temp"]');
-            const ySel = card.querySelector('select[data-input="yeastType"]');
+
+          const viewEl = appEl.querySelector(".detail-view");
+          if (viewEl) {
+            const hIn = viewEl.querySelector('input[data-input="hours"]');
+            const tIn = viewEl.querySelector('input[data-input="temp"]');
+            const ySel = viewEl.querySelector('select[data-input="yeastType"]');
             if (hIn) hIn.value = st.hours;
             if (tIn) tIn.value = st.tempC;
             if (ySel) ySel.value = st.yeastType;
           }
-          updateCardCalculations(recipeId, "reset");
+          updateDetailCalculationsInPlace(recipe, "reset");
+          showToast("Parametri ripristinati ai valori base.");
+          return;
+        }
+
+        if (action === "clear-ings") {
+          st.checkedIngs = [];
+          saveStore();
+          appEl.querySelectorAll('input[data-action="toggle-ing"]').forEach(cb => {
+            cb.checked = false;
+            const row = cb.closest(".ing-row");
+            if (row) row.classList.remove("is-checked");
+          });
+          updateProgressCounters(recipe);
+          return;
+        }
+
+        if (action === "toggle-step") {
+          const stepIdx = parseInt(actionBtn.dataset.stepIdx, 10);
+          if (!Number.isInteger(stepIdx)) return;
+          const pos = st.completedSteps.indexOf(stepIdx);
+          const isNowDone = pos === -1;
+          if (isNowDone) st.completedSteps.push(stepIdx);
+          else st.completedSteps.splice(pos, 1);
+          saveStore();
+
+          const card = actionBtn.closest(".step-card");
+          const numEl = actionBtn.querySelector(".step-num");
+          if (card) card.classList.toggle("is-done", isNowDone);
+          actionBtn.setAttribute("aria-pressed", isNowDone ? "true" : "false");
+          if (numEl) numEl.innerHTML = isNowDone ? ICONS.check : String(stepIdx + 1);
+          updateProgressCounters(recipe);
+          return;
+        }
+
+        if (action === "clear-steps") {
+          st.completedSteps = [];
+          saveStore();
+          appEl.querySelectorAll(".step-card").forEach(card => {
+            card.classList.remove("is-done");
+            const btn = card.querySelector('button[data-action="toggle-step"]');
+            const idx = parseInt(card.dataset.stepCard, 10);
+            if (btn) {
+              btn.setAttribute("aria-pressed", "false");
+              const numEl = btn.querySelector(".step-num");
+              if (numEl) numEl.textContent = String(idx + 1);
+            }
+          });
+          updateProgressCounters(recipe);
+          return;
+        }
+
+        if (action === "start-timer") {
+          const secs = parseInt(actionBtn.dataset.seconds, 10);
+          const lbl = actionBtn.dataset.label || "Timer cucina";
+          if (secs > 0) startTimer(lbl, secs);
         }
       });
 
-      rootEl.addEventListener("input", e => {
+      appEl.addEventListener("change", e => {
         const el = e.target;
+
+        // Ingredient checkbox toggle
+        if (el.matches('input[data-action="toggle-ing"]')) {
+          const recipe = getActiveDetailRecipe();
+          if (!recipe) return;
+          const st = getRecipeState(recipe);
+          const key = el.dataset.ingKey;
+          const idx = st.checkedIngs.indexOf(key);
+          if (el.checked && idx === -1) st.checkedIngs.push(key);
+          if (!el.checked && idx !== -1) st.checkedIngs.splice(idx, 1);
+          saveStore();
+
+          const row = el.closest(".ing-row");
+          if (row) row.classList.toggle("is-checked", el.checked);
+          updateProgressCounters(recipe);
+          return;
+        }
+
+        // Yeast type select
+        if (el.dataset && el.dataset.input === "yeastType") {
+          const recipe = getActiveDetailRecipe();
+          if (!recipe) return;
+          const st = getRecipeState(recipe);
+          st.yeastType = el.value;
+          updateDetailCalculationsInPlace(recipe, "yeastType");
+        }
+      });
+
+      appEl.addEventListener("input", e => {
+        const el = e.target;
+
+        // Catalog search input
+        if (el.id === "search-input") {
+          catalogState.query = el.value.trim();
+          renderCatalogBodyOnly();
+          return;
+        }
+
+        // Calculator numeric inputs
         const inputType = el.dataset && el.dataset.input;
         if (!inputType) return;
-        const recipeId = el.dataset.recipe;
-        const recipe = recipes.find(r => (r.id || r.title) === recipeId);
+        const recipe = getActiveDetailRecipe();
         if (!recipe) return;
 
-        const st = getCalcState(recipe);
+        const st = getRecipeState(recipe);
         const totals = getBaseTotals(recipe);
+        const val = parseFloat(el.value);
 
         if (inputType === "scale") {
-          const val = parseFloat(el.value);
           if (val > 0) {
             st.scale = val;
-            updateCardCalculations(recipeId, "scale");
+            updateDetailCalculationsInPlace(recipe, "scale");
           }
         } else if (inputType === "yield") {
-          const val = parseFloat(el.value);
           if (val > 0 && totals.baseYield) {
             st.scale = val / totals.baseYield;
-            updateCardCalculations(recipeId, "yield");
+            updateDetailCalculationsInPlace(recipe, "yield");
           }
         } else if (inputType === "flour") {
-          const val = parseFloat(el.value);
           if (val > 0 && totals.flourG > 0) {
             st.scale = val / totals.flourG;
-            updateCardCalculations(recipeId, "flour");
+            updateDetailCalculationsInPlace(recipe, "flour");
           }
         } else if (inputType === "hours") {
-          const val = parseFloat(el.value);
           if (val > 0) {
             st.hours = val;
-            updateCardCalculations(recipeId, "hours");
+            updateDetailCalculationsInPlace(recipe, "hours");
           }
         } else if (inputType === "temp") {
-          const val = parseFloat(el.value);
           if (Number.isFinite(val)) {
             st.tempC = val;
-            updateCardCalculations(recipeId, "temp");
+            updateDetailCalculationsInPlace(recipe, "temp");
           }
         }
       });
 
-      rootEl.addEventListener("change", e => {
-        const el = e.target;
-        if (!el.dataset || el.dataset.input !== "yeastType") return;
-        const recipeId = el.dataset.recipe;
-        const recipe = recipes.find(r => (r.id || r.title) === recipeId);
-        if (!recipe) return;
-        const st = getCalcState(recipe);
-        st.yeastType = el.value;
-        updateCardCalculations(recipeId, "yeastType");
-      });
+      /* =======================================================================
+         M. BOOTSTRAP & ROUTING
+         ======================================================================= */
+      function renderRoute() {
+        const route = getRoute();
+        if (route.view === "detail" && route.recipe) {
+          detailState.mobileTab = "ingredients";
+          renderDetailView(route.recipe);
+        } else {
+          if (wakeLockSentinel || wakeLockWanted) {
+            releaseWakeLock(true);
+          }
+          renderCatalogView();
+        }
+        window.scrollTo(0, 0);
+      }
 
-      renderStats();
-      renderCategories();
-      renderPage();
+      loadStore();
+      applyTheme();
+      window.addEventListener("hashchange", renderRoute);
+      renderRoute();
     })();
   </script>
 </body>
