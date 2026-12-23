@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="it">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Gluten-Free Baking — Recipe Book</title>
+  <title>Ricettario Senza Glutine — Panificazione e Pasticceria</title>
   <style>
     :root {
       --bg: #faf7f2;
@@ -734,8 +734,8 @@
     <div class="container">
       <div class="header-top">
         <div>
-          <h1>Gluten-Free Baking Recipe Book</h1>
-          <p class="subtitle">Precision formulas calibrated around Damhert White &amp; Brown Bread Mixes</p>
+          <h1>Ricettario Senza Glutine</h1>
+          <p class="subtitle">Formule di precisione calibrate sui mix Damhert White e Brown Bread Mix</p>
         </div>
         <div class="stats" id="stats"></div>
       </div>
@@ -743,12 +743,12 @@
       <div class="controls">
         <div class="controls-row">
           <div class="tabs" id="status-tabs">
-            <button class="filter-btn active" data-status="all">All Sections</button>
-            <button class="filter-btn" data-status="approved">Approved Only</button>
-            <button class="filter-btn" data-status="under-test">Under Test Only</button>
+            <button class="filter-btn active" data-status="all">Tutte le Sezioni</button>
+            <button class="filter-btn" data-status="approved">Solo Approvate</button>
+            <button class="filter-btn" data-status="under-test">Solo in Test</button>
           </div>
           <div class="search-box">
-            <input type="search" id="search-input" placeholder="Search recipes, ingredients, notes…" aria-label="Search recipes" />
+            <input type="search" id="search-input" placeholder="Cerca ricette, ingredienti, note…" aria-label="Cerca ricette" />
           </div>
         </div>
         <div class="categories" id="category-filters"></div>
@@ -761,7 +761,7 @@
   </main>
 
   <footer>
-    Maintained with the <code>gluten-free-baking</code> skill &middot; Metric weights (g / ml) &middot; Proofing model synced with <code>yeast_calc.py</code>
+    Gestito con la skill <code>gluten-free-baking</code> &middot; Pesi metrici (g / ml) &middot; Modello di lievitazione sincronizzato con <code>yeast_calc.py</code>
   </footer>
 
   <!--
@@ -819,76 +819,76 @@
 [
   {
     "id": "plumcake-allo-yogurt-damhert-white",
-    "title": "Gluten-Free Plumcake allo Yogurt (Damhert White Bread Mix)",
+    "title": "Plumcake allo Yogurt Senza Glutine (Base Damhert White)",
     "status": "approved",
     "category": "Cakes",
     "updated": "2026-12-22",
-    "summary": "An Italian-style yogurt loaf cake calibrated around Damhert Gluten Free White Bread Mix—balancing its early-gelatinizing wheat starch, built-in guar gum, skimmed milk powder/dextrose, and 1.8% salt with 20% almond flour, tuned chemical leavening, pre-emulsified dairy/oil, and an in-pan hydration rest.",
+    "summary": "Plumcake italiano allo yogurt calibrato sul Damhert Gluten Free White Bread Mix: bilancia l'amido di frumento a gelatinizzazione precoce, la gomma di guar integrata, il latte scremato in polvere/destrosio e l'1,8% di sale con il 20% di farina di mandorle, lievitazione chimica calibrata, pre-emulsione yogurt/olio e riposo di idratazione direttamente in stampo.",
     "meta": {
-      "yield": "1 loaf (22–24 cm loaf pan)",
+      "yield": "1 plumcake (stampo da plumcake 22–24 cm)",
       "baseYield": 1,
-      "yieldUnit": "loaf",
-      "oven": "165–170 °C static (top/bottom heat; avoid convection)",
-      "bakeTime": "45–50 min (check and tent loosely with foil at 25–30 min)",
-      "restTime": "10–12 min in-pan batter rest + 15 min in-pan cooling"
+      "yieldUnit": "plumcake",
+      "oven": "165–170 °C statico (sopra/sotto; evitare ventilato)",
+      "bakeTime": "45–50 min (controllare e coprire morbidamente con alluminio a 25–30 min)",
+      "restTime": "10–12 min riposo in stampo + 15 min raffreddamento in stampo"
     },
     "ingredients": [
-      { "name": "Damhert Gluten Free White Bread Mix", "amount": 200, "unit": "g", "role": "flour", "note": "80% of dry base; supplies GF wheat starch, guar gum & 3.6 g salt" },
-      { "name": "Finely ground blanched almond flour", "amount": 50, "unit": "g", "role": "flour", "note": "20% dilution to lower salt/guar and add protein/lipids; nut-free swap: 50 g superfine white rice flour + 10 g extra neutral oil" },
-      { "name": "Whole eggs (room temperature)", "amount": 170, "unit": "g", "role": "other", "note": "3 large eggs" },
-      { "name": "Fine white sugar (caster/superfine)", "amount": 160, "unit": "g", "role": "other", "note": "64% flour basis; elevates starch gelatinization temp gently without scorching" },
-      { "name": "Full-fat plain natural yogurt (3.5–5% fat, room temp)", "amount": 250, "unit": "g", "role": "other", "note": "if using thick 10% Greek yogurt, stir in 30 ml milk so batter stays ribbon-fluid" },
-      { "name": "Neutral oil (high-oleic sunflower or rapeseed)", "amount": 80, "unit": "g", "role": "other", "note": "or 55 g neutral oil + 25 g melted, cooled unsalted butter for richer flavor" },
-      { "name": "Gluten-free baking powder", "amount": 8, "unit": "g", "role": "other", "note": "~2 level tsp (3.2% flour basis; optimized down from 12 g to prevent collapse & leavening sodium excess)" },
-      { "name": "Baking soda (sodium bicarbonate)", "amount": 1, "unit": "g", "role": "other", "note": "¼ tsp (0.4%); neutralizes ~half the yogurt's lactic acid for balanced pH and lift" },
-      { "name": "Pure vanilla extract", "amount": 10, "unit": "ml", "role": "other", "note": "2 tsp" },
-      { "name": "Organic lemon or orange zest", "amount": 3, "unit": "g", "role": "other", "note": "finely grated zest of 1 organic citrus fruit" },
-      { "name": "Added salt", "amount": 0, "unit": "g", "role": "other", "note": "omitted (Damhert White provides 3.6 g salt = 0.39% of total batter)" },
-      { "name": "Extra xanthan or guar gum", "amount": 0, "unit": "g", "role": "other", "note": "omitted (Damhert White already contains built-in guar gum)" }
+      { "name": "Damhert Gluten Free White Bread Mix", "amount": 200, "unit": "g", "role": "flour", "note": "80% della base secca; apporta amido di frumento deglutinato, gomma di guar e 3,6 g di sale" },
+      { "name": "Farina di mandorle pelate finissima", "amount": 50, "unit": "g", "role": "flour", "note": "20% di diluizione per ridurre sale/guar e aggiungere proteine e lipidi; alternativa senza frutta a guscio: 50 g farina di riso bianco impalpabile + 10 g olio neutro extra" },
+      { "name": "Uova intere (a temperatura ambiente)", "amount": 170, "unit": "g", "role": "other", "note": "3 uova grandi" },
+      { "name": "Zucchero semolato fine (extrafine)", "amount": 160, "unit": "g", "role": "other", "note": "64% su farina; innalza delicatamente la temperatura di gelatinizzazione dell'amido senza bruciare" },
+      { "name": "Yogurt bianco naturale intero (3,5–5% grassi, a temperatura ambiente)", "amount": 250, "unit": "g", "role": "other", "note": "se si usa yogurt greco denso al 10%, aggiungere 30 ml di latte per mantenere l'impasto fluido a nastro" },
+      { "name": "Olio di semi neutro (girasole alto oleico o colza)", "amount": 80, "unit": "g", "role": "other", "note": "oppure 55 g olio neutro + 25 g burro non salato fuso e intiepidito per un gusto più ricco" },
+      { "name": "Lievito per dolci senza glutine", "amount": 8, "unit": "g", "role": "other", "note": "~2 cucchiaini rasi (3,2% su farina; ottimizzato da 12 g per evitare collassi ed eccesso di sodio da lievitanti)" },
+      { "name": "Bicarbonato di sodio", "amount": 1, "unit": "g", "role": "other", "note": "¼ cucchiaino (0,4%); neutralizza ~metà dell'acido lattico dello yogurt per pH e spinta bilanciati" },
+      { "name": "Estratto puro di vaniglia", "amount": 10, "unit": "ml", "role": "other", "note": "2 cucchiaini" },
+      { "name": "Scorza di limone o arancia biologica", "amount": 3, "unit": "g", "role": "other", "note": "scorza finemente grattugiata di 1 agrume biologico" },
+      { "name": "Sale aggiunto", "amount": 0, "unit": "g", "role": "other", "note": "omesso (Damhert White fornisce 3,6 g di sale = 0,39% sull'impasto totale)" },
+      { "name": "Gomma di xantano o guar extra", "amount": 0, "unit": "g", "role": "other", "note": "omessa (Damhert White contiene già gomma di guar integrata)" }
     ],
     "proofing": null,
     "method": [
-      "Prep pan and oven: Line a 22–24 cm loaf pan with parchment paper (leaving overhang on the long sides for clean lifting). Preheat the oven to 165–170 °C static (top/bottom heat); avoid fan/convection, which dries out starch-heavy crumbs and accelerates surface browning.",
-      "Pre-emulsify yogurt and oil: In a small bowl, whisk together the room-temperature yogurt, neutral oil (or oil + cooled melted butter), and vanilla extract until completely smooth and creamy. Pre-emulsifying coats oil droplets with dairy casein/whey so they do not deflate the whipped egg foam.",
-      "Whip eggs and sugar thoroughly: In a large bowl, beat the room-temperature eggs, fine white sugar, and citrus zest on medium-high speed for 4–5 minutes until pale, thick, and tripled in volume. This stable albumin foam supplies the primary structural lift in place of gluten.",
-      "Incorporate wet emulsion gently: Drop mixer speed to lowest (or switch to a flexible spatula) and fold or stream in the yogurt-oil emulsion in two additions just until combined—do not overmix or knock out trapped air.",
-      "Fold in sifted dry ingredients: Whisk and sift together the Damhert White mix, baking powder, and baking soda, then whisk in the almond flour. Fold into the wet mixture in two gentle additions with a spatula until completely smooth and lump-free. The finished batter should fall in thick, slow ribbons.",
-      "Rest directly in the pan (10–12 minutes): Transfer the batter immediately into the lined loaf pan, smooth the top, and let it rest undisturbed in the pan at room temperature for 10–12 minutes. Resting in situ allows the GF wheat starch and guar gum to hydrate evenly (preventing a dense, gummy bottom layer) without shearing the thixotropic gel or knocking out early CO₂ released by baking soda + yogurt.",
-      "Bake gently and monitor browning: Optionally draw a thin buttered knife or pipe a thin line of oil/soft butter lengthwise down the center for an even bakery split. Bake on the middle-lower rack for 45–50 minutes. Check at minute 25–30: if the top is already deep golden (due to Damhert's dextrose and skimmed milk powder), tent loosely with aluminum foil for the remainder of the bake.",
-      "Verify doneness and cool fully: Done when a wooden skewer inserted in the center comes out clean and an instant-read thermometer reads 94–96 °C in the core. Cool in the pan for 15 minutes so the gelatinized wheat-starch gel firms up, then lift out onto a wire rack and cool completely before slicing to avoid compressing the crumb."
+      "Prepara stampo e forno: Fodera uno stampo da plumcake da 22–24 cm con carta forno (lasciando i lembi sporgenti sui lati lunghi per estrarlo facilmente). Preriscalda il forno a 165–170 °C statico (sopra/sotto); evita il ventilato, che secca gli impasti ricchi di amido e accelera la doratura superficiale.",
+      "Pre-emulsiona yogurt e olio: In una ciotolina mescola con una frusta a mano lo yogurt a temperatura ambiente, l'olio neutro (o olio + burro fuso raffreddato) e l'estratto di vaniglia fino a ottenere una crema completamente liscia. La pre-emulsione riveste le gocce d'olio con caseina e sieroproteine così da non smontare la montata di uova.",
+      "Monta a fondo uova e zucchero: In una ciotola ampia monta le uova a temperatura ambiente, lo zucchero fine e la scorza d'agrume a velocità medio-alta per 4–5 minuti fino a ottenere una massa chiara, spumosa e triplicata di volume. Questa schiuma stabile di albumina fornisce la spinta strutturale principale al posto del glutine.",
+      "Incorpora delicatamente l'emulsione: Abbassa la velocità al minimo (o passa a una spatola flessibile) e unisci a filo o in due riprese l'emulsione di yogurt e olio giusto il tempo di amalgamare, senza mescolare troppo né smontare l'aria incorporata.",
+      "Unisci le polveri setacciate: Setaccia insieme il mix Damhert White, il lievito per dolci e il bicarbonato, poi mescolali con la farina di mandorle. Incorpora le polveri nei liquidi in due riprese con movimenti delicati di spatola finché il composto è completamente liscio e privo di grumi: l'impasto finale deve scendere a nastro denso e lento.",
+      "Riposo direttamente in stampo (10–12 minuti): Trasferisci subito l'impasto nello stampo foderato, livella la superficie e lascialo riposare indisturbato in stampo a temperatura ambiente per 10–12 minuti. Il riposo in situ permette all'amido di frumento deglutinato e alla gomma di guar di idratarsi in modo uniforme (evitando uno strato denso e gommoso sul fondo) senza rompere il gel tissotropico né disperdere la CO₂ iniziale rilasciata da bicarbonato e yogurt.",
+      "Cottura dolce e controllo della doratura: Opzionalmente incidi al centro nel senso della lunghezza con un coltello imburrato o traccia un sottile filo di olio/burro morbido per ottenere il classico taglio regolare da forno. Cuoci sul ripiano medio-basso per 45–50 minuti. Controlla al minuto 25–30: se la superficie è già ben dorata (per via del destrosio e del latte scremato in polvere di Damhert), appoggia sopra un foglio di alluminio senza sigillare per il resto della cottura.",
+      "Verifica la cottura e raffredda completamente: Il plumcake è pronto quando uno stecchino di legno inserito al centro esce asciutto e un termometro a sonda segna 94–96 °C al cuore. Lascialo raffreddare in stampo per 15 minuti così che il gel di amido di frumento gelatinizzato si stabilizzi, poi sollevalo su una gratella e lascialo raffreddare del tutto prima di affettarlo per non comprimere la mollica."
     ],
     "calibration": [
       {
-        "parameter": "Pre-salted base (1.8% salt)",
-        "adjustment": "0 g added salt; 20% swap with blanched almond flour (200 g Damhert + 50 g almond)",
-        "reason": "Cuts mix salt from 4.5 g to 3.6 g (0.39% of total 932 g batter), landing right in the 0.4–0.6% sweet-bake target so citrus and vanilla stay bright rather than savory."
+        "parameter": "Base pre-salata (1,8% sale)",
+        "adjustment": "0 g sale aggiunto; sostituzione al 20% con farina di mandorle pelate (200 g Damhert + 50 g mandorle)",
+        "reason": "Riduce il sale del mix da 4,5 g a 3,6 g (0,39% sui 932 g di impasto totale), centrando la fascia ideale per dolci (0,4–0,6%) e mantenendo brillanti gli aromi di agrumi e vaniglia senza note sapide."
       },
       {
-        "parameter": "Chemical leavening load",
-        "adjustment": "8 g GF baking powder (3.2%) + 1 g baking soda (0.4%) instead of 12 g BP + 1 g soda",
-        "reason": "1 g NaHCO₃ (11.9 mmol) neutralizes ~half the lactic acid in 250 g yogurt (~22–25 mmol) without turning batter alkaline. Lowering BP from 4.8% to 3.2% prevents over-expansion/collapse against early-setting wheat starch (~57.4 °C) and cuts ~1.1 g NaCl-equivalent leavening sodium."
+        "parameter": "Carico di lievitanti chimici",
+        "adjustment": "8 g lievito per dolci GF (3,2%) + 1 g bicarbonato (0,4%) invece di 12 g lievito + 1 g bicarbonato",
+        "reason": "1 g di NaHCO₃ (11,9 mmol) neutralizza circa metà dell'acido lattico in 250 g di yogurt (~22–25 mmol) senza rendere l'impasto alcalino. Abbassare il lievito dal 4,8% al 3,2% evita sovra-espansione e collasso rispetto alla gelatinizzazione precoce dell'amido di frumento (~57,4 °C) e riduce di ~1,1 g il sodio equivalente da lievitanti."
       },
       {
-        "parameter": "Pure wheat starch (81.8% carbs, 1.3% protein) & fat balance",
-        "adjustment": "80 g liquid oil + 50 g almond flour + 3 whipped eggs + 250 g full-fat yogurt (total fat 53% flour / 14.2% batter; protein 17.5% flour)",
-        "reason": "Trimming added oil from 90 g to 80 g accounts for 25 g native almond lipids, preventing oil-induced egg-foam collapse while supplying ample liquid fat to retard amylopectin retrogradation (staling) for 3–4 days."
+        "parameter": "Amido di frumento puro (81,8% carboidrati, 1,3% proteine) ed equilibrio lipidico",
+        "adjustment": "80 g olio liquido + 50 g farina di mandorle + 3 uova montate + 250 g yogurt intero (grassi totali 53% su farina / 14,2% su impasto; proteine 17,5% su farina)",
+        "reason": "Ridurre l'olio aggiunto da 90 g a 80 g tiene conto dei 25 g di lipidi naturali delle mandorle, prevenendo il collasso della schiuma d'uovo da eccesso d'olio e garantendo al contempo grassi liquidi sufficienti a ritardare la retrogradazione dell'amilopectina (raffermamento) per 3–4 giorni."
       },
       {
-        "parameter": "Built-in guar gum & batter rheology",
-        "adjustment": "0 g extra xanthan/guar + 10–12 min rest directly inside the lined loaf pan",
-        "reason": "Literature shows excess guar gum firms conventionally baked GF cakes; diluting Damhert 20% keeps gum at an optimal film-forming viscosity. Resting in the pan hydrates starch/guar uniformly without post-rest pouring shear or premature CO₂ loss."
+        "parameter": "Gomma di guar integrata e reologia della pastella",
+        "adjustment": "0 g xantano/guar extra + riposo di 10–12 min direttamente nello stampo foderato",
+        "reason": "La letteratura mostra che un eccesso di gomma di guar indurisce le torte GF cotte al forno; diluire Damhert al 20% mantiene la gomma a una viscosità filmogena ottimale. Il riposo in stampo idrata amido e guar in modo uniforme senza stress meccanici di versamento né perdita prematura di CO₂."
       },
       {
-        "parameter": "Skimmed milk powder & dextrose",
-        "adjustment": "165–170 °C static top/bottom heat; foil tent check at 25–30 min; core target 94–96 °C",
-        "reason": "Reducing sugars (dextrose/lactose) and milk proteins accelerate Maillard browning; gentler static heat sets the starch interior before the crust scorches or dries out."
+        "parameter": "Latte scremato in polvere e destrosio",
+        "adjustment": "165–170 °C statico sopra/sotto; controllo copertura con alluminio a 25–30 min; cuore 94–96 °C",
+        "reason": "Gli zuccheri riducenti (destrosio/lattosio) e le proteine del latte accelerano la reazione di Maillard; una cottura statica più dolce permette all'interno amidaceo di fissarsi prima che la crosta scurisca eccessivamente o si secchi."
       }
     ],
-    "storage": "Store the completely cooled plumcake tightly wrapped or in an airtight cake dome at room temperature for 3–4 days (do not refrigerate, as cold temperatures accelerate wheat-starch amylopectin retrogradation). Slices freeze cleanly for up to 2 months.",
-    "allergens": "Contains gluten-free wheat starch, milk/lactose (yogurt plus skimmed milk powder in Damhert White), lupin (Damhert White), eggs, and tree nuts (almonds). May contain traces of soy, peanuts, and sesame.",
+    "storage": "Conserva il plumcake completamente raffreddato ben avvolto o sotto una campana ermetica a temperatura ambiente per 3–4 giorni (non conservare in frigorifero, poiché il freddo accelera la retrogradazione dell'amilopectina dell'amido di frumento). Le fette si congelano ottimamente fino a 2 mesi.",
+    "allergens": "Contiene amido di frumento deglutinato, latte/lattosio (yogurt più latte scremato in polvere nel Damhert White), lupino (Damhert White), uova e frutta a guscio (mandorle). Può contenere tracce di soia, arachidi e sesamo.",
     "iterations": [
-      "Original baseline: Tested & approved 200 g Damhert + 50 g almond flour yogurt plumcake (90 g oil, 12 g BP + 1 g soda, 15 min bowl rest).",
-      "2026-12-22 (Scientific Optimization): Reduced baking powder from 12 g to 8 g (3.2% flour basis) to eliminate excess chemical lift/collapse risk and trim ~1.1 g NaCl-eq leavening sodium; trimmed oil from 90 g to 80 g to account for 25 g native almond lipids (14.2% total batter fat); added yogurt+oil pre-emulsification to protect whipped egg foam; moved the 10–12 min hydration rest into the lined pan to preserve early baking-soda CO₂ and thixotropic batter structure; improved nut-free swap to 50 g superfine rice flour + 10 g oil to preserve the 20% salt/guar dilution."
+      "Versione base originale: Formula testata e approvata con 200 g Damhert + 50 g farina di mandorle (90 g olio, 12 g lievito + 1 g bicarbonato, 15 min riposo in ciotola).",
+      "2026-12-22 (Ottimizzazione scientifica): Ridotto il lievito per dolci da 12 g a 8 g (3,2% su farina) per eliminare il rischio di eccesso di spinta/collasso e ridurre di ~1,1 g il sodio equivalente da lievitanti; ridotto l'olio da 90 g a 80 g considerando i 25 g di lipidi naturali delle mandorle (14,2% grassi totali su impasto); aggiunta la pre-emulsione yogurt+olio a protezione della montata d'uova; spostato il riposo di idratazione da 10–12 min direttamente nello stampo foderato per preservare la CO₂ iniziale del bicarbonato e la struttura tissotropica; perfezionata la variante senza frutta a guscio a 50 g farina di riso impalpabile + 10 g olio per mantenere la diluizione del 20% di sale e guar."
     ]
   },
   {
@@ -918,7 +918,7 @@
       { "name": "Scorza di limone bio finemente grattugiata", "amount": 3, "unit": "g", "role": "other", "note": "scorza di 1 limone (oppure 5 ml di estratto puro di vaniglia)" },
       { "name": "Acqua freddissima (solo se necessaria)", "amount": 0, "unit": "ml", "role": "other", "note": "aggiungere 5–10 ml (1–2 cucchiaini) solo se l'impasto resta sabbioso con uova piccole" },
       { "name": "Sale aggiunto", "amount": 0, "unit": "g", "role": "other", "note": "omesso (Damhert White fornisce 2,52 g sale = 0,53% impasto crudo / ~0,59% cotto)" },
-      { "name": "Gomma di xantano o guar aggiunta", "amount": 0, "unit": "g", "role": "other", "note": "omessa (Damhert White contiene già gomma di guar; eccessi induriscono e bloccano lo spread)" }
+      { "name": "Gomma di xantano o guar aggiunta", "amount": 0, "unit": "g", "role": "other", "note": "omessa (Damhert White contiene già gomma di guar; eccessi induriscono e bloccano l'allargamento in cottura)" }
     ],
     "proofing": null,
     "method": [
@@ -933,7 +933,7 @@
       {
         "parameter": "Diluizione del mix Damhert (56%)",
         "adjustment": "140 g Damhert + 60 g mandorle pelate + 50 g farina di riso impalpabile (250 g totali)",
-        "reason": "Porta il sale pre-dosato (1,8%) a 2,52 g (0,53% su impasto crudo, ~0,59% su biscotto cotto dopo il calo peso dell'11%), centrando la fascia dolce 0,4–0,6%, e riduce la gomma di guar intrinseca evitando l'effetto indurente e anti-spread dimostrato dagli idrocolloidi nei biscotti GF (Reaz et al. 2023)."
+        "reason": "Porta il sale pre-dosato (1,8%) a 2,52 g (0,53% su impasto crudo, ~0,59% su biscotto cotto dopo il calo peso dell'11%), centrando la fascia dolce 0,4–0,6%, e riduce la gomma di guar intrinseca evitando l'effetto indurente e la riduzione della stesura in cottura dimostrati dagli idrocolloidi nei biscotti GF (Reaz et al. 2023)."
       },
       {
         "parameter": "Grassi totali (~42,5% su farina)",
@@ -973,7 +973,7 @@
     "meta": {
       "yield": "4 pizze (Ø 28–30 cm, panetti da ~232 g)",
       "baseYield": 4,
-      "yieldUnit": "pizzas",
+      "yieldUnit": "pizze",
       "oven": "275–290 °C statico (sopra/sotto) su pietra/acciaio refrattario (oppure 330–350 °C in forno pizza)",
       "bakeTime": "5–7 min forno domestico (3–4 min solo pomodoro + 2–3 min con mozzarella) / 2,5–3,5 min forno pizza",
       "restTime": "4 h lievitazione totale a 22 °C (1,5 h massa + 2,5 h in panetti) + 1–2 min su gratella"
@@ -1017,7 +1017,7 @@
       {
         "parameter": "Psillio in polvere 2,5% + HPMC 0,5% (0 g gomme extra)",
         "adjustment": "12,5 g psillio pre-gelificato 5 min + 2,5 g HPMC a secco",
-        "reason": "L'aumento mirato dello psillio da 2,0% a 2,5% rinforza il film viscoelastico di arabinoxilani che assorbe l'acqua extra e impedisce al bordo di spaccarsi in stesura, restando ben lontano dalla soglia del 5% che indurisce e rende gommosa la base (Sen Gupta et al. 2014). HPMC resta allo 0,5% per bolle croccanti e barriera anti-soggy."
+        "reason": "L'aumento mirato dello psillio da 2,0% a 2,5% rinforza il film viscoelastico di arabinoxilani che assorbe l'acqua extra e impedisce al bordo di spaccarsi in stesura, restando ben lontano dalla soglia del 5% che indurisce e rende gommosa la base (Sen Gupta et al. 2014). HPMC resta allo 0,5% per bolle croccanti e barriera anti-ammollamento."
       },
       {
         "parameter": "Rapporto 90% Damhert White / 10% farina di riso",
@@ -1038,7 +1038,7 @@
     "storage": "Da gustare subito appena tolta dalla gratella per massima croccantezza scrocchiarella. Eventuali avanzi si conservano avvolti in frigorifero fino a 2 giorni: rigenerare in padella asciutta ben calda (2 min con coperchio, 1 min senza) oppure direttamente sulla griglia del forno a 220 °C per 4–5 minuti (evitare microonde). I panetti crudi possono anche maturare in frigo a 4 °C per 12–18 h (riducendo il lievito) oppure le basi possono essere precotte 3 minuti e congelate piatte fino a 1 mese.",
     "allergens": "Contiene amido di frumento deglutinato, latte/lattosio (latte scremato in polvere nel Damhert White e proteine isolate del siero WPI) e lupino (Damhert White). Può contenere tracce di frutta a guscio, arachidi, soia, sesamo e uova.",
     "iterations": [
-      "2026-12-22 (v1): Initial formulation engineered for 4× ~179 g Tonda Romana pizzas (85% Damhert White / 15% superfine rice flour, 68% hydration, 2.0% psyllium powder, 0.5% HPMC, 2.5% WPI, 5.0% EVOO, 2.03% total salt; 4 h @ 22 °C proof verified via yeast_calc.py). First bake feedback: baked result very good (crispness & flavor worked well), but outer rim tended to crack slightly during mattarello rolling and ~180 g dough balls felt too small for GF pizza.",
+      "2026-12-22 (v1): Prima formulazione ingegnerizzata per 4 pizze Tonda Romana da ~179 g (85% Damhert White / 15% farina di riso impalpabile, 68% idratazione, 2,0% psillio in polvere, 0,5% HPMC, 2,5% WPI, 5,0% olio EVO, 2,03% sale totale; 4 h a 22 °C verificate con yeast_calc.py). Riscontro prima cottura: risultato molto buono (croccantezza e gusto ottimi), ma il bordo tendeva leggermente a creparsi in stesura al mattarello e i panetti da ~180 g risultavano piccoli per una pizza senza glutine.",
       "2026-12-23 (v2 – anti-crepe & pezzatura 232 g): Portata base farina a 500 g (90% Damhert White / 10% riso impalpabile), idratazione alzata da 68% a 74% (370 g acqua), psillio in polvere da 2,0% a 2,5% (12,5 g pre-gelificato 5 min), invariati HPMC 0,5%, WPI 2,5%, EVO 5,0% e sale totale 2,02% (2 g aggiunto); lievito ricalcolato via yeast_calc.py (3,38 g IDY per 4 h @ 22 °C). Pezzatura portata a 4 panetti da ~232 g con protocollo anti-crosticina (velo d'olio in appretto, stesura a TA tra carta forno senza eccesso di riso). Da testare per confermare bordo integro in stesura e mantenimento croccantezza scrocchiarella."
     ]
   },
@@ -1167,8 +1167,8 @@
       },
       {
         "parameter": "Gelatinizzazione precoce (~57,4 °C) e mancata igroscopicità del poliolo",
-        "adjustment": "40 g fecola di patate (~65,3 °C pasting), 25 g olio neutro (5% impasto), 4 g lievito GF + 4 ml succo di limone",
-        "reason": "La fecola scagliona la gelatinizzazione e ha bassa WBC a freddo (0,171 g/g), quindi non smonta la schiuma; l'olio liquido riveste l'amido ritardando il raffermamento in assenza di saccarosio igroscopico; l'acido stabilizza l'albume e 4 g di lievito assicurano spinta regolare."
+        "adjustment": "40 g fecola di patate (gelatinizzazione ~65,3 °C), 25 g olio neutro (5% impasto), 4 g lievito GF + 4 ml succo di limone",
+        "reason": "La fecola scagliona la gelatinizzazione e ha bassa capacità di legare acqua a freddo (0,171 g/g), quindi non smonta la schiuma; l'olio liquido riveste l'amido ritardando il raffermamento in assenza di saccarosio igroscopico; l'acido stabilizza l'albume e 4 g di lievito assicurano spinta regolare."
       },
       {
         "parameter": "Doratura Maillard senza saccarosio",
@@ -1197,6 +1197,21 @@
         "Griddle Goods"
       ];
 
+      const CATEGORY_LABELS = {
+        "All Categories": "Tutte le Categorie",
+        "Bread": "Pane",
+        "Cakes": "Torte e Plumcake",
+        "Pizza & Flatbreads": "Pizza e Focacce",
+        "Cookies & Crackers": "Biscotti e Cracker",
+        "Pastries": "Pasticceria e Sfogliati",
+        "Griddle Goods": "Pancake, Waffle e Crêpe",
+        "Uncategorized": "Senza Categoria"
+      };
+
+      function getCategoryLabel(cat) {
+        return CATEGORY_LABELS[cat] || cat;
+      }
+
       // Exact calibration constants mirrored from scripts/yeast_calc.py
       const ANCHOR_HOURS = 2.8;
       const ANCHOR_TEMP_C = 22.0;
@@ -1208,9 +1223,9 @@
       const YEAST_EXPONENT = 0.85;
       const YEAST_MULTIPLIERS = { idy: 1.0, ady: 1.25, fresh: 3.0 };
       const YEAST_LABELS = {
-        idy: "Instant Dry Yeast (IDY)",
-        ady: "Active Dry Yeast (ADY)",
-        fresh: "Fresh Yeast"
+        idy: "Lievito Secco Istantaneo (IDY)",
+        ady: "Lievito Secco Attivo (ADY)",
+        fresh: "Lievito di Birra Fresco"
       };
 
       let recipes = [];
@@ -1335,19 +1350,19 @@
 
         const warnings = [];
         if (safeTemp < 15.0) {
-          warnings.push(`Temperature (${safeTemp.toFixed(1)} C) is below 15 C: cold fermentation kinetics are outside the room-temp calibration (15–32 C) and estimates may be inaccurate.`);
+          warnings.push(`La temperatura (${safeTemp.toFixed(1)} °C) è inferiore a 15 °C: la cinetica di fermentazione a freddo è fuori dalla calibrazione a temperatura ambiente (15–32 °C) e le stime potrebbero essere imprecise.`);
         }
         if (safeTemp > 35.0) {
-          warnings.push(`Temperature (${safeTemp.toFixed(1)} C) exceeds 35 C: high risk of yeast heat stress and gluten-free dough collapse.`);
+          warnings.push(`La temperatura (${safeTemp.toFixed(1)} °C) supera i 35 °C: alto rischio di stress termico del lievito e collasso dell'impasto senza glutine.`);
         }
         if (idyPct > 2.5) {
-          warnings.push(`IDY percentage (${idyPct.toFixed(2)}%) exceeds 2.5%: high risk of rapid GF over-proofing and crumb collapse.`);
+          warnings.push(`La percentuale di IDY (${idyPct.toFixed(2)}%) supera il 2,5%: alto rischio di sovralievitazione rapida e collasso della mollica senza glutine.`);
         }
         if (idyPct < 0.05) {
-          warnings.push(`IDY percentage (${idyPct.toFixed(3)}%) is below 0.05%: tiny yeast dose may be difficult to weigh accurately without a 0.01 g precision scale.`);
+          warnings.push(`La percentuale di IDY (${idyPct.toFixed(3)}%) è inferiore allo 0,05%: dosi così piccole di lievito sono difficili da pesare con precisione senza una bilancia da 0,01 g.`);
         }
         if (safeHours > 18.0 && safeTemp >= 18.0) {
-          warnings.push(`Proofing time (${safeHours.toFixed(2)} h) exceeds 18 h at room temperature (${safeTemp.toFixed(1)} C): risk of over-fermentation, souring, or structural weakening in GF dough.`);
+          warnings.push(`Il tempo di lievitazione (${safeHours.toFixed(2)} h) supera le 18 h a temperatura ambiente (${safeTemp.toFixed(1)} °C): rischio di sovrafermentazione, acidificazione o indebolimento strutturale dell'impasto senza glutine.`);
         }
 
         return {
@@ -1371,16 +1386,16 @@
         const approved = recipes.filter(r => r.status === "approved").length;
         const underTest = recipes.filter(r => r.status === "under-test").length;
         statsEl.innerHTML = `
-          <span class="stat-pill">${recipes.length} Total</span>
-          <span class="stat-pill approved">${approved} Approved</span>
-          <span class="stat-pill under-test">${underTest} Under Test</span>
+          <span class="stat-pill">${recipes.length} Totali</span>
+          <span class="stat-pill approved">${approved} Approvate</span>
+          <span class="stat-pill under-test">${underTest} In Test</span>
         `;
       }
 
       function renderCategories() {
         catEl.innerHTML = CATEGORIES.map(cat => `
           <button class="filter-btn cat-btn ${uiState.category === cat ? "active" : ""}" data-category="${esc(cat)}">
-            ${esc(cat)}
+            ${esc(getCategoryLabel(cat))}
           </button>
         `).join("");
       }
@@ -1395,6 +1410,7 @@
           const hay = [
             recipe.title,
             recipe.category,
+            getCategoryLabel(recipe.category),
             recipe.summary,
             ingText,
             ...(recipe.method || []),
@@ -1426,7 +1442,7 @@
             hasYeastRow = true;
             const qtyStr = formatQty(yeastCalc.selectedG, "g");
             const label = YEAST_LABELS[yeastCalc.yeastType];
-            const note = `${yeastCalc.idyPct.toFixed(2)}% IDY eq. for ${yeastCalc.hours} h at ${yeastCalc.tempC} C`;
+            const note = `${yeastCalc.idyPct.toFixed(2)}% eq. IDY per ${yeastCalc.hours} h a ${yeastCalc.tempC} °C`;
             return `
               <li class="ing-yeast">
                 <input type="checkbox" />
@@ -1449,7 +1465,7 @@
         if (hasProofing && !hasYeastRow && yeastCalc) {
           const qtyStr = formatQty(yeastCalc.selectedG, "g");
           const label = YEAST_LABELS[yeastCalc.yeastType];
-          const note = `${yeastCalc.idyPct.toFixed(2)}% IDY eq. for ${yeastCalc.hours} h at ${yeastCalc.tempC} C`;
+          const note = `${yeastCalc.idyPct.toFixed(2)}% eq. IDY per ${yeastCalc.hours} h a ${yeastCalc.tempC} °C`;
           rows.push(`
             <li class="ing-yeast">
               <input type="checkbox" />
@@ -1464,17 +1480,17 @@
       function renderYeastResultHtml(yeastCalc) {
         const label = YEAST_LABELS[yeastCalc.yeastType];
         const warningsHtml = yeastCalc.warnings.length
-          ? `<div class="yeast-warnings">${yeastCalc.warnings.map(w => `<div class="yeast-warning">Warning: ${esc(w)}</div>`).join("")}</div>`
+          ? `<div class="yeast-warnings">${yeastCalc.warnings.map(w => `<div class="yeast-warning">Attenzione: ${esc(w)}</div>`).join("")}</div>`
           : "";
 
         return `
           <div class="yeast-output">
             <span class="yeast-primary">${esc(label)}: ${yeastCalc.selectedG.toFixed(2)} g</span>
             <span class="yeast-equiv">
-              Flour basis: <strong>${Math.round(yeastCalc.flourG)} g</strong> (${yeastCalc.hydrationPct.toFixed(0)}% hydr.) &middot;
+              Base farina: <strong>${Math.round(yeastCalc.flourG)} g</strong> (${yeastCalc.hydrationPct.toFixed(0)}% idr.) &middot;
               IDY: <strong>${yeastCalc.idyG.toFixed(2)} g</strong> (${yeastCalc.idyPct.toFixed(2)}%) &middot;
               ADY: <strong>${yeastCalc.adyG.toFixed(2)} g</strong> &middot;
-              Fresh: <strong>${yeastCalc.freshG.toFixed(2)} g</strong>
+              Fresco: <strong>${yeastCalc.freshG.toFixed(2)} g</strong>
             </span>
           </div>
           ${warningsHtml}
@@ -1484,7 +1500,7 @@
       function renderCard(r) {
         const id = r.id || r.title;
         const isApproved = r.status === "approved";
-        const statusLabel = isApproved ? "Approved" : "Under Test";
+        const statusLabel = isApproved ? "Approvata" : "In Test";
         const statusClass = isApproved ? "approved" : "under-test";
         const meta = r.meta || {};
         const st = getCalcState(r);
@@ -1496,10 +1512,10 @@
           : null;
 
         const metaItems = [
-          ["Yield / Pan", meta.yield],
-          ["Oven", meta.oven],
-          ["Bake Time", meta.bakeTime],
-          ["Rest / Proof", meta.restTime]
+          ["Resa / Stampo", meta.yield],
+          ["Forno", meta.oven],
+          ["Cottura", meta.bakeTime],
+          ["Riposo / Lievitazione", meta.restTime]
         ].filter(([, v]) => v);
 
         const calibrationRows = (r.calibration || []).map(row => `
@@ -1512,7 +1528,7 @@
 
         const iterationsHtml = (r.iterations && r.iterations.length) ? `
           <div class="recipe-section">
-            <h3>Test &amp; Iteration Log</h3>
+            <h3>Diario Test e Iterazioni</h3>
             <ul class="iterations">
               ${r.iterations.map(it => `<li>${esc(it)}</li>`).join("")}
             </ul>
@@ -1523,8 +1539,8 @@
         const scaleBlock = `
           <div class="calc-block">
             <div class="calc-header">
-              <span class="calc-title">Scale This Recipe</span>
-              <button type="button" class="calc-reset" data-action="reset" data-recipe="${esc(id)}">Reset 1&times;</button>
+              <span class="calc-title">Ricalcola Questa Ricetta</span>
+              <button type="button" class="calc-reset" data-action="reset" data-recipe="${esc(id)}">Ripristina 1&times;</button>
             </div>
             <div class="calc-row">
               <div class="preset-group">
@@ -1533,18 +1549,18 @@
                 `).join("")}
               </div>
               <div class="calc-field">
-                <label for="scale-${esc(id)}">Scale (&times;)</label>
+                <label for="scale-${esc(id)}">Fattore (&times;)</label>
                 <input id="scale-${esc(id)}" type="number" min="0.1" max="20" step="0.1" value="${Number(st.scale.toFixed(2))}" data-input="scale" data-recipe="${esc(id)}" />
               </div>
               ${totals.baseYield ? `
                 <div class="calc-field">
-                  <label for="yield-${esc(id)}">${esc(totals.yieldUnit ? `Yield (${totals.yieldUnit})` : "Yield")}</label>
+                  <label for="yield-${esc(id)}">${esc(totals.yieldUnit ? `Resa (${totals.yieldUnit})` : "Resa")}</label>
                   <input id="yield-${esc(id)}" type="number" min="0.25" max="200" step="1" value="${Number((totals.baseYield * st.scale).toFixed(2))}" data-input="yield" data-recipe="${esc(id)}" />
                 </div>
               ` : ""}
               ${totals.flourG > 0 ? `
                 <div class="calc-field">
-                  <label for="flour-${esc(id)}">Total Flour (g)</label>
+                  <label for="flour-${esc(id)}">Farina Totale (g)</label>
                   <input id="flour-${esc(id)}" type="number" min="10" max="10000" step="10" value="${Math.round(scaledFlourG)}" data-input="flour" data-recipe="${esc(id)}" />
                 </div>
               ` : ""}
@@ -1555,23 +1571,23 @@
         const proofingBlock = hasProofing && yeastCalc ? `
           <div class="calc-block">
             <div class="calc-header">
-              <span class="calc-title">Proofing &amp; Yeast Calculator &middot; ${totals.hydrationPct.toFixed(0)}% Recipe Hydration</span>
+              <span class="calc-title">Calcolatore Lievitazione e Lievito &middot; ${totals.hydrationPct.toFixed(0)}% Idratazione Ricetta</span>
             </div>
             <div class="calc-row">
               <div class="calc-field">
-                <label for="hours-${esc(id)}">Proofing Time (h)</label>
+                <label for="hours-${esc(id)}">Tempo di Lievitazione (h)</label>
                 <input id="hours-${esc(id)}" type="number" min="0.25" max="72" step="0.25" value="${st.hours}" data-input="hours" data-recipe="${esc(id)}" />
               </div>
               <div class="calc-field">
-                <label for="temp-${esc(id)}">Temperature (&deg;C)</label>
+                <label for="temp-${esc(id)}">Temperatura (&deg;C)</label>
                 <input id="temp-${esc(id)}" type="number" min="2" max="45" step="0.5" value="${st.tempC}" data-input="temp" data-recipe="${esc(id)}" />
               </div>
               <div class="calc-field" style="min-width: 185px;">
-                <label for="ytype-${esc(id)}">Yeast Type</label>
+                <label for="ytype-${esc(id)}">Tipo di Lievito</label>
                 <select id="ytype-${esc(id)}" data-input="yeastType" data-recipe="${esc(id)}">
-                  <option value="idy" ${st.yeastType === "idy" ? "selected" : ""}>Instant Dry Yeast (IDY, 1.0&times;)</option>
-                  <option value="ady" ${st.yeastType === "ady" ? "selected" : ""}>Active Dry Yeast (ADY, 1.25&times;)</option>
-                  <option value="fresh" ${st.yeastType === "fresh" ? "selected" : ""}>Fresh Yeast (3.0&times;)</option>
+                  <option value="idy" ${st.yeastType === "idy" ? "selected" : ""}>Lievito Secco Istantaneo (IDY, 1,0&times;)</option>
+                  <option value="ady" ${st.yeastType === "ady" ? "selected" : ""}>Lievito Secco Attivo (ADY, 1,25&times;)</option>
+                  <option value="fresh" ${st.yeastType === "fresh" ? "selected" : ""}>Lievito di Birra Fresco (3,0&times;)</option>
                 </select>
               </div>
             </div>
@@ -1586,8 +1602,8 @@
             <div class="recipe-header">
               <div class="badge-row">
                 <span class="badge ${statusClass}">${statusLabel}</span>
-                ${r.category ? `<span class="badge category">${esc(r.category)}</span>` : ""}
-                ${r.updated ? `<span class="recipe-date">Updated ${esc(r.updated)}</span>` : ""}
+                ${r.category ? `<span class="badge category">${esc(getCategoryLabel(r.category))}</span>` : ""}
+                ${r.updated ? `<span class="recipe-date">Aggiornata il ${esc(r.updated)}</span>` : ""}
               </div>
               <h2 class="recipe-title">${esc(r.title)}</h2>
               ${r.summary ? `<p class="recipe-summary">${esc(r.summary)}</p>` : ""}
@@ -1612,8 +1628,8 @@
               <div class="two-col">
                 <div class="recipe-section">
                   <h3>
-                    <span>Metric Ingredients</span>
-                    <span class="scale-tag" data-scale-tag="${esc(id)}">${Number(st.scale.toFixed(2))}&times; batch</span>
+                    <span>Ingredienti (Pesi Metrici)</span>
+                    <span class="scale-tag" data-scale-tag="${esc(id)}">dose ${Number(st.scale.toFixed(2))}&times;</span>
                   </h3>
                   <ul class="ingredients" data-ingredients="${esc(id)}">
                     ${renderIngredientRows(r)}
@@ -1621,7 +1637,7 @@
                 </div>
 
                 <div class="recipe-section">
-                  <h3>Method</h3>
+                  <h3>Procedimento</h3>
                   <ol class="method">
                     ${(r.method || []).map(step => `<li>${esc(step)}</li>`).join("")}
                   </ol>
@@ -1630,14 +1646,14 @@
 
               ${calibrationRows ? `
                 <div class="recipe-section" style="margin-top: 1.5rem;">
-                  <h3>Technical Calibration</h3>
+                  <h3>Calibrazione Tecnica</h3>
                   <div class="table-wrap">
                     <table class="calibration">
                       <thead>
                         <tr>
-                          <th>Parameter / Mix Trait</th>
-                          <th>Recipe Adjustment</th>
-                          <th>Baking Science Reason</th>
+                          <th>Parametro / Caratteristica Mix</th>
+                          <th>Adattamento Ricetta</th>
+                          <th>Motivazione Scientifica</th>
                         </tr>
                       </thead>
                       <tbody>${calibrationRows}</tbody>
@@ -1648,10 +1664,10 @@
 
               ${(r.storage || r.allergens) ? `
                 <div class="recipe-section">
-                  <h3>Storage &amp; Allergen Notes</h3>
+                  <h3>Conservazione e Allergeni</h3>
                   <div class="notes-box">
-                    ${r.storage ? `<p><strong>Storage:</strong> ${esc(r.storage)}</p>` : ""}
-                    ${r.allergens ? `<p><strong>Allergens:</strong> ${esc(r.allergens)}</p>` : ""}
+                    ${r.storage ? `<p><strong>Conservazione:</strong> ${esc(r.storage)}</p>` : ""}
+                    ${r.allergens ? `<p><strong>Allergeni:</strong> ${esc(r.allergens)}</p>` : ""}
                   </div>
                 </div>
               ` : ""}
@@ -1660,7 +1676,7 @@
             </div>
 
             <div class="card-actions">
-              <button class="print-btn" onclick="window.print()">Print</button>
+              <button class="print-btn" onclick="window.print()">Stampa</button>
             </div>
           </article>
         `;
@@ -1694,7 +1710,7 @@
         });
 
         const tag = card.querySelector(`[data-scale-tag="${CSS.escape(recipeId)}"]`);
-        if (tag) tag.textContent = `${Number(st.scale.toFixed(2))}× batch`;
+        if (tag) tag.textContent = `dose ${Number(st.scale.toFixed(2))}×`;
 
         const ingList = card.querySelector(`[data-ingredients="${CSS.escape(recipeId)}"]`);
         if (ingList) ingList.innerHTML = renderIngredientRows(recipe);
@@ -1716,8 +1732,8 @@
 
       function renderSection(statusKey, title, description, items) {
         const emptyText = statusKey === "approved"
-          ? "No proved recipes yet. Once an under-test formula is baked and confirmed, promote it here."
-          : "No recipes currently under test. New gluten-free formulas start here while being calibrated and baked.";
+          ? "Nessuna ricetta ancora approvata. Quando una formula in test è cotta e confermata, promuovila qui."
+          : "Nessuna ricetta attualmente in test. Le nuove formule senza glutine partono qui mentre vengono calibrate e testate.";
 
         let bodyHtml = "";
         if (!items.length) {
@@ -1738,7 +1754,7 @@
               return `
                 <div class="category-group" data-category-group="${esc(cat)}">
                   <h3 class="category-heading">
-                    <span>${esc(cat)}</span>
+                    <span>${esc(getCategoryLabel(cat))}</span>
                     <span class="category-count">${groupItems.length}</span>
                   </h3>
                   <div class="recipe-list">
@@ -1772,16 +1788,16 @@
         if (uiState.status === "all" || uiState.status === "approved") {
           parts.push(renderSection(
             "approved",
-            "Approved Recipes",
-            "Tested, calibrated, and proved formulas ready to bake reliably.",
+            "Ricette Approvate",
+            "Formule testate, calibrate e confermate, pronte da replicare con risultati affidabili.",
             approved
           ));
         }
         if (uiState.status === "all" || uiState.status === "under-test") {
           parts.push(renderSection(
             "under-test",
-            "Under Test",
-            "Active formulas currently being baked, adjusted, and iterated on.",
+            "In Test",
+            "Formule attive attualmente in fase di prova, rifinitura e iterazione.",
             underTest
           ));
         }
