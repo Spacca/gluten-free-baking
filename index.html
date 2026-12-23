@@ -966,7 +966,7 @@
   {
     "id": "pizza-tonda-romana-scrocchiarella-damhert",
     "title": "Pizza Tonda Romana Senza Glutine (Scrocchiarella – Damhert White)",
-    "status": "under-test",
+    "status": "approved",
     "category": "Pizza & Flatbreads",
     "updated": "2026-12-23",
     "summary": "Pizza tonda romana sottile e croccante stesa al mattarello (v2 anti-crepe in stesura), calibrata su 90% Damhert Gluten Free White Bread Mix e 10% farina di riso impalpabile al 74% di idratazione, con 2,5% psillio in polvere pre-idratato, 0,5% HPMC, 2,5% proteine isolate del siero (WPI) e 5% olio EVO per panetti più generosi da ~232 g senza crepe al bordo.",
@@ -1039,87 +1039,102 @@
     "allergens": "Contiene amido di frumento deglutinato, latte/lattosio (latte scremato in polvere nel Damhert White e proteine isolate del siero WPI) e lupino (Damhert White). Può contenere tracce di frutta a guscio, arachidi, soia, sesamo e uova.",
     "iterations": [
       "2026-12-22 (v1): Prima formulazione ingegnerizzata per 4 pizze Tonda Romana da ~179 g (85% Damhert White / 15% farina di riso impalpabile, 68% idratazione, 2,0% psillio in polvere, 0,5% HPMC, 2,5% WPI, 5,0% olio EVO, 2,03% sale totale; 4 h a 22 °C verificate con yeast_calc.py). Riscontro prima cottura: risultato molto buono (croccantezza e gusto ottimi), ma il bordo tendeva leggermente a creparsi in stesura al mattarello e i panetti da ~180 g risultavano piccoli per una pizza senza glutine.",
-      "2026-12-23 (v2 – anti-crepe & pezzatura 232 g): Portata base farina a 500 g (90% Damhert White / 10% riso impalpabile), idratazione alzata da 68% a 74% (370 g acqua), psillio in polvere da 2,0% a 2,5% (12,5 g pre-gelificato 5 min), invariati HPMC 0,5%, WPI 2,5%, EVO 5,0% e sale totale 2,02% (2 g aggiunto); lievito ricalcolato via yeast_calc.py (3,38 g IDY per 4 h @ 22 °C). Pezzatura portata a 4 panetti da ~232 g con protocollo anti-crosticina (velo d'olio in appretto, stesura a TA tra carta forno senza eccesso di riso). Da testare per confermare bordo integro in stesura e mantenimento croccantezza scrocchiarella."
+      "2026-12-23 (v2 – anti-crepe & pezzatura 232 g): Portata base farina a 500 g (90% Damhert White / 10% riso impalpabile), idratazione alzata da 68% a 74% (370 g acqua), psillio in polvere da 2,0% a 2,5% (12,5 g pre-gelificato 5 min), invariati HPMC 0,5%, WPI 2,5%, EVO 5,0% e sale totale 2,02% (2 g aggiunto); lievito ricalcolato via yeast_calc.py (3,38 g IDY per 4 h @ 22 °C). Pezzatura portata a 4 panetti da ~232 g con protocollo anti-crosticina (velo d'olio in appretto, stesura a TA tra carta forno senza eccesso di riso).",
+      "2026-12-23 (approvata): Promossa da 'In Test' ad 'Approvate' su conferma utente; validata anche via bake_sim.py (PASS, risk 0,0 — usare tutta l'acqua da ricetta senza tagliare l'idratazione)."
     ]
   },
   {
     "id": "pan-di-spagna-eritritolo-20cm-damhert",
-    "title": "Pan di Spagna Senza Glutine con Eritritolo (Ø 20 cm – Base Damhert White)",
+    "title": "Pan di Spagna Senza Glutine con Eritritolo v2 (Ø 20 cm – Metodo Chiffon, Base Damhert White)",
     "status": "under-test",
     "category": "Cakes",
     "updated": "2026-12-23",
-    "summary": "Pan di Spagna senza glutine calibrato per stampo da 20 cm con eritritolo polverizzato al posto del saccarosio: base Damhert White diluita al 33% con fecola di patate per abbassare sale e guar, metodo a caldo (40–45 °C) per sciogliere completamente l'eritritolo, ed emulsione temperata di latte caldo e olio neutro per compensare la mancata igroscopicità del poliolo.",
+    "summary": "Versione v2 semplificata in 4 passaggi e validata con simulazione fisica (bake_sim.py: PASS, margine MODERATE) per eliminare collasso e grumi bianchi: farina di riso finissima + WPI al posto della fecola di patate, metodo chiffon veloce (tutte le polveri frustate insieme nei tuorli, zero bagnomaria, eritritolo tutto negli albumi), pareti NON unte e raffreddamento capovolto.",
     "meta": {
-      "yield": "1 torta Ø 20 cm (altezza ~5–5,5 cm, 8–10 fette / 2–3 dischi)",
+      "yield": "1 torta Ø 20 cm (~513 g impasto; usare 0,25× nel calcolatore per un micro-test da 1 uovo in stampo alto Ø 10 cm / ramequin)",
       "baseYield": 1,
       "yieldUnit": "torta Ø 20 cm",
       "oven": "160–165 °C statico (sopra/sotto, NO ventilato)",
-      "bakeTime": "32–38 min (non aprire prima di 22–25 min; coprire con alluminio se scurisce)",
-      "restTime": "5–8 min riposo in teglia + 5 min forno spento socchiuso + raffreddamento completo"
+      "bakeTime": "35–42 min (coprire con alluminio al min 22–25; cuore 95–97 °C)",
+      "restTime": "Raffreddamento 100% capovolto nello stampo fino a temperatura ambiente (~60–90 min)"
     },
     "ingredients": [
       {
         "name": "Damhert Gluten Free White Bread Mix",
-        "amount": 80,
+        "amount": 85,
         "unit": "g",
         "role": "flour",
-        "note": "66,7% base secca; apporta amido di frumento deglutinato, gomma di guar, destrosio/latte scremato e 1,44 g di sale"
+        "note": "53,1% base secca; apporta amido di frumento deglutinato, gomma di guar diluita (0,80% su secco) e 1,53 g di sale"
       },
       {
-        "name": "Fecola di patate",
-        "amount": 40,
+        "name": "Farina di riso bianco finissima impalpabile (<100 µm)",
+        "amount": 55,
         "unit": "g",
         "role": "flour",
-        "note": "33,3% diluizione per sale/guar e gelatinizzazione scaglionata (~65 °C); alternativa 1:1: amido di mais (mollica leggermente più asciutta)"
+        "note": "34,4% base secca; sostituisce la fecola di patate (picco viscosità 3.082 cP vs 12.143 cP) eliminando la contrazione elastica del gel e apportando 7,8% proteine"
       },
       {
-        "name": "Uova intere grandi (a temperatura ambiente)",
-        "amount": 220,
+        "name": "Proteine isolate del siero di latte (WPI neutre)",
+        "amount": 20,
+        "unit": "g",
+        "role": "flour",
+        "note": "12,5% base secca; porta le proteine della base secca da 0,9% a 14,4%, creando un reticolo termo-coagulante (72–78 °C) che compensa l'assenza di glutine e saccarosio"
+      },
+      {
+        "name": "Albumi d'uovo (a temperatura ambiente)",
+        "amount": 145,
         "unit": "g",
         "role": "other",
-        "note": "4 uova grandi da ~55 g ciascuna senza guscio"
+        "note": "da 4 uova grandi (~36 g/albume)"
+      },
+      {
+        "name": "Tuorli d'uovo (a temperatura ambiente)",
+        "amount": 75,
+        "unit": "g",
+        "role": "other",
+        "note": "da 4 uova grandi (~18–19 g/tuorlo)"
       },
       {
         "name": "Eritritolo polverizzato a velo",
-        "amount": 85,
+        "amount": 65,
         "unit": "g",
         "role": "other",
-        "note": "frullare finemente a velo prima dell'uso (17% sull'impasto: soglia anti-ricristallizzazione e anti-effetto ghiaccio; per più dolcezza aggiungere 3–5 gocce di stevia liquida invece di superare 90–95 g)"
+        "note": "frullare finemente a velo (12,7% impasto); va tutto negli albumi senza dividerlo. Per più dolcezza aggiungere 4–6 gocce di stevia liquida"
       },
       {
-        "name": "Latte intero caldo (~45 °C)",
-        "amount": 35,
+        "name": "Latte intero tiepido/caldo (~40–45 °C)",
+        "amount": 40,
         "unit": "ml",
         "role": "other",
-        "note": "oppure 35 ml acqua calda; riduce il rapporto eritritolo/acqua a 42,7 g/100 g acqua limitando ricristallizzazione e secchezza"
+        "note": "oppure 40 ml acqua tiepida; permette di frustare tutte le polveri nei tuorli in un colpo solo"
       },
       {
         "name": "Olio di semi neutro (girasole alto oleico o colza)",
-        "amount": 25,
+        "amount": 15,
         "unit": "g",
         "role": "other",
-        "note": "~28 ml (5% sull'impasto); ritarda la retrogradazione dell'amido e compensa l'eritritolo non igroscopico"
+        "note": "~17 ml (2,9% impasto; ridotto da 25 g per non indebolire le pareti della schiuma pur ritardando il raffermamento)"
       },
       {
         "name": "Lievito per dolci senza glutine",
-        "amount": 4,
+        "amount": 2,
         "unit": "g",
         "role": "other",
-        "note": "~1 cucchiaino scarso (3,3% base secca); garantisce spinta uniforme prima della gelatinizzazione precoce"
+        "note": "~½ cucchiaino raso (1,25% su base secca; dimezzato da 4 g per evitare sovra-espansione e collasso)"
       },
       {
         "name": "Succo di limone fresco",
         "amount": 4,
         "unit": "ml",
         "role": "other",
-        "note": "~1 cucchiaino (oppure 1 g / ¼ cucchiaino di cremor tartaro) per stabilizzare la schiuma d'albume senza saccarosio"
+        "note": "~1 cucchiaino (oppure 1 g di cremor tartaro) negli albumi per stabilizzare la meringa"
       },
       {
         "name": "Estratto naturale di vaniglia",
         "amount": 5,
         "unit": "ml",
         "role": "other",
-        "note": "1 cucchiaino; esalta la percezione di dolcezza"
+        "note": "1 cucchiaino"
       },
       {
         "name": "Scorza di limone biologico grattugiata fine",
@@ -1133,53 +1148,50 @@
         "amount": 0,
         "unit": "g",
         "role": "other",
-        "note": "omesso intenzionalmente (Damhert White fornisce 1,44 g di sale = 0,29% sull'impasto totale)"
+        "note": "omesso intenzionalmente (Damhert White + WPI forniscono 1,63 g di sale = 0,32% sull'impasto totale)"
       },
       {
         "name": "Gomma di xantano o guar extra",
         "amount": 0,
         "unit": "g",
         "role": "other",
-        "note": "omessi intenzionalmente (la gomma di guar già in Damhert diluita al 66,7% è ottimale)"
+        "note": "omessi intenzionalmente (il guar integrato in Damhert diluito al 53,1% è sufficiente)"
       }
     ],
     "proofing": null,
     "method": [
-      "Preparare stampo, forno ed eritritolo a velo: Preriscaldare il forno a 160–165 °C statico (sopra/sotto, NO ventilato). Foderare il fondo di uno stampo da 20 cm con carta forno; ungere leggerissimamente i bordi e spolverarli con un velo di fecola. Polverizzare gli 85 g di eritritolo in un macinacaffè o frullatore asciutto fino a renderlo impalpabile come zucchero a velo.",
-      "Sciogliere l'eritritolo a bagnomaria (40–45 °C): Riunire uova (220 g), eritritolo a velo (85 g), succo di limone (4 ml) e scorza grattugiata (2 g) in una ciotola resistente al calore. Scaldare a bagnomaria dolce (senza che il fondo tocchi l'acqua) mescolando con frusta a mano per 2–3 minuti fino a 40–45 °C (mai oltre 50 °C), finché i cristalli sono 100% sciolti tra le dita.",
-      "Montare fino a raffreddamento ('a nastro'): Togliere dal calore e montare subito con fruste elettriche o planetaria a velocità medio-alta per 8–10 minuti finché la massa torna a temperatura ambiente, triplica di volume, diventa chiarissima e 'scrive'. Negli ultimi 30 secondi abbassare la velocità al minimo e aggiungere la vaniglia (5 ml) per affinare gli alveoli.",
-      "Incorporare le polveri setacciate: Setacciare due volte insieme Damhert White (80 g), fecola di patate (40 g) e lievito senza glutine (4 g). Unire in 3 riprese con una spatola dal basso verso l'alto ruotando la ciotola, giusto finché non restano tracce di polvere.",
-      "Temperare latte caldo e olio: Mescolare in una ciotolina il latte caldo (~45 °C, 35 ml) e l'olio di semi (25 g). Aggiungere nella ciotolina 2 cucchiaiate abbondanti (~60–70 g) di impasto e mescolare bene fino a ottenere una crema liscia e chiara, poi versarla lungo il bordo della ciotola principale e incorporarla delicatamente con 5–6 movimenti dal basso verso l'alto.",
-      "Breve riposo in teglia (5–8 minuti): Versare nello stampo da 20 cm, livellare, battere 1 volta delicatamente sul piano per eliminare le bolle grandi e lasciare riposare 5–8 minuti direttamente nello stampo prima di infornare per idratare amido di frumento e guar senza scaricare la montata.",
-      "Cottura statica dolce e controllo doratura: Cuocere sul ripiano medio-basso a 160–165 °C statico per 32–38 minuti senza mai aprire il forno nei primi 22–25 minuti. Al minuto 22–25 controllare la superficie: se già ambrata (per destrosio e latte scremato di Damhert), appoggiare sopra un foglio di alluminio senza sigillare.",
-      "Verifica cottura e raffreddamento graduale: Sfornare quando la superficie rimbalza al tocco, lo stecchino esce asciutto e il cuore raggiunge 94–96 °C. Spegnere il forno, socchiudere lo sportello (~5 cm) e attendere 5 minuti prima di estrarre (evita il collasso da shock termico). Dopo 5–10 minuti sformare su gratella (capovolgendo su carta forno se si vuole la cima perfettamente piatta) e raffreddare completamente prima di tagliare."
+      "Monta gli albumi (Ciotola 1): Preriscalda il forno a 160–165 °C statico (NO ventilato) e fodera SOLO il fondo di uno stampo da 20 cm con carta forno lasciando le pareti completamente pulite e NON unte. Monta gli albumi (145 g) con il succo di limone (4 ml) finché schiumano, poi aggiungi tutti i 65 g di eritritolo polverizzato a velo e monta a picchi morbidi-stabili lucidi (non secchi).",
+      "Frusta tuorli e tutte le polveri insieme (Ciotola 2 – zero grumi): Mescola con frusta a mano tuorli (75 g), latte tiepido (40 ml), olio (15 g), vaniglia (5 ml) e scorza di limone (2 g). Versa dentro tutte le polveri insieme (85 g Damhert + 55 g farina di riso + 20 g WPI + 2 g lievito) più 1 cucchiaiata abbondante degli albumi montati, e frusta energicamente ~30 secondi fino a ottenere una crema 100% liscia e senza grumi.",
+      "Unisci in 2 riprese e versa nello stampo: Incorpora gli albumi montati rimasti nella Ciotola 2 in 2 volte con una spatola dal basso verso l'alto. Versa subito nello stampo a pareti nude, livella e batti 1 sola volta piano sul tavolo.",
+      "Cuoci e raffredda CAPOVOLTO: Cuoci sul ripiano medio-basso a 160–165 °C statico per 35–42 minuti, appoggiando un foglio di alluminio sopra al minuto 22–25 per evitare eccessiva doratura. Sforna quando rimbalza al tocco e il cuore raggiunge 95–97 °C, poi capovolgi subito lo stampo a testa in giù (appoggiato su 2–3 tazze o su una gratella) e lascia raffreddare completamente (60–90 min) prima di staccare i bordi con una lama sottile."
     ],
     "calibration": [
       {
-        "parameter": "Solubilità e ricristallizzazione dell'eritritolo",
-        "adjustment": "85 g polverizzato a velo (17% impasto) + bagnomaria 40–45 °C + 35 ml latte caldo",
-        "reason": "A 20 °C l'eritritolo si scioglie solo fino a ~37 g/100 g acqua (insufficiente per 85 g nei 165 g d'acqua delle uova). Portare la massa a 40–45 °C raddoppia la solubilità (~68 g/100 g acqua) eliminando grumi che tagliano la schiuma; l'aggiunta di 35 ml di latte porta il rapporto a 42,7 g/100 g acqua riducendo ricristallizzazione ed effetto ghiaccio."
+        "parameter": "Ricostruzione impalcatura secca e proteica (anti-collasso)",
+        "adjustment": "160 g base secca (31,2% impasto): 85 g Damhert + 55 g farina di riso fine + 20 g WPI; proteine secche 14,4% (vs 0,9% v1)",
+        "reason": "Senza glutine né matrice vetrosa del saccarosio (Tg eritritolo ≈ −42 °C), una base di soli amidi al 24% collassa sotto il vuoto di condensazione del vapore. La farina di riso abbassa il picco di viscosità da 7.988 cP (fecola v1) a 4.630 cP riducendo la contrazione del gel, mentre 20 g di WPI creano un reticolo proteico termo-coagulante rigido."
       },
       {
-        "parameter": "Base pre-salata (1,8%) e gomma di guar di Damhert",
-        "adjustment": "0 g sale aggiunto, 0 g gomme extra; diluizione 33,3% con fecola di patate (80 g Damhert + 40 g fecola)",
-        "reason": "Porta il sale a 1,44 g totali (0,29% su 500 g di impasto), perfetto per un Pan di Spagna delicato, e diluisce il guar di Damhert alla viscosità ideale per trattenere le bolle d'aria senza indurire la mollica (come documentato in letteratura per le torte GF al forno)."
+        "parameter": "Zero grumi e semplificazione in 4 passaggi",
+        "adjustment": "Tutte le polveri frustate insieme nei tuorli + 40 ml latte tiepido + 1 cucchiaiata di albumi; 65 g eritritolo a velo tutto negli albumi",
+        "reason": "Elimina bagnomaria, pesature doppie dell'eritritolo e incorporamenti alternati. Frustare Damhert+WPI nei liquidi idrata completamente il guar evitando i grumi bianchi; una volta uniti i due composti, la concentrazione di eritritolo scende a 31,0 g/100 g acqua (100% sciolto) e a 47,2 g/100 g dopo cottura (1,28×)."
       },
       {
-        "parameter": "Gelatinizzazione precoce (~57,4 °C) e mancata igroscopicità del poliolo",
-        "adjustment": "40 g fecola di patate (gelatinizzazione ~65,3 °C), 25 g olio neutro (5% impasto), 4 g lievito GF + 4 ml succo di limone",
-        "reason": "La fecola scagliona la gelatinizzazione e ha bassa capacità di legare acqua a freddo (0,171 g/g), quindi non smonta la schiuma; l'olio liquido riveste l'amido ritardando il raffermamento in assenza di saccarosio igroscopico; l'acido stabilizza l'albume e 4 g di lievito assicurano spinta regolare."
+        "parameter": "Controllo spinta, olio e aderenza alle pareti dello stampo",
+        "adjustment": "Lievito 2 g (1,25%), olio 15 g (2,9%), pareti dello stampo NON unte, cottura 95–97 °C, raffreddamento 100% capovolto",
+        "reason": "Evita sovra-espansione e indebolimento lipidico delle pareti cellulari. Le pareti nude bloccano il ritiro orizzontale e il raffreddamento capovolto sfrutta la gravità per stabilizzare il reticolo."
       },
       {
-        "parameter": "Doratura Maillard senza saccarosio",
-        "adjustment": "160–165 °C statico sopra/sotto (NO ventilato), controllo alluminio a 22–25 min, cuore 94–96 °C",
-        "reason": "L'eritritolo non caramella né fa Maillard, ma Damhert White (destrosio + latte scremato in polvere, ~3,76 g zuccheri) e il latte (~1,68 g lattosio) garantiscono una doratura dorata naturale senza seccare la crosta con aria ventilata."
+        "parameter": "Validazione simulatore fisico (bake_sim.py)",
+        "adjustment": "Verdict PASS (Risk 0,0/100), Safety Margin MODERATE (nessun FAIL anche con ±10% uova/liquidi o +10 °C forno)",
+        "reason": "Tutti gli 8 alert CRITICAL della v1 sono risolti; consigliato micro-test da 1 uovo (0,25× nel calcolatore) in stampo alto Ø 10 cm prima della torta intera."
       }
     ],
-    "storage": "Una volta freddo, avvolgere strettamente in pellicola alimentare o conservare sotto campana ermetica a temperatura ambiente per 2–3 giorni (ideale per essere tagliato e farcito il giorno dopo). NON conservare in frigorifero a vuoto: il freddo accelera sia la retrogradazione dell'amido di frumento sia la ricristallizzazione dell'eritritolo. Si congela ottimamente avvolto in pellicola + alluminio fino a 2 mesi.",
-    "allergens": "Contiene amido di frumento deglutinato, latte/lattosio (latte scremato in polvere in Damhert White + latte intero aggiunto), lupino (Damhert White) e uova. Può contenere tracce di frutta a guscio, arachidi, soia e sesamo.",
+    "storage": "Una volta completamente freddo, avvolgere strettamente in pellicola alimentare o conservare sotto campana ermetica a temperatura ambiente per 2–3 giorni. NON conservare in frigorifero a vuoto (il freddo accelera retrogradazione dell'amido e ricristallizzazione dell'eritritolo). Si congela ottimamente in pellicola + alluminio fino a 2 mesi.",
+    "allergens": "Contiene amido di frumento deglutinato, latte/lattosio e sieroproteine (latte scremato in Damhert White + latte intero + WPI), lupino (Damhert White) e uova. Può contenere tracce di frutta a guscio, arachidi, soia e sesamo.",
     "iterations": [
-      "2026-12-23: Prima formulazione ingegnerizzata per stampo Ø 20 cm (500 g impasto totale: 80 g Damhert White + 40 g fecola di patate, 220 g uova, 85 g eritritolo a velo a bagnomaria 40–45 °C, 35 ml latte caldo + 25 g olio neutro temperati, 4 g lievito GF, 4 ml succo di limone; 0,29% sale totale, 0 g gomme extra). Da testare: altezza finale (~5–5,5 cm), assenza di effetto ghiaccio/cristalli a freddo, tenuta al taglio in 2–3 dischi e tenuta con bagna."
+      "2026-12-23 (v1 – fallita): Prima formulazione Ø 20 cm (80 g Damhert + 40 g fecola di patate, 220 g uova intere a bagnomaria, 85 g eritritolo, 35 ml latte, 25 g olio, 4 g lievito, pareti unte). Esito test reale: bellissimo in forno, ma massiccio ritiro sia verticale che orizzontale in raffreddamento + briciole bianche non amalgamate. Diagnosi confermata da bake_sim.py (FAIL 100/100).",
+      "2026-12-23 (v2 semplificata – da testare): Metodo chiffon rapido in 4 passaggi senza bagnomaria né divisione di farine/eritritolo (85 g Damhert + 55 g farina di riso fine + 20 g WPI, 145 g albumi + 75 g tuorli, 65 g eritritolo a velo tutto negli albumi, 40 ml latte tiepido, 15 g olio, 2 g lievito GF, pareti NON unte, cottura 95–97 °C, raffreddamento capovolto). Validata con bake_sim.py: PASS (risk 0,0, margine MODERATE)."
     ]
   }
 ]

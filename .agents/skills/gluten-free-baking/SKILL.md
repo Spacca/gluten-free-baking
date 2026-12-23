@@ -20,6 +20,9 @@ Load the relevant reference files and literature before formulating:
   - [references/damhert-mix-profile.md](./references/damhert-mix-profile.md) - Exact ingredients, nutrition, salt floor, built-in guar gum, starch gelatinization, and Maillard browning behavior for Damhert White and Brown Bread Mixes.
   - [references/category-overrides.md](./references/category-overrides.md) - Six mutually exclusive category rulebooks: Bread, Cakes, Pizza/Flatbreads, Cookies/Crackers, Pastries, and Griddle Goods.
   - [resources/INDEX.md](./resources/INDEX.md) - Local Markdown literature archive (34 peer-reviewed GF baking papers organized by category under `resources/`). Consult relevant papers for the active category and mechanism.
+  - [scripts/ingredients_db.py](./scripts/ingredients_db.py) - First-principles physicochemical ingredient database (composition, dough-phase WAC, starch pasting temperature & peak viscosity, protein network factors, sweetener $T_g$ glass support & solubility curves) derived strictly from manufacturer specs, USDA tables, and peer-reviewed literature.
+  - [scripts/bake_sim.py](./scripts/bake_sim.py) - Standard-library multi-archetype pre-bake physics simulator & constraint validator (`foam_cake`, `emulsion_cake`, `bread`, `pizza_flatbread`, `cookie_cracker`, `pastry_griddle`). Computes mass balance, WAC-effective hydration, starch swelling/contraction risk, sweetener post-bake recrystallization, salt/hydrocolloid ceilings, yeast proofing checks (via `yeast_calc.py`), a ±10% kitchen-noise sensitivity sweep, and a pre-mortem failure checklist.
+  - [scripts/test_bake_sim.py](./scripts/test_bake_sim.py) - Independent textbook and peer-reviewed literature benchmark suite verifying `bake_sim.py` without circular calibration against personal `approved` recipes.
   - [scripts/yeast_calc.py](./scripts/yeast_calc.py) - Standard-library yeast and proofing-time calculator calibrated for Damhert GF room-temperature doughs (15-32 C). Provides importable functions (`calculate_yeast`, `calculate_proofing_time`) and a CLI (`--total-weight`, `--hydration`, `--temp`, plus mutually exclusive `--hours` or `--yeast-g` with `--yeast-type {idy,ady,fresh}`) with built-in fermentation warnings.
 
 ## User Pantry
@@ -74,11 +77,15 @@ Before finalizing any new recipe, adaptation, or troubleshooting recommendation,
 
 Cross-reference empirical ratios, hydration ranges, hydrocolloid thresholds, and baking parameters from the matching papers while strictly enforcing Step 1's category isolation and Step 2's Damhert calibration.
 
-### Step 4: Verify Formulation Math
+### Step 4: Verify Formulation Math & Run Pre-Bake Physics Simulation
 
-When calculating baker's percentages, scaling yields, checking total batter salt percentage, or balancing hydration and fat ratios, compute exact numbers (using Python execution if available in the current session) so dry-mix totals, salt concentration, hydration %, and fat % are verified rather than estimated.
+Before presenting any new, adapted, or reformulated recipe (or logging it in `index.html`), run `scripts/bake_sim.py` (via CLI `--spec-json` / `--input` or by importing `simulate_recipe`) using the matching isolated archetype (`foam_cake`, `emulsion_cake`, `bread`, `pizza_flatbread`, `cookie_cracker`, or `pastry_griddle`) and realistic `process` boundary conditions (`method`, `mix_temp_c`, `oven_temp_c`, `oven_mode`, `pan_sides_greased`, `cool_inverted`, `proofing_hours`, `proofing_temp_c`, `style`):
 
-For yeasted Damhert GF doughs (bread, pizza, focaccia, flatbreads, enriched doughs) proofed at room temperature (15-32 C), use `scripts/yeast_calc.py` (via CLI or by importing `calculate_yeast` / `calculate_proofing_time`) to verify the flour/water split, IDY %, and equivalent Instant Dry (1.0x), Active Dry (1.25x), and Fresh Yeast (3.0x) weights—or estimate proofing time from a known yeast weight—and surface any fermentation warnings it flags.
+  - **Resolve all `CRITICAL` (`FAIL`) findings before presenting a formula:** Do not ship a recipe that fails structural mass-balance, starch-contraction, hydrocolloid-ceiling, salt-floor, solubility, or pan-boundary checks. Adjust the formulation or process and re-simulate until `CRITICAL` findings are cleared.
+  - **Inspect the sensitivity sweep & report uncertainty honestly:** Check whether the `Safety Margin` is `WIDE`, `MODERATE`, or `CLIFF-EDGE` under normal kitchen perturbations (±10% egg/liquid mass, higher bake moisture loss, +10 °C oven drift). Surface any remaining `WARN`/`EMPIRICAL` findings and the simulator's **Pre-Mortem** risks to the user; for novel or high-risk `under-test` formulas (such as sugar-free GF foam cakes), recommend a 1-egg / quarter-batch tall-ramekin bench test before a full bake.
+  - **Keep calibration strictly independent of `index.html`:** Never fit or tune `ingredients_db.py` or `bake_sim.py` thresholds to personal `approved` recipes. Maintain all constants strictly from first-principles physics, manufacturer specs, and peer-reviewed literature, and run `scripts/test_bake_sim.py` whenever modifying the simulator.
+
+For yeasted Damhert GF doughs (bread, pizza, focaccia, flatbreads, enriched doughs) proofed at room temperature (15-32 C), `bake_sim.py` integrates `scripts/yeast_calc.py` automatically when yeast and proofing parameters are provided; also invoke `scripts/yeast_calc.py` directly whenever calculating yeast weight for a target proofing duration (`--hours`) or comparing Instant Dry (1.0x), Active Dry (1.25x), and Fresh Yeast (3.0x) equivalents.
 
 ### Step 5: Output a Standardized Precision Recipe
 
@@ -121,4 +128,5 @@ Do not overwrite or silently delete previous entries without user confirmation; 
   - **Cross-category contamination:** Never carry bread rules (80-100% hydration, psyllium/HPMC, anti-staling moisture retention) into cookies, crackers, or shortcrust pastry.
   - **Double-dosing gums or salt:** Forgetting Damhert's built-in guar gum and 1.6-1.8% salt is the most common cause of gummy crumbs, restricted cookie spread, and overly salty desserts.
   - **Scorched tops with raw centers:** Baking Damhert cakes or cookies at standard wheat convection temperatures darkens the dextrose and milk powder before the starch interior finishes setting.
+  - **Skipping `scripts/bake_sim.py` or tuning it to personal recipes:** Always run the first-principles simulator before proposing or updating a formula so coupled failure modes (e.g., pure-starch gel contraction + zero sugar glass + over-leavening + greased pan walls) are caught upfront. Never fit simulator bounds to `approved` recipes in `index.html`.
   - **Hidden dairy allergen:** Even butter-free or oil-based Damhert recipes still contain skimmed milk powder (milk/lactose) and lupin flour from the base mix.
