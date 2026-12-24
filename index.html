@@ -3202,6 +3202,160 @@
       "2026-12-24 (v1 – prima formulazione da testare): Creata formula semplificata monobowl 3 h con Damhert White 80/20 + farina di riso, 1,5% HPMC, doppi tuorli, burro a pomata, 2,0 g IDY (lievitazione unica a 26–28 °C) e raffreddamento capovolto. Validata con bake_sim.py (archetype: bread, pan_loaf, 170 °C statico): PASS (rischio 0,0/100, margine WIDE su ±10% uova/liquidi, +25% perdita umidità e +10 °C forno). Da verificare in cucina: sviluppo cupola, ampiezza alveoli e dolcezza/salinità percepita.",
       "2026-12-24 (v2 – conversione a olio vegetale neutro): Sostituiti 65 g burro + 175 g latte con 50 g olio vegetale neutro + 185 g latte intero (emulsionato a filo dopo 4 min di montata fat-free per non smontare gli alveoli) e scorza agrumi portata a 10 g. Validata con bake_sim.py (bread, pan_loaf, 170 °C statico): PASS (rischio 0,0/100, margine WIDE su tutte e 4 le perturbazioni). Per replica lipidica esatta del burro: 53 g olio + 175 g latte + 11 g acqua."
     ]
+  },
+  {
+    "id": "pinsa-romana-senza-glutine-damhert-white",
+    "title": "Pinsa Romana Senza Glutine (Croccante Fuori, Nuvola Dentro – Damhert White)",
+    "status": "under-test",
+    "category": "Pizza & Flatbreads",
+    "updated": "2026-12-24",
+    "summary": "Pinsa romana ovale stesa a mano con dita unte (v1 da testare): 80% Damhert White, 14% farina di riso impalpabile e 6% farina di ceci al 94% di idratazione (76,5% WAC-effettiva), con 1,2% HPMC termogelificante, 2,0% psillio pre-gelificato, 2,0% WPI e 5% olio EVO. Doppia cottura (precottura nuda + finitura) su pietra/acciaio a 255–260 °C statico per guscio sottile e croccante e mollica alta ad alveoli aperti.",
+    "meta": {
+      "yield": "4 pinse ovali (~27–29 × 17–19 cm, panetti da ~256 g)",
+      "baseYield": 4,
+      "yieldUnit": "pinse",
+      "oven": "255–260 °C statico (sopra/sotto) su pietra refrattaria o acciaio baking steel (ripiano medio-basso)",
+      "bakeTime": "5–6 min precottura a vuoto + 4–5 min cottura finale con condimenti (forno pizza: max 300–320 °C)",
+      "restTime": "5 min pre-gel psillio + 15 min riposo idratazione + 5 h lievitazione a 22 °C (2 h massa + 3 h panetti)"
+    },
+    "ingredients": [
+      {
+        "name": "Damhert Gluten Free White Bread Mix",
+        "amount": 400,
+        "unit": "g",
+        "role": "flour",
+        "note": "80% della base farinacea; apporta amido di frumento deglutinato, gomma di guar intrinseca (~6 g), lupino e 7,20 g di sale"
+      },
+      {
+        "name": "Farina di riso bianco impalpabile (<100 µm)",
+        "amount": 70,
+        "unit": "g",
+        "role": "flour",
+        "note": "14% della base; alleggerisce la crosta e regala friabilità croccante tipica della pinsa romana"
+      },
+      {
+        "name": "Farina di ceci fine",
+        "amount": 30,
+        "unit": "g",
+        "role": "flour",
+        "note": "6% della base (sostituisce la soia tradizionale della pinsa); apporta proteine leguminose, colore ambrato e anti-raffermamento. Variante senza ceci: 430 g Damhert White + 70 g riso, 460 g acqua e 2,0 g sale aggiunto"
+      },
+      {
+        "name": "Acqua (temperatura ambiente, 20–22 °C)",
+        "amount": 470,
+        "unit": "g",
+        "role": "water",
+        "hydrationFactor": 1.0,
+        "note": "94% idratazione su farina (92,2% su base secca, 76,5% WAC-effettiva); 200 g per pre-gel psillio + 245 g in impasto + 25 g di verifica/regolazione finale"
+      },
+      {
+        "name": "Lievito secco istantaneo (IDY)",
+        "amount": 2.37,
+        "unit": "g",
+        "role": "yeast",
+        "note": "0,474% su 500 g farina (calibrato via yeast_calc.py per 5 h a 22 °C; equivale a 2,96 g ADY o 7,11 g lievito fresco)"
+      },
+      {
+        "name": "Psillio in polvere finissima",
+        "amount": 10,
+        "unit": "g",
+        "role": "other",
+        "note": "2,0% su farina (non scaglie grosse); pre-idratare 5 min in 200 g acqua per coesione stendibile a mano senza gommosità"
+      },
+      {
+        "name": "HPMC (idrossipropilmetilcellulosa)",
+        "amount": 6,
+        "unit": "g",
+        "role": "other",
+        "note": "1,2% su farina; miscelare rigorosamente a secco con le farine prima dei liquidi — motore termogelificante per alveoli aperti e crosta asciutta"
+      },
+      {
+        "name": "Proteine isolate del siero di latte (WPI neutre)",
+        "amount": 10,
+        "unit": "g",
+        "role": "other",
+        "note": "2,0% su farina; rinforzo strutturale termo-coagulante (~72–78 °C) per pareti alveolari elastiche; apporta ~0,05 g di sale"
+      },
+      {
+        "name": "Olio extravergine d'oliva (EVO, nell'impasto)",
+        "amount": 25,
+        "unit": "g",
+        "role": "other",
+        "note": "5,0% su farina; plasticizza l'impasto ad alta idratazione e rallenta la retrogradazione dell'amido"
+      },
+      {
+        "name": "Sale fino marino (aggiunto)",
+        "amount": 2.5,
+        "unit": "g",
+        "role": "other",
+        "note": "0,5% aggiunto; sommato a 7,20 g (Damhert) + 0,05 g (WPI) = 9,75 g NaCl totali (1,95% su farina / 1,91% su base secca)"
+      },
+      {
+        "name": "Gomma di xantano, guar o carruba extra",
+        "amount": 0,
+        "unit": "g",
+        "role": "other",
+        "note": "Omessi intenzionalmente: Damhert White contiene già ~1,5% guar (~6 g qui); gomme extra bloccano lo sviluppo alveolare"
+      },
+      {
+        "name": "Olio extravergine d'oliva (extra per ungere/finitura)",
+        "amount": 15,
+        "unit": "g",
+        "role": "other",
+        "note": "Fuori bilancio impasto: velo per ciotola, panetti in appretto, dita in stesura e spennellata leggera prima della precottura"
+      }
+    ],
+    "proofing": {
+      "enabled": true,
+      "defaultHours": 5.0,
+      "defaultTempC": 22,
+      "defaultYeastType": "idy"
+    },
+    "method": [
+      "Pre-gel di psillio (5 min): Versa 200 g di acqua (20–22 °C) in una ciotola, aggiungi a pioggia i 10 g di psillio in polvere mescolando energicamente con frusta per evitare grumi. Lascia riposare 5 minuti finché diventa un gel liscio e compatto.",
+      "Miscela secca: In ciotola da planetaria (o ciotola ampia) mescola accuratamente a secco 400 g Damhert White, 70 g farina di riso impalpabile, 30 g farina di ceci fine, 6 g HPMC, 10 g WPI e 2,37 g lievito secco istantaneo (IDY) finché perfettamente omogenei (evita grumi di HPMC).",
+      "Impasto ad alta idratazione (6–8 min): Unisci il gel di psillio e 245 g di acqua. Avvia la planetaria con foglia/gancio a velocità bassa per 2 min, poi aggiungi 2,5 g di sale fino e i restanti 25 g di acqua a filo (fermati se la marca di psillio/riso rendesse l'impasto già lucido e molto morbido tipo nuvola, ma l'obiettivo standard è tutta l'acqua). Lavora a velocità media per 4–5 min raschiando le pareti.",
+      "Incorporamento olio e riposo di idratazione (15 min): Versa i 25 g di olio EVO a filo in 2 riprese lavorando 2–3 min fino a ottenere una massa liscia, lucida, soffice e leggermente elastica. Copri e lascia riposare 15 minuti a 22 °C per completare la gelificazione di guar, psillio e HPMC.",
+      "Puntata in massa (2 h a 22 °C): Fai 2 giri delicati di pieghe con spatola/mani leggermente unte per formare un panetto regolare e riponi in contenitore unto coperto ermeticamente. Lascia lievitare 2 ore a 22 °C.",
+      "Staglio e appretto in panetti (3 h a 22 °C): Rovescia delicatamente l'impasto senza sgonfiarlo, dividi in 4 porzioni da ~256 g ciascuna e pirla/modella in filoncini ovali regolari con le mani leggermente unte. Sistema i 4 panetti distanziati in una cassetta o teglia leggermente unta, spennella la superficie con un velo d'olio EVO contro la crosticina, copri bene e fai lievitare 3 ore a 22 °C (fino a volume quasi raddoppiato e sensazione soffice al tocco). Opzione aromatica 24 h frigo: vedi nota nelle iterazioni (fuori curva yeast_calc).",
+      "Preriscaldamento forno (45–60 min): Posiziona pietra refrattaria o acciaio baking steel sul ripiano medio-basso (o una teglia pesante capovolta se non hai pietra) e porta il forno a 255–260 °C modalità STATICA (sopra/sotto). Evita la ventilata.",
+      "Stesura ovale a polpastrelli: Infarina leggermente un foglio di carta forno con un velo di farina di riso. Trasferisci un panetto alla volta e ungendo appena i polpastrelli premi delicatamente dal centro verso l'esterno con piccoli colpetti ritmici formando un ovale di ~27–29 × 17–19 cm (centro ~10–12 mm, cornice leggermente più alta ~15 mm) — NON usare il mattarello per non schiacciare i gas. Rifila eventuale eccesso di carta forno intorno all'ovale.",
+      "Precottura nuda — Stage 1 (5–6 min): Spennella la superficie con un filo d'olio EVO (eventuale pizzico di sale grosso solo su base bianca). Fai scivolare la pinsa (con la carta forno) sulla pietra/acciaio rovente. Cuoci 5–6 minuti a 255–260 °C statico (rimuovi la carta forno dopo 2 minuti se preferisci massimo contatto diretto sul fondo): deve gonfiare bene, sviluppare crosta asciutta e doratura chiara sul bordo, e suonare vuota sul fondo (temperatura al cuore ≥95 °C).",
+      "Raffreddamento strutturale su gratella (minimo 10 min): Trasferisci la base precotta su una gratella forata a raffreddare almeno 10 minuti per fissare il gel termico di HPMC e disperdere il vapore inferiore. A questo punto le basi sono conservabili in frigo o congelatore.",
+      "Finitura con condimenti leggeri — Stage 2 (4–5 min): Condisci senza appesantire (es. salsa di pomodoro densa/scolata, mozzarella ben sgocciolata o fior di latte strizzato, oppure condimento bianco post-cottura con burrata/mortadella). Rimetti direttamente sulla pietra/acciaio a 250–260 °C statico per 4–5 minuti finché la crosta torna croccante e il bordo ambrato scrocchia (grill solo negli ultimi 30–60 s se serve, controllando a vista per rapida doratura di destrosio/latte). Riposa 1–2 min su gratella prima di tagliare."
+    ],
+    "calibration": [
+      {
+        "parameter": "Miscela 80% Damhert / 14% riso / 6% ceci",
+        "adjustment": "400 g Damhert White + 70 g riso impalpabile + 30 g ceci fine",
+        "reason": "Replica la triplice farina della pinsa romana (frumento + riso + soia) in chiave GF: il 14% di riso impalpabile genera friabilità esterna croccante; il 6% di ceci sostituisce la soia (che in alte dosi peggiora volume e gusto, Ziobro et al. 2015) apportando proteine, colore ambrato e migliore ritenzione morbida senza nota dominante di legume (Bianchi et al. 2026; Foods 2022)."
+      },
+      {
+        "parameter": "Idratazione 94% su farina (76,5% WAC-effettiva)",
+        "adjustment": "470 g acqua su 500 g farina (margine WIDE in bake_sim.py)",
+        "reason": "Il salto +17 punti WAC-effettivi rispetto alla Tonda Romana v2 approvata (59,3%) riproduce la differenza reale tra pizza tonda stesa al mattarello e pinsa nuvola stesa con le dita; compensa la domanda d'acqua di psillio, HPMC, riso, ceci e WPI restando pienamente nel centro della finestra pizza_soft (66–86% WAC-effettiva)."
+      },
+      {
+        "parameter": "Sinergia HPMC 1,2% + Psillio 2,0% (0 g gomme extra)",
+        "adjustment": "6 g HPMC a secco + 10 g psillio pre-gelificato (guar Damhert diluito a 1,18%)",
+        "reason": "Rispetto alla Tonda (2,5% psillio + 0,5% HPMC) si sposta l'equilibrio verso l'HPMC, che grazie alla termogelificazione (~60–75 °C) stabilizza bolle d'aria ampie ad alta idratazione massimizzando volume e crosta sottile (Fetriyuna et al. 2026; Belorio & Gómez 2020). Lo psillio resta al 2,0%, ben sotto la soglia di gommosità/durezza ≥5% (Sen Gupta et al. 2014)."
+      },
+      {
+        "parameter": "WPI 2,0% + Olio EVO 5,0% + Sale 1,95%",
+        "adjustment": "10 g WPI, 25 g EVO nell'impasto, 2,5 g sale aggiunto (9,75 g NaCl totali)",
+        "reason": "Il WPI termo-coagulante rinforza le pareti alveolari della mollica più spessa; il 5% di olio EVO lubrifica l'alta idratazione e frena la retrogradazione dell'amido; il sale aggiunto riporta la diluizione al 1,95% su farina (1,91% su base secca)."
+      },
+      {
+        "parameter": "Doppia cottura statica a 255–260 °C",
+        "adjustment": "5–6 min precottura nuda + riposo su gratella + 4–5 min finitura",
+        "reason": "La pinsa è più spessa della tonda: una temperatura leggermente inferiore (255–260 °C vs 280 °C) evita bruciature anticipate da destrosio, latte scremato Damhert, WPI e ceci mentre il cuore gelatinizza; la precottura impedisce ai condimenti umidi di schiacciare la mollica a nuvola e massimizza lo stacco croccante fuori / soffice dentro."
+      }
+    ],
+    "storage": "Ideale gustata calda 1–2 minuti dopo il riposo su gratella. Le basi precotte e completamente fredde si conservano ben chiuse in sacchetto ermetico per 2 giorni in frigorifero oppure congelate piatte (separate da carta forno) fino a 1 mese: finire direttamente da congelate a 240–250 °C statico aggiungendo 2–3 minuti. Evitare il microonde per la rigenerazione.",
+    "allergens": "Contiene frumento (amido di frumento deglutinato), latte/lattosio (latte scremato in polvere nel Damhert White e proteine isolate del siero WPI) e lupino (Damhert White). Può contenere tracce di frutta a guscio, arachidi, soia, sesamo e uova.",
+    "iterations": [
+      "2026-12-24 (v1 – prima formulazione da testare): Ingegnerizzata ricetta dedicata Pinsa Romana GF (4 ovali da ~256 g): 80% Damhert White / 14% riso impalpabile / 6% ceci fine, 94% idratazione (470 g acqua), 2,0% psillio, 1,2% HPMC, 2,0% WPI, 5,0% EVO, 2,5 g sale aggiunto (1,95% NaCl totale su farina), 2,37 g IDY (5 h @ 22 °C verificati via yeast_calc.py). Validata via bake_sim.py (archetype: pizza_flatbread, style: pizza_soft, 260 °C statico): PASS (rischio 0,0/100, margine WIDE su tutte e 4 le perturbazioni ±10% liquidi, +25% perdita umidità, +10 °C forno). Nota maturazione frigo opzionale 24 h a 4 °C: fuori calibrazione yeast_calc.py (15–32 °C) — partire empiricamente da ~1,2–1,5 g IDY su 500 g farina, poi riportare a TA prima di stendere. Variante senza ceci verificata in bake_sim.py (PASS WIDE): 430 g Damhert White + 70 g riso, 460 g acqua, 2,0 g sale aggiunto, 2,39 g IDY. Da verificare al primo test: maneggevolezza al 94% con psillio locale, spessore/alveolatura interna, equilibrio crosta-nuvola in doppia cottura e sapore del 6% di ceci."
+    ]
   }
 ]
   </script>
