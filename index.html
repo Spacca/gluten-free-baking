@@ -3358,6 +3358,154 @@
       "2026-12-24 (v1 – prima formulazione da testare): Ingegnerizzata ricetta dedicata Pinsa Romana GF (4 ovali da ~256 g): 80% Damhert White / 14% riso impalpabile / 6% ceci fine, 94% idratazione (470 g acqua), 2,0% psillio, 1,2% HPMC, 2,0% WPI, 5,0% EVO, 2,5 g sale aggiunto (1,95% NaCl totale su farina), 2,37 g IDY (5 h @ 22 °C verificati via yeast_calc.py). Validata via bake_sim.py (archetype: pizza_flatbread, style: pizza_soft, 260 °C statico): PASS (rischio 0,0/100, margine WIDE su tutte e 4 le perturbazioni ±10% liquidi, +25% perdita umidità, +10 °C forno). Nota maturazione frigo opzionale 24 h a 4 °C: fuori calibrazione yeast_calc.py (15–32 °C) — partire empiricamente da ~1,2–1,5 g IDY su 500 g farina, poi riportare a TA prima di stendere. Variante senza ceci verificata in bake_sim.py (PASS WIDE): 430 g Damhert White + 70 g riso, 460 g acqua, 2,0 g sale aggiunto, 2,39 g IDY. Da verificare al primo test: maneggevolezza al 94% con psillio locale, spessore/alveolatura interna, equilibrio crosta-nuvola in doppia cottura e sapore del 6% di ceci.",
       "2026-12-31 (v1 – approvata): Ricetta confermata e promossa in Ricette Approvate."
     ]
+  },
+  {
+    "id": "hamburger-buns-soffici-al-latte-damhert-white",
+    "title": "Hamburger Buns Soffici al Latte Senza Glutine (Anelli Ø 9–10 cm – Damhert White)",
+    "status": "under-test",
+    "category": "Bread",
+    "updated": "2026-12-31",
+    "summary": "Classici panini da hamburger americani al latte, soffici e leggeri, cotti in anelli Ø 9–10 cm: 85% Damhert White + 15% farina di riso impalpabile, 1,5% HPMC termogelificante, 94,7% idratazione libera (88,0% WAC-effettiva), 1 uovo intero e 9% olio vegetale neutro per mollica elastica e morbida fino al giorno dopo (validata bake_sim.py: PASS 0,0, margine WIDE).",
+    "meta": {
+      "yield": "6 hamburger buns grandi (~95 g cotti / ~111 g crudi ciascuno, in anelli Ø 9,5–10 cm × 3,5–4 cm; per anelli Ø 8,5–9 cm dividere in 7 panini da ~95 g)",
+      "baseYield": 6,
+      "yieldUnit": "panini",
+      "oven": "190 °C statico (sopra/sotto, NO ventilato), ripiano centrale",
+      "bakeTime": "18–22 min (doratura leggera-ambrata; coprire con alluminio al min 14–15 se scurisce troppo; cuore 96–98 °C)",
+      "restTime": "10 min riposo idratazione + ~2,5 h lievitazione unica negli anelli a 22 °C (~1,8 h a 26 °C) + 15 min panno morbido + raffreddamento completo (45–60 min) prima di tagliare"
+    },
+    "ingredients": [
+      {
+        "name": "Damhert Gluten Free White Bread Mix",
+        "amount": 255,
+        "unit": "g",
+        "role": "flour",
+        "note": "85% della base farinacea; apporta amido di frumento deglutinato, gomma di guar intrinseca (~3,83 g), latte scremato in polvere, lupino e 4,59 g di sale"
+      },
+      {
+        "name": "Farina di riso bianco impalpabile (<100 µm)",
+        "amount": 45,
+        "unit": "g",
+        "role": "flour",
+        "note": "15% diluizione; abbassa viscosità di picco dell'amido (5697 → 5297 cP), ammorbidisce il morso con granuli fini di riso e porta le proteine su base secca da 1,3% a 2,3%"
+      },
+      {
+        "name": "HPMC (idrossipropilmetilcellulosa)",
+        "amount": 4.5,
+        "unit": "g",
+        "role": "other",
+        "note": "1,5% su base farinacea; termo-gelifica (~60–75 °C) stabilizzando le pareti degli alveoli in forno e rilasciando morbidezza piumosa al raffreddamento senza gommosità"
+      },
+      {
+        "name": "Lievito secco istantaneo (IDY)",
+        "amount": 3.2,
+        "unit": "g",
+        "role": "yeast",
+        "note": "1,07% su base farinacea (equiv. 4,0 g lievito secco attivo ADY o 9,6 g fresco); calibrato via yeast_calc.py per 2,5 h di lievitazione unica a 22 °C (~1,8 h a 26 °C)"
+      },
+      {
+        "name": "Zucchero semolato",
+        "amount": 15,
+        "unit": "g",
+        "role": "other",
+        "note": "5% su base farinacea; equilibrio classico da milk bun neutro-sapido (non dolce come brioche), nutre il lievito e intenerisce la mollica"
+      },
+      {
+        "name": "Latte intero tiepido (30–32 °C)",
+        "amount": 180,
+        "unit": "g",
+        "role": "water",
+        "hydrationFactor": 0.875,
+        "note": "~175 ml; caseina e grasso lattiero regalano morbidezza da milk bun e crosta dorata sottile"
+      },
+      {
+        "name": "Acqua tiepida (30–32 °C)",
+        "amount": 85,
+        "unit": "g",
+        "role": "water",
+        "hydrationFactor": 1.0,
+        "note": "completa l'idratazione (94,7% libera / 88,0% WAC-effettiva) limitando l'eccesso di lattosio per evitare croste troppo scure"
+      },
+      {
+        "name": "Uovo intero (1 uovo grande, a temperatura ambiente)",
+        "amount": 55,
+        "unit": "g",
+        "role": "water",
+        "hydrationFactor": 0.758,
+        "note": "albume coagula a 62–65 °C creando una mollica affettabile che regge burger succosi; la lecitina del tuorlo emulsiona l'olio e frena il raffermamento"
+      },
+      {
+        "name": "Olio vegetale neutro (girasole, colza o mais chiaro)",
+        "amount": 27,
+        "unit": "g",
+        "role": "other",
+        "note": "9% su base farinacea; rimane liquido a 20 °C rivestendo l'amido e mantenendo i panini soffici al giorno 2. Aggiungere per ultimo"
+      },
+      {
+        "name": "Sale aggiunto",
+        "amount": 0,
+        "unit": "g",
+        "role": "other",
+        "note": "omesso intenzionalmente (Damhert White apporta già 4,59 g di sale: 1,53% su base farinacea / 0,69% sull'impasto, ideale per milk bun)"
+      },
+      {
+        "name": "Gomma di xantano, guar o psillio aggiunti",
+        "amount": 0,
+        "unit": "g",
+        "role": "other",
+        "note": "omessi intenzionalmente (gli anelli Ø 9–10 cm contengono lo sviluppo laterale; xantano/guar extra irrigidirebbero la mollica e lo psillio scurirebbe/appesantirebbe il morso)"
+      }
+    ],
+    "proofing": {
+      "enabled": true,
+      "defaultHours": 2.5,
+      "defaultTempC": 22,
+      "defaultYeastType": "idy"
+    },
+    "method": [
+      "Preparazione anelli e teglia: foderare una teglia piana con carta forno. Ungere accuratamente l'interno di 6 anelli da hamburger (Ø 9,5–10 cm × 3,5–4 cm) con olio vegetale neutro e disporli ben distanziati (almeno 3–4 cm tra loro) sulla teglia.",
+      "Miscelazione a secco: in una ciotola da planetaria (frusta a foglia/K) o ciotola ampia (fruste elettriche), mescolare bene a secco Damhert White (255 g), farina di riso (45 g), HPMC (4,5 g), lievito secco istantaneo (3,2 g) e zucchero (15 g) finché l'HPMC è distribuito in modo uniforme (evita grumi).",
+      "Idratazione senza grassi (3 min): versare latte intero tiepido (180 g), acqua tiepida (85 g) e l'uovo intero (55 g). Mescolare a velocità bassa finché non restano polveri, raschiare le pareti, poi lavorare a velocità media per 2–3 min fino a ottenere una massa liscia, lucida ed elastica.",
+      "Emulsione dell'olio (1–2 min): con il mixer a velocità medio-bassa, versare a filo l'olio vegetale neutro (27 g) e lavorare altri 60–90 s finché è completamente assorbito e l'impasto appare setoso, omogeneo e lucido (non separato).",
+      "Riposo di idratazione (10 min): coprire la ciotola e lasciare riposare 10 min a temperatura ambiente; la farina di riso e l'HPMC completano l'idratazione e l'impasto si rassoda quel tanto che basta per non colare sotto gli anelli.",
+      "Porzionatura negli anelli (~111 g/panino): trasferire l'impasto in una sac à poche senza bocchetta (o usare un cucchiaio/porzionatore unto) e distribuire ~110–112 g di impasto al centro di ciascun anello. Con il dorso di un cucchiaio bagnato o le dita inumidite d'acqua, lisciare delicatamente la superficie dando una leggera bombatura a cupola e chiudendo eventuali vuoti lungo il bordo.",
+      "Lievitazione unica negli anelli (~2,5 h a 22 °C): coprire senza schiacciare (con un contenitore capovolto o pellicola leggermente unta appoggiata su supporti alti) e lasciar lievitare a 22 °C per ~2,5 h (o ~1,8 h a 26 °C) fino al raddoppio abbondante (~2,2–2,5×): l'impasto deve arrivare a filo del bordo superiore dell'anello o sporgere leggermente (circa 0,5 cm) con cupola liscia e tesa. Non oltre-lievitare.",
+      "Preriscaldamento e glassa morbida: preriscaldare il forno a 190 °C statico (sopra/sotto, NO ventilato). Mescolare 15 g di latte intero con 5 g di olio vegetale neutro e spennellare delicatissimamente le cupole con un pennello morbidissimo (senza sgonfiarle); cospargere a piacere con semi di sesamo bianchi.",
+      "Cottura (18–22 min a 190 °C statico): infornare sul ripiano centrale per 18–22 min. Controllare intorno al min 14–15: se le cupole dorano troppo in fretta (destrosio + latte nel Damhert), appoggiare morbidamente un foglio di alluminio sopra. I panini sono cotti quando sono ben gonfi, dorati chiari e raggiungono 96–98 °C al cuore (stecchino asciutto).",
+      "Finitura crosta morbida e raffreddamento: appena sfornati, sfilare delicatamente gli anelli (usare un coltellino sottile sul bordo solo se necessario), trasferire i panini su una gratella, spennellare subito le cupole con un velo sottilissimo di olio vegetale neutro e coprire morbidamente con un canovaccio pulito per 15 min (il vapore trattenuto rende la crosta sottile e morbidissima da diner). Togliere il panno e far raffreddare completamente (altri 30–45 min) prima di tagliare a metà."
+    ],
+    "calibration": [
+      {
+        "parameter": "Base farinacea 85/15 (Damhert + Riso)",
+        "adjustment": "255 g Damhert White (85%) + 45 g riso impalpabile (15%)",
+        "reason": "Porta il sale a 1,53% su farina (0,69% sull'impasto — perfetto per milk bun neutro-sapido), riduce la viscosità di picco (5697 → 5297 cP) e introduce granuli fini di amido di riso per una mollica più tenera e meno gommosa."
+      },
+      {
+        "parameter": "Idrocolloide per cottura in anelli",
+        "adjustment": "1,5% HPMC (4,5 g); 0 g xantano, guar o psillio extra",
+        "reason": "Gli anelli Ø 9–10 cm sostengono lo sviluppo verticale senza richiedere psillio (che tende a scurire e indurire la mollica). HPMC termo-gelifica a 60–75 °C massimizzando volume e sofficità piumosa senza sinergie gommose con il guar del Damhert."
+      },
+      {
+        "parameter": "Idratazione & margine di sicurezza",
+        "adjustment": "180 g latte intero + 85 g acqua + 55 g uovo (94,7% grezza / 88,0% WAC)",
+        "reason": "Centrata nella finestra ideale pane in stampo (76–108% WAC): passa bake_sim.py con rischio 0,0 e margine WIDE su ±10% liquidi/uova. Lo split latte/acqua dà sapore di milk bun senza eccesso di lattosio imbrunente."
+      },
+      {
+        "parameter": "Olio neutro + uovo intero (anti-staling)",
+        "adjustment": "27 g olio vegetale neutro (9%) + 1 uovo intero (55 g)",
+        "reason": "L'olio resta liquido a 20 °C rallentando la retrogradazione dell'amilopectina fino al giorno 2; l'albume coagula a 62–65 °C per una mollica tagliabile che non si sbriciola sotto un burger, mentre il tuorlo emulsiona l'olio."
+      },
+      {
+        "parameter": "Protocollo termico & crosta morbida",
+        "adjustment": "190 °C statico (18–22 min) + spennellata d'olio post-forno + 15 min sotto panno",
+        "reason": "Il forno statico evita l'essiccazione di panini piccoli da ~111 g e controlla la reazione di Maillard del Damhert; il velo d'olio a caldo e il riposo breve sotto panno mantengono la crosta sottile e soffice."
+      }
+    ],
+    "storage": "Una volta completamente freddi, conservare in sacchetto ermetico a temperatura ambiente per 2–3 giorni (mai in frigorifero: accelera il raffermamento dell'amido). Per farli tornare come appena sfornati al giorno 2, scaldare 10–12 s al microonde o tostare leggermente la superficie interna tagliata in padella prima di farcire. Si congelano ottimamente (meglio già tagliati a metà) fino a 2 mesi.",
+    "allergens": "Contiene frumento (amido di frumento deglutinato), latte/lattosio (latte scremato in polvere nel Damhert + latte intero), lupino (mix Damhert) e uova. Se si aggiungono semi di sesamo in superficie, contiene sesamo. Può contenere tracce di frutta a guscio, arachidi e soia (vedi etichetta Damhert).",
+    "iterations": [
+      "2026-12-31 (v1 – prima formulazione da testare): Creata formula dedicata Hamburger Buns soffici al latte in anelli Ø 9–10 cm (6 panini da ~111 g crudi / ~95 g cotti): 85% Damhert White / 15% riso impalpabile, 1,5% HPMC, 94,7% idratazione libera (88,0% WAC-effettiva con 180 g latte intero + 85 g acqua + 55 g uovo intero), 9% olio vegetale neutro, 5% zucchero, 0 g sale aggiunto, 3,2 g IDY (2,5 h a 22 °C verificati via yeast_calc.py). Validata con bake_sim.py (archetype: bread, style: pan_loaf, 190 °C statico): PASS (rischio 0,0/100, margine WIDE su tutte e 4 le perturbazioni ±10% liquidi/uova, +25% perdita umidità, +10 °C forno). Da verificare al primo test: tenuta sotto gli anelli dopo i 10 min di riposo, altezza cupola finale, morbidezza al giorno 2 e resistenza al taglio orizzontale con burger farcito."
+    ]
   }
 ]
   </script>
